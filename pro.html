@@ -37,6 +37,8 @@
   .secttl{padding:6px 4px 14px}
   .secttl h2{margin-bottom:4px}
   .secttl .sub{margin:0}
+  #plan-compare,#bulk-price{scroll-margin-block-start:96px}
+  @media(max-width:480px){#plan-compare,#bulk-price{scroll-margin-block-start:120px}}
   .cmp td:nth-child(2),.cmp th:nth-child(2){width:132px;text-align:center;white-space:nowrap}
   .cmp td:nth-child(3),.cmp th:nth-child(3){width:132px;text-align:center;white-space:nowrap}
   .cmp th:nth-child(1){width:auto}
@@ -99,16 +101,16 @@
     <p class="lead">
       メニューを1枚つくって、A4のPDFにして、お店で使う。<br>
       そこまでは、登録も透かしもなく、ずっと無料でお使いいただけます。<br>
-      冊子にしたい、季節ごとに作り分けたい、店の雰囲気に寄せたい——
-      そう思ったときに <b>MenuFits Pro</b> があります。
+      値上げで複数の品目をまとめて直したい、季節ごとのメニューを残したい、冊子にしたい。
+      そんなときに <b>MenuFits Pro</b> が役立ちます。
     </p>
     <a class="btn primary big buy" href="#buy" data-loc="hero">Pro を見る（¥1,480 買い切り）</a>
     <div class="meta">月額課金ではありません。一度のお支払いで、ずっとお使いいただけます。</div>
   </div>
 
   <div class="secttl">
-    <h2>できること比較</h2>
-    <p class="sub">無料のままでも、メニューは完成します。</p>
+    <h2 id="plan-compare" tabindex="-1">無料版とProでできること</h2>
+    <p class="sub">無料のままでもメニューは完成します。Proは税込¥1,480の買い切りです。</p>
   </div>
 
   <div class="tablewrap" style="margin-bottom:20px">
@@ -147,6 +149,7 @@
         <tr><th>自動保存（このブラウザに）</th><td class="yes">○</td><td class="yes">○</td></tr>
         <tr><th>ファイルに保存・読み込み（.json）</th><td class="yes">○</td><td class="yes">○</td></tr>
         <tr><th>名前を付けたスロット保存</th><td>1枠</td><td class="yes">制限なし</td></tr>
+        <tr><th><a href="#bulk-price">全品・カテゴリー別の一括価格改定</a></th><td class="no">—</td><td class="yes">確認してから変更・直前の改定を取消</td></tr>
         <tr><th>品目ライブラリ（よく使う一品を登録）</th><td class="no">—</td><td class="yes">○</td></tr>
         <tr><th>店舗プロフィール（系列店・屋号の切替）</th><td class="no">—</td><td class="yes">○</td></tr>
 
@@ -214,7 +217,7 @@
 
     <div class="feat">
       <div class="n">06</div>
-      <h3>価格改定と、これから増えるもの</h3>
+      <h3 id="bulk-price" tabindex="-1">確認してから一括価格改定</h3>
       <p><b>一括価格改定</b>は、現在のメニューの全品またはカテゴリー別に、固定額・率と端数ルールを指定できます。
         変更前後を確認し、対象外の品目を外してから、変更前データを端末へバックアップして確定します。
         直前の改定は取消でき、時価などの文字列価格は自動計算せず確認対象に残します。
