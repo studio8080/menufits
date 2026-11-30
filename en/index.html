@@ -36,6 +36,9 @@
 <link rel="stylesheet" href="../page.css">
 <script src="../analytics.js"></script>
 <style>
+.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip-link:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;
+  padding:10px 16px;border-radius:8px;background:#26231c;color:#fff;outline:2px solid #26231c;outline-offset:2px}
 /* 英語LPだけの小さな追加。共通の page.css は触らない */
 /* page.css の字間は和文向け。欧文では詰める */
 h1,h2,h3,.head h1{letter-spacing:.005em}
@@ -73,6 +76,7 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="ph">
   <a class="brand" href="./" aria-label="MenuFits home">
@@ -89,7 +93,7 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
   <a class="btn mini" href="../?lang=en#washoku">Open editor</a>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero">
     <h1>Japanese restaurant menus, set properly.</h1>
     <p class="lead">A free menu maker for sushi bars, ramen shops and izakayas. Real Japanese typefaces beside English,

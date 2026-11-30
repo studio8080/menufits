@@ -148,6 +148,9 @@ body.app-mode #lp{display:none}
 /* 英語UIは日本語のLPを出さずにエディタを開く（読み込み中のちらつき防止） */
 html[lang="en"] #lp{display:none}
 #lp{max-width:880px;margin:0 auto;padding:0 24px 60px;color:#2b2820}
+.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip-link:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;
+  padding:10px 16px;border-radius:8px;background:#26231c;color:#fff;outline:2px solid #26231c;outline-offset:2px}
 .lph{display:flex;align-items:center;padding:26px 0 0}
 .lpbrand{display:flex;align-items:center;gap:10px;font-family:var(--f-en-sans);font-size:20px;font-weight:600;letter-spacing:.06em}
 .lplogo{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
@@ -1213,7 +1216,8 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 </script>
 </head>
 <body class="lp-mode">
-<div id="lp">
+<div id="lp" tabindex="-1">
+  <a class="skip-link" href="#lp-content">本文へ移動</a>
   <header class="lph">
     <div class="lpbrand"><span class="lplogo">M</span>MenuFits<span class="lpkana">メニューフィッツ</span></div>
     <nav class="lphnav" aria-label="サイト内">
@@ -1223,6 +1227,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
       <a class="opt" href="en/" hreflang="en" lang="en">English</a>
     </nav>
   </header>
+  <main id="lp-content" tabindex="-1">
   <section class="lphero">
     <div class="lpeyebrow">FREE ・ NO SIGN-UP ・ A4 PDF</div>
     <h1>お店のメニューを、<br>ひらいて、打ちかえて、<em>PDF。</em></h1>
@@ -1319,6 +1324,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
       <dd>作れます。KINARI デザインは右から左へ流れる本格的な縦書き組版で、価格は縦中横。和食店・割烹・居酒屋に。</dd>
     </dl>
   </section>
+  </main>
   <footer class="lpfoot">
     <div class="lprow">
       <a href="#" id="lpHelp">使い方</a><span>・</span>
@@ -3645,7 +3651,12 @@ function showApp(entry='direct'){
     try{ trackEvent('menu_editor_open',{entry:source,ui_lang:EN?'en':'ja'}); }catch(e){}
   }
 }
-function showLP(){ document.body.classList.remove('app-mode'); document.body.classList.add('lp-mode'); window.scrollTo(0,0); }
+function showLP(){
+  document.body.classList.remove('app-mode');
+  document.body.classList.add('lp-mode');
+  window.scrollTo(0,0);
+  $('#lp').focus({preventScroll:true});
+}
 const DSAMPLE={kinari:EN?'washokuJa':'washoku',shu:'chuka',noir:EN?'washoku':'bistro',split:'bistro',asia:'chuka'};
 const lpD=$('#lpDesigns');
 function openDesignSample(id,entry='design'){
@@ -3684,6 +3695,11 @@ $$('.lpstart').forEach(b=>b.onclick=()=>{
 });
 // 英語UIには日本語のLPを見せない。英語の入口は /en/
 $('#toTop').onclick=()=>{ if(EN) location.href='en/'; else showLP(); };
+$('.skip-link').addEventListener('click', event=>{
+  // Keep the current hash so the editor's deep-link handler does not run.
+  event.preventDefault();
+  $('#lp-content').focus();
+});
 const lpHelp=$('#lpHelp'); if(lpHelp) lpHelp.onclick=e=>{ e.preventDefault(); $('#helpBtn').click(); };
 // プライバシー・免責は privacy.html（独立ページ）に一本化した。
 // 以前はここでモーダルを開いていたが、アクセス解析のオプトアウトUIと
