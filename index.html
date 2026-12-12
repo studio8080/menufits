@@ -1191,6 +1191,133 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+.starters{margin:4px 0 18px;border-radius:10px;background:#f2efe8;color:var(--ui-ink);font-size:13px}
+.starters summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;list-style:none}
+.starters summary::-webkit-details-marker{display:none}
+.starters summary::after{content:"＋";margin-left:auto}
+.starters[open] summary::after{content:"−"}
+.starters :is(summary,button,select):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.starters label{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:0 10px 10px;font-size:12px}
+.starters select{height:38px;width:53%;padding:0 6px;font:inherit;background:#fff;color:inherit;border:1px solid #d6d1c7;border-radius:6px}
+.starters small{display:block;font-size:11px;line-height:1.55;padding:7px 12px 12px}
+#starterCards{display:grid;gap:6px;padding:0 10px}
+#starterCards button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:#fff;border-radius:7px;font:inherit;font-weight:650;color:inherit;padding:7px 9px;cursor:pointer;text-align:left;min-height:46px}
+#starterCards button:hover{border-color:currentColor}
+#starterCards button::after{content:"＋";margin-left:auto}
+#starterCards svg{flex:none}
+#starterCards small{padding:0;font-weight:400}
+@media print{.starters{display:none}}
+#starterCards button::after{content:"→"}
+#starterCards button{justify-content:space-between}
+#starterCards small{margin-left:auto}
+#starterCards button::after{margin-left:0}
+@media screen and (max-width:900px){
+  .proofBar{position:sticky}
+  .app-mode .side{scroll-margin-top:68px}
+  .side input:not([type=checkbox]),.side select,.side .btn{min-height:42px}
+  .side [type=text],.side [type=number]{font-size:16px}
+  .app-mode:not(.proofing) .proofBar #showTools{display:inline-flex}
+  .app-mode .side #returnMenu{display:block;position:sticky;bottom:8px;z-index:10;margin-top:12px;width:100%}
+}
+.proofBar #showTools,.side #returnMenu{display:none}
+@media(max-width:500px){
+  .proofBar .paperInfo svg,.proofBar #proofToggle svg{display:none}
+  .proofBar .paperInfo{white-space:normal}
+  .proofBar .paperInfo{font-size:11px;letter-spacing:0}
+  .proofBar button{padding-inline:7px}
+  .proofBar{gap:4px}
+  .proofBar #menuSave:not(:empty){width:auto}
+}
+
+/* A4 workspace. Keep controls outside the printable area. */
+.menuCanvas{flex:1;min-width:0;background:linear-gradient(145deg,#e7e5df,#f5f3ef 60%,#eae6dd)}
+.menuCanvas .stagewrap{padding-top:20px}
+.proofBar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 24px;background:var(--ui);border-bottom:1px solid var(--ui-line);color:var(--ui-ink);font-size:13px}
+.paperInfo,.proofBar button:not([hidden]){display:inline-flex;align-items:center;gap:7px}
+.paperInfo{margin-right:auto;font-weight:650;letter-spacing:.04em;white-space:nowrap}
+.proofBar button{font:inherit;font-weight:600;min-height:38px;border:1px solid var(--ui-line);border-radius:8px;background:white;color:inherit;cursor:pointer;padding:0 14px;white-space:nowrap}
+.proofBar button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
+.proofBar button:hover{border-color:var(--ui-ink)}
+#proofPrint,#proofToggle[aria-pressed=true]{background:var(--ui-acc);color:white}
+#proofPrint:hover{background:#574634}
+#menuSave{color:#306047;font-size:12px}
+#menuSave:not(:empty)::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:currentColor}
+#menuSave[data-mode=pending]{color:#855821}
+#menuSave[data-mode=error],#menuBackup{color:#a22b16}
+#menuBackup{border-color:currentColor}
+body.proofing .blk::after{display:none!important}
+body.proofing :is(.side,.ctl,.addcat,.ph-empty,.pagegap,.ttool,.blk-add,.blk-tools,.blk-rz){display:none!important}
+body.proofing [contenteditable]:empty::before{content:""!important}
+body.proofing .d-grid .item:has(.ph-empty) .it-top{padding-top:2.6mm}
+body.proofing [contenteditable]:not(.it-badge){box-shadow:none!important;background:transparent!important}
+body.proofing .pos-ov{outline:none!important}
+body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
+@media(max-width:960px){
+  .proofBar{padding:8px;gap:6px;flex-wrap:wrap;font-size:12px}
+  .proofBar button{padding:0 9px;min-height:40px}
+  .menuCanvas .stagewrap{padding-top:12px}
+  .proofBar:has(#menuSave:not(:empty)) #menuSave{order:4;width:100%}
+  .proofBar:has(#menuSave[data-mode=error]) #menuSave{width:auto;margin-right:auto}
+  #menuBackup{order:5}
+}
+@media(max-width:900px){.menuCanvas{order:-1;flex:none;width:100%}}
+@media(max-width:370px){.paperInfo svg,#proofToggle svg{display:none}}
+/* Type specimens follow the design swatches, without loading extra fonts. */
+.designs .dbtn{position:relative;min-width:0}
+.designs .dbtn .sw{display:grid;place-items:center;position:relative;isolation:isolate;height:56px;opacity:1}
+.designs .dbtn .nm small,.app .side .sub{color:#655f54}
+.designs .dbtn .sw::before{content:"Menu";font:italic 22px/1 var(--f-en-serif);letter-spacing:.02em;color:#493321}
+.designs [data-look=noir] .sw::before{content:"DINNER";color:#f1d28d;font:15px var(--f-en-disp);letter-spacing:.2em}
+.designs [data-look=edit] .sw::before{content:"CAFÉ";font:700 17px var(--f-en-sans);letter-spacing:.22em;color:#252320;border-block:1px solid;padding:4px 9px}
+.designs [data-look=kinari] .sw::before{content:"御品書";writing-mode:vertical-rl;margin-right:65%;font:13px var(--f-mincho);letter-spacing:.08em}
+.designs [data-look=bold] .sw::before{content:"MENU";font:900 20px var(--f-en-sans);color:white;background:#111;padding:0 7px}
+.designs [data-look=terra] .sw::before{content:"Lunch";background:#fffaf1;border-radius:50%;padding:6px 12px;font-size:19px}
+.designs [data-look=shu] .sw::before{content:"点心";margin-left:38%;font:700 17px var(--f-mincho);color:#a12d21}
+.designs [data-look=pop] .sw::before{content:"Café";font:700 18px var(--f-maru);background:#fffaf1;border-radius:24px;padding:2px 13px;color:#9c3a19}
+.designs [data-look=grid] .sw::before{content:"ALBUM";font:600 12px var(--f-en-sans);letter-spacing:.15em;background:#fff;padding:5px 7px}
+.designs [data-look=split] .sw::before{margin-left:34%;font-size:18px;color:#203227}
+.designs [data-look=asia] .sw::before{content:"Spice";color:#953912;margin-top:10px}
+.designs .dbtn.on::after{content:"✓";position:absolute;right:4px;top:4px;display:grid;place-items:center;width:18px;height:18px;background:var(--ui-acc);color:white;border-radius:50%;font:700 11px var(--f-gothic)}
+@media(max-width:430px){.designs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.proofBar{display:none!important}.menuCanvas{background:none}}
+/* Interactive, read-only Pro sample */
+.fits-intro,#fitsDemo{--fg:#162d4f;--action:#075abc;--soft:#eaf4ff;--edge:#cfdef1;--quiet:#495e79;--paper:#fff}
+.fits-intro.food,#fitsDemo.food{--fg:#32291c;--action:#713c22;--soft:#fbf0e2;--edge:#e5d9c9;--quiet:#685742;--paper:#fffefa}
+.fits-intro{margin:0 14px 14px}
+.fits-intro.food{margin:-6px 0 14px}
+.fits-intro button,#fitsDemo button{font:inherit;cursor:pointer;border:0;color:inherit}
+.fits-intro button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:1px solid var(--edge);background:var(--paper);color:var(--fg);border-radius:10px;text-align:left;line-height:1.45;font-weight:700;font-size:13px}
+.fits-intro small{display:block;color:var(--quiet);font-weight:500;font-size:11.5px}
+.fits-intro svg{flex:none;color:var(--action);width:36px;height:36px;background:var(--soft);border-radius:9px;padding:6px}
+.fits-intro button::after{margin-left:auto;content:'›';font-size:19px;color:var(--action)}
+.fits-intro button:hover{border-color:var(--action)}
+#fitsDemo{width:min(500px,calc(100% - 20px));margin:auto;border:1px solid var(--edge);background:var(--paper);border-radius:20px;padding:clamp(16px,4vw,26px);color:var(--fg);box-shadow:0 16px 72px #0d1e3138;line-height:1.55;font-size:14px;max-height:92dvh;overflow:auto;text-align:left;overscroll-behavior:contain}
+#fitsDemo::backdrop{background:#0e182a92}
+#fitsDemo .demo-head,#fitsDemo .demo-control,#fitsDemo .demo-actions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#fitsDemo .demo-head{color:var(--action);font-weight:800;letter-spacing:.08em;font-size:12px}
+#fitsDemo button{min-height:42px;border-radius:9px;padding:6px 12px;font-weight:650;background:transparent}
+#fitsDemo button:hover{background:var(--soft)}
+#fitsDemo button:focus-visible,.fits-intro button:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+#fitsDemo h2{color:var(--fg);font-size:clamp(19px,4vw,24px);line-height:1.4;margin:2px 0 7px;letter-spacing:.01em}
+#fitsDemo p{margin:3px 0 10px;font-size:13px;color:var(--quiet)}
+#fitsDemo .example{border-radius:13px;background:var(--soft);padding:14px;margin:14px 0;overflow:hidden;font-variant-numeric:tabular-nums}
+#fitsDemo .demo-control{gap:5px;margin-top:10px}
+#fitsDemo .demo-control button{flex:1;background:var(--paper);border:1px solid var(--edge);font-size:13px;padding:6px}
+#fitsDemo .demo-control button[aria-pressed=true]{background:var(--fg);color:white;border-color:transparent}
+#fitsDemo .demo-total{font-size:23px;font-weight:800;line-height:1.25}
+#fitsDemo .demo-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fitsDemo .demo-price{border-bottom:1px solid var(--edge);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px}
+#fitsDemo .demo-price b{color:var(--action)}
+#fitsDemo .demo-map{width:45%;max-height:136px}
+#fitsDemo .demo-list{margin:8px 0 16px;padding:0;list-style:none;font-size:13px}
+#fitsDemo .demo-list li{margin-top:6px}
+#fitsDemo .demo-list li:before{content:"✓";font-weight:800;color:var(--action);margin-right:7px}
+#fitsDemo .demo-actions{flex-wrap:wrap;justify-content:center;margin-top:10px}
+#fitsDemo #fitsBuy{background:var(--action);color:white;width:100%;padding:11px 8px}
+#fitsDemo #fitsBuy:hover{filter:brightness(.92)}
+#fitsDemo #fitsRestore{color:var(--action);text-decoration:underline}
+#fitsDemo [hidden],.fits-intro[hidden]{display:none!important}
+@media print{#fitsDemo,.fits-intro{display:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -1359,6 +1486,19 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
       <button class="btn" id="redoBtn" disabled title="やり直す（Ctrl+Shift+Z）" data-en="Redo ↪" data-en-title="Redo (Ctrl+Shift+Z)">やり直す ↪</button>
     </div>
 
+    <details class="starters"><summary><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M8 7v9"/></svg><span data-en="Bilingual menus">日本語＋外国語のメニュー</span></summary>
+      <label><span data-en="Second language">併記する言語</span><select id="starterLang"><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option></select></label>
+      <div id="starterCards"></div>
+      <small data-en="Opens an editable sample with prices in yen. Use Undo to go back.">円表示の編集用見本です。「元に戻す」で前の内容に戻れます。</small>
+      </details>
+    <div class="fits-intro food" id="fitsEntry" hidden>
+      <button type="button" id="fitsTry" aria-haspopup="dialog" aria-controls="fitsDemo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 7h4m5 0h1M7 12h4m5 0h1M7 17h4m5 0h1"/>
+        </svg>
+        <span><span id="fitsLabel"></span><small id="fitsCaption"></small></span>
+      </button>
+    </div>
     <div class="grp" data-pro="1">
       <button class="btn" id="priceRevisionBtn"><span data-en="Revise prices">価格をまとめて改定</span> <i class="probadge">PRO</i></button>
       <button class="btn" id="priceRestoreBtn" hidden data-en="Undo last price revision">直前の価格改定を取消</button>
@@ -1618,6 +1758,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
     <!-- アプリ画面の導線。一度でも使った人は次回から直接この画面が開くため、
          LP（＝フッター）を経由しない。有料販売をしている以上、特商法・
          プライバシーポリシーへの導線がこの画面にも必要。 -->
+    <button type="button" class="btn primary" id="returnMenu" data-en="Back to menu ↑">メニューに戻る ↑</button>
     <nav class="sidefoot">
       <a href="guide.html" data-en-href="en/#how" data-en="How it works">使い方ガイド</a>
       <a href="pro.html" data-en-href="en/#pricing" data-en="Pricing">料金・Pro</a>
@@ -1632,6 +1773,21 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
     </nav>
   </aside>
 
+  <div class="menuCanvas">
+    <div class="proofBar">
+      <div class="paperInfo">
+        <svg width="17" height="21" viewBox="0 0 17 21" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 1h10l5 5v14H1zM11 1v5h5M4 10h9M4 14h6"/></svg>
+        <span id="paperCount"></span>
+      </div>
+      <span id="menuSave" role="status"></span>
+      <button type="button" id="menuBackup" hidden data-en="Save JSON">JSON保存</button>
+      <button type="button" id="showTools" data-en="Tools">設定</button>
+      <button type="button" id="proofToggle" aria-pressed="false" aria-controls="stage">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 10q9-14 18 0-9 14-18 0Z"/><circle cx="10" cy="10" r="3"/></svg>
+        <span data-en="Preview">仕上がり確認</span>
+      </button>
+      <button type="button" id="proofPrint" data-en="PDF / Print">PDF・印刷</button>
+    </div>
   <div class="stagewrap">
     <div class="warn" id="warn" data-en-html="Too much content to fit on one page. Use &lt;b&gt;Pg+&lt;/b&gt; on a category to move it to page 2, or trim items and descriptions.">内容が多く、自動調整でも1ページに収まりません。カテゴリーの <b>頁+</b> で2ページ目に送るか、品目・説明文を減らしてください。</div>
     <div class="warn fitnote" id="fitnote" data-en-html="Text has been shrunk slightly to fit one page. Moving a category to page 2 with &lt;b&gt;Pg+&lt;/b&gt; restores the full size.">1ページに収めるため、文字を自動で少し小さくしています。<b>頁+</b> で2ページ目に送ると、元の大きさに戻ります。</div>
@@ -1639,6 +1795,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
   </div>
 </div>
 
+</div>
 <div class="ttool" id="ttool" hidden>
   <button data-tcmd="bold" title="太字" data-en-title="Bold"><b>B</b></button>
   <button data-tcmd="underline" title="下線" data-en-title="Underline"><u>U</u></button>
@@ -2130,18 +2287,49 @@ function migrate(s){
   return s;
 }
 let state, zoom='fit';
-try{ state = JSON.parse(localStorage.getItem(KEY)) }catch(e){}
-if(!state || !state.categories) state = fresh('cafe');
+function readMenu(){
+  try{ return localStorage.getItem(KEY); }catch(e){ return null; }
+}
+try{ state=JSON.parse(readMenu()); }catch(e){}
+if(!state || !Array.isArray(state.categories)) state=fresh('cafe');
 migrate(state);
 
-let saveFailed=false;
-const save = ()=>{
-  try{ localStorage.setItem(KEY,JSON.stringify(state)); saveFailed=false; }
-  catch(e){
-    if(!saveFailed){ saveFailed=true; toast(T('保存容量の上限に達し、自動保存が止まっています。「ファイルに保存（.json）」で控えを取ってください。','Browser storage is full, so autosave has stopped. Use “Save file (.json)” to keep a copy.')); }
+let saveFailed=false, pendingSave=null, latestSave=null;
+function menuStatus(mode,label){
+  const el=$('#menuSave');
+  if(el.dataset.mode!==mode){
+    el.dataset.mode=mode; el.textContent=label;
+    $('#menuBackup').hidden=mode!=='error';
   }
+}
+function persistMenu(){
+  clearTimeout(pendingSave); clearTimeout(latestSave);
+  pendingSave=latestSave=null;
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+    saveFailed=false;
+    menuStatus('saved',T('端末に保存済み','Saved locally'));
+  }catch(e){
+    if(!saveFailed) toast(T('この端末に保存できません。JSONで控えを保存してください。','Local save failed. Download a JSON copy.'));
+    saveFailed=true;
+    menuStatus('error',T('未保存','Unsaved'));
+  }
+}
+function flushMenu(){ if(pendingSave!==null) persistMenu(); }
+const save = (defer=false)=>{
+  // Only coalesce continuous input. Discrete edits remain synchronous.
+  if(defer===true){
+    if(!saveFailed) menuStatus('pending',T('保存待ち','Pending'));
+    clearTimeout(pendingSave);
+    pendingSave=setTimeout(persistMenu,280);
+    if(latestSave===null) latestSave=setTimeout(persistMenu,1200);
+  }else persistMenu();
   if(!applyingHistory) scheduleCommit();
 };
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushMenu(); });
+window.addEventListener('pagehide',flushMenu);
+document.addEventListener('focusout',flushMenu);
+document.addEventListener('change',flushMenu);
 
 /* ---------------- undo / redo ----------------
    Every mutation already funnels through save(), so history hooks there rather than
@@ -2462,6 +2650,7 @@ function render(){
   if(state.cover.front) st.appendChild(buildCoverFront());
   for(let p=1;p<=total;p++) st.appendChild(buildPage(p));
   if(state.cover.back) st.appendChild(buildCoverBack());
+  $('#paperCount').textContent='A4 · '+st.childElementCount+T('枚',st.childElementCount===1?' page':' pages');
   fit(); checkOverflow();
   // a design/font switch can need a web font that wasn't loaded yet; re-check once it lands
   // instead of leaving a stale/false overflow warning from fallback-font metrics.
@@ -2473,7 +2662,11 @@ function fit(){
   const wrap=$('.stagewrap'), box=$('#stagebox'), st=$('#stage');
   st.style.transform='none'; st.style.width='210mm'; st.style.transformOrigin='top left';
   const w=st.offsetWidth||794, h=st.offsetHeight||1123;
-  const s = zoom==='100' ? 1 : Math.min(1,(wrap.clientWidth-56)/w);
+  const widthFit=Math.max(.05,Math.min(1,(wrap.clientWidth-(innerWidth<=900?18:56))/w));
+  const proof=document.body.classList.contains('proofing');
+  const s = proof
+    ? (innerWidth<=760 ? widthFit : Math.min(widthFit,Math.max(.35,(innerHeight-116)/(st.querySelector('.page')?.offsetHeight||1123))))
+    : zoom==='100'?1:widthFit;
   st.style.transform='scale('+s+')';
   box.style.width=(w*s)+'px'; box.style.height=(h*s)+'px';
 }
@@ -2517,6 +2710,23 @@ addEventListener('resize',fit);
 
 /* ---------------- inline editing ---------------- */
 const stage=$('#stage');
+const proofToggle=$('#proofToggle');
+function setProof(on){
+  flushMenu(); hideTT(); hideFieldTool(); selectBlk(null);
+  if(on) window.getSelection()?.removeAllRanges();
+  if(on) $('#toast')?.classList.remove('on');
+  document.body.classList.toggle('proofing',on);
+  stage.inert=on;
+  proofToggle.setAttribute('aria-pressed',String(on));
+  proofToggle.querySelector('span').textContent=on?T('編集に戻る','Edit'):T('仕上がり確認','Preview');
+  fit(); checkOverflow();
+  $('.stagewrap').scrollLeft=0;
+  proofToggle.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+proofToggle.onclick=()=>setProof(!stage.inert);
+$('#proofPrint').onclick=()=>$('#printBtn').click();
+$('#menuBackup').onclick=()=>$('#expBtn').click();
 let menuEditStarted=false;
 stage.addEventListener('input',e=>{
   const t=e.target.closest('[data-path]'); if(!t) return;
@@ -2527,7 +2737,7 @@ stage.addEventListener('input',e=>{
   $$('[data-path="'+t.dataset.path+'"]').forEach(n=>{ if(n!==t) n.innerHTML=v; });
   const li=t.closest('.item');
   if(li && t.classList.contains('it-badge')) li.classList.toggle('has-badge',!!plain(v).trim());
-  save(); clearTimeout(window._ov); window._ov=setTimeout(checkOverflow,180);
+  save(true); clearTimeout(window._ov); window._ov=setTimeout(checkOverflow,180);
 });
 stage.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.isContentEditable) e.preventDefault(); });
 stage.addEventListener('paste',e=>{
@@ -2671,7 +2881,7 @@ $('#stage').addEventListener('pointerdown',e=>{
 $('#stage').addEventListener('input',e=>{
   const body=e.target.closest('.blk-text .blk-body'); if(!body) return;
   const b=findBlk(body.closest('.blk').dataset.blk); if(!b) return;
-  b.html=sanitizeHTML(body.innerHTML); save();
+  b.html=sanitizeHTML(body.innerHTML); save(true);
 });
 $('#stage').addEventListener('pointerdown',e=>{
   const host=e.target.closest('.blk');
@@ -2731,9 +2941,11 @@ function requestProPurchase(feature,opts){
     <div class="foot">
       <button class="btn primary" id="proBuy">${T('購入する（'+PRO_PRICE+'）','Buy Pro ('+PRO_PRICE+')')}</button>
       ${opts&&opts.freeAction?`<button class="btn" id="proFree">${opts.freeLabel||T('無料で始める','Start free')}</button>`:''}
+      <button class="btn" id="fitsPriceDemo">${T('一括改定を試す','Try bulk pricing')}</button>
       <button class="btn" id="proDetail">${T('詳しく見る','Learn more')}</button>
       <button class="btn" id="mClose">${T('とじる','Close')}</button>
     </div>`);
+  $('#fitsPriceDemo').onclick=()=>{mask.classList.remove('on');window.openPriceSample();};
   const fr=$('#proFree'); if(fr) fr.onclick=()=>{
     trackEvent('pro_free_start',{feature:feature});
     mask.classList.remove('on');
@@ -2764,8 +2976,10 @@ DESIGNS.forEach(d=>{
   const locked=FREE_DESIGNS.indexOf(d.id)<0;
   const b=el('button','dbtn'+(state.design===d.id?' on':''));
   b.dataset.pro=locked?'1':'';
+  b.dataset.look=d.id;
   b.innerHTML=`<span class="sw" style="background:${d.sw}"></span>`+
     `<span class="nm">${d.nm}${locked?'<i class="probadge">PRO</i>':''}<small>${EN?d.en:d.jp}</small></span>`;
+  b.querySelector('.sw').setAttribute('aria-hidden','true');
   b.onclick=()=>{
     if(locked && proGate('design:'+d.id)) return;
     state.design=d.id; save(); syncUI(); render();
@@ -2779,7 +2993,7 @@ COLORS.forEach(c=>{
   b.onclick=()=>{ state.accent=c; save(); syncUI(); render(); };
   swrap.appendChild(b);
 });
-$('#accentPick').oninput=e=>{ state.accent=e.target.value; save(); syncUI(); render(); };
+$('#accentPick').oninput=e=>{ state.accent=e.target.value; save(true); syncUI(); render(); };
 // 書体：Pro 側の option に印を付け、選ばれたら元の値へ戻してモーダルを出す。
 // （option 単位で disabled にすると「そんな書体がある」ことすら伝わらないので出しておく）
 function markProOptions(sel,freeList){
@@ -2865,15 +3079,15 @@ DECOS.forEach(([id,nm])=>{
   };
   decoWrap.appendChild(b);
 });
-$('#patop').oninput=e=>{ state.patOp=+e.target.value; save();
+$('#patop').oninput=e=>{ state.patOp=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--pat-op',state.patOp)); };
-$('#patscale').oninput=e=>{ state.patScale=+e.target.value; save();
+$('#patscale').oninput=e=>{ state.patScale=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--pat-scale',state.patScale)); };
-$('#patx').oninput=e=>{ state.patX=+e.target.value; save();
+$('#patx').oninput=e=>{ state.patX=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--pat-x',state.patX+'mm')); };
-$('#paty').oninput=e=>{ state.patY=+e.target.value; save();
+$('#paty').oninput=e=>{ state.patY=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--pat-y',state.patY+'mm')); };
-$('#decoin').oninput=e=>{ state.decoIn=+e.target.value; save();
+$('#decoin').oninput=e=>{ state.decoIn=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--deco-in',state.decoIn+'mm')); };
 // 詳細パレット（紙・文字・柄・枠の個別上書き）は Pro。
 // color input は click では止められない（ネイティブのピッカーが開く）ので
@@ -2884,7 +3098,7 @@ $$('.cgrid input[type=color]').forEach(inp=>{
   });
   inp.oninput=()=>{
     if(!isPro()) return;
-    state.colors[inp.dataset.ck]=inp.value; save(); render();
+    state.colors[inp.dataset.ck]=inp.value; save(true); render();
   };
 });
 $$('.cgrid .crst').forEach(b=>{
@@ -2895,7 +3109,7 @@ $$('.cgrid .crst').forEach(b=>{
 });
 $('#colsel').onchange =e=>{ state.cols=+e.target.value; save(); render(); };
 $('#cursel').onchange =e=>{ state.cur=e.target.value; save(); render(); };
-$('#fsr').oninput=e=>{ state.fs=+e.target.value; $('#fsv').textContent=Math.round(state.fs*100)+'%'; save();
+$('#fsr').oninput=e=>{ state.fs=+e.target.value; $('#fsv').textContent=Math.round(state.fs*100)+'%'; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--fs',state.fs)); clearTimeout(window._ov2); window._ov2=setTimeout(checkOverflow,150); };
 $('#zoomBtn').onclick=()=>{ zoom = zoom==='fit'?'100':'fit';
   $('#zoomBtn').textContent = zoom==='fit'?T('表示：幅に合わせる','View: fit width'):T('表示：原寸 100%','View: actual size'); fit(); };
@@ -2904,7 +3118,13 @@ $('#redoBtn').onclick=doRedo;
 // The editor rebuilds the DOM on every render, so the browser's own contenteditable
 // undo would desync — handle the shortcut ourselves everywhere, including inside fields.
 addEventListener('keydown',e=>{
+  if(e.isComposing || !document.body.classList.contains('app-mode') || $('.mask.on') || $('dialog[open]')) return;
+  if(e.key==='Escape' && stage.inert){ setProof(false); return; }
   if(!(e.ctrlKey||e.metaKey) || e.altKey) return;
+  if(!e.shiftKey && e.key.toLowerCase()==='s'){
+    e.preventDefault(); if(!e.repeat) $('#expBtn').click(); return;
+  }
+  if(stage.inert) return;
   const k=e.key.toLowerCase();
   if(k==='z'){ e.preventDefault(); e.shiftKey?doRedo():doUndo(); }
   else if(k==='y'){ e.preventDefault(); doRedo(); }
@@ -3065,7 +3285,8 @@ function openLibPicker(ci){
       state.categories[ci].items.push({id:uid(),name:l.name,price:l.price,desc:l.desc||'',badge:l.badge||'',photo:l.photo||''});
       save(); render(); toast(T('「'+(plain(l.name)||'品目')+'」を挿入しました','Inserted “'+(plain(l.name)||'item')+'”')); }
     if(del){ const lib2=getIL(); lib2.splice(+del.dataset.ldel,1);
-      localStorage.setItem(ILKEY,JSON.stringify(lib2)); openLibPicker(ci); }
+      try{ localStorage.setItem(ILKEY,JSON.stringify(lib2)); openLibPicker(ci); }
+      catch(e){ toast(T('削除を保存できませんでした。','Could not save the deletion.')); } }
   };
 }
 
@@ -3101,12 +3322,15 @@ $('#shopApplyBtn').onclick=()=>{
 $('#shopDelBtn').onclick=()=>{
   const k=$('#shopSel').value; if(!k) return;
   if(!confirm(T('店舗プロフィール「'+k+'」を削除しますか？','Delete shop profile “'+k+'”?'))) return;
-  const sp=getSP(); delete sp[k]; localStorage.setItem(SPKEY,JSON.stringify(sp)); refreshShopLib();
+  const sp=getSP(); delete sp[k];
+  try{ localStorage.setItem(SPKEY,JSON.stringify(sp)); refreshShopLib(); }
+  catch(e){ toast(T('削除を保存できませんでした。','Could not save the deletion.')); }
 };
 refreshShopLib();
 
 /* ---------------- Pro: 解放UI と表示の同期 ---------------- */
 function syncProUI(){
+  if(!document.documentElement.hasAttribute('data-fits-play')) document.getElementById('fitsEntry').hidden=isPro() || !!window.ReactNativeWebView;
   const on=isPro();
   // 販売開始前は Pro 欄そのものを出さない（売っていないものの案内を置かない）
   const sec=$('#webProSection'); if(sec) sec.hidden=!PRO_LAUNCHED;
@@ -3130,7 +3354,7 @@ function syncProUI(){
 }
 
 $('#proBuyBtn').onclick=()=>{
-  trackEvent('pro_buy_click',{feature:'sidebar',location:'sidebar'});
+  try{trackEvent('pro_detail_click',{feature:'sidebar',location:'sidebar'});}catch(_){}
   location.href=T('pro.html','en/#pricing');
 };
 $('#proUnlockBtn').onclick=()=>{
@@ -3242,7 +3466,7 @@ $('#bgInput').onchange=e=>{
   shrink(f,1700,.84,d=>{ state.bgImg=d; save(); render(); });
 };
 $('#bgDel').onclick=()=>{ state.bgImg=null; save(); render(); };
-$('#bgop').oninput=e=>{ state.bgOp=+e.target.value; save();
+$('#bgop').oninput=e=>{ state.bgOp=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--bg-op',state.bgOp)); };
 const SLOTKEY='menu-template-slots-v1';
 function getSlots(){ try{ return JSON.parse(localStorage.getItem(SLOTKEY))||{} }catch(e){ return {} } }
@@ -3279,23 +3503,92 @@ $('#slotDelBtn').onclick=()=>{
   const k=$('#slotSel').value; if(!k) return;
   if(!confirm(T('スロット「'+k+'」を削除しますか？','Delete slot “'+k+'”?'))) return;
   const slots=getSlots(); delete slots[k];
-  localStorage.setItem(SLOTKEY,JSON.stringify(slots)); refreshSlots();
+  try{ localStorage.setItem(SLOTKEY,JSON.stringify(slots)); refreshSlots(); }
+  catch(e){ toast(T('削除を保存できませんでした。','Could not save the deletion.')); }
 };
 refreshSlots();
 $('#expBtn').onclick=()=>{
+  flushMenu();
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download=((state.shop.name||'menu').replace(/[\\/:*?"<>|]/g,'_'))+'.json';
   document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
 };
 $('#impBtn').onclick=()=>$('#impInput').click();
 $('#impInput').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!o.categories) throw 0; state=migrate(o); save(); syncUI(); render(); resetHistory(); noticeProData(state); }
-    catch(err){ alert(T('このファイルは読み込めませんでした。','This file could not be opened.')); } };
+  e.target.value='';
+  r.onload=()=>{
+    const previous=state;
+    try{
+      const o=JSON.parse(r.result);
+      if(!o?.shop || !o.foot || !Array.isArray(o.categories) ||
+         !o.categories.every(c=>Array.isArray(c?.items) && c.items.every(it=>it && typeof it==='object') &&
+           (c.page==null || Number.isSafeInteger(+c.page) && +c.page>=1))) throw Error('Invalid menu');
+      state=migrate(o);
+      syncUI(); render();
+    }catch(err){
+      if(state!==previous){state=previous; syncUI(); render();}
+      alert(T('このファイルは読み込めませんでした。','This file could not be opened.'));
+      return;
+    }
+    save(); resetHistory(); noticeProData(state);
+  };
   r.readAsText(f);
+};
+// Japanese paired with a human-readable second line, stored as normal editable fields.
+const menuWords={
+  "ja":["カフェ","昼ごはん","飲みもの","甘いもの","定食","小さな一品","ブレンドコーヒー","カフェラテ","抹茶ラテ","ゆずソーダ","抹茶プリン","チーズケーキ","季節のタルト","バニラアイス","焼き鮭定食","鶏の照り焼き定食","天ぷら定食","豆腐ハンバーグ定食","だし巻き卵","冷ややっこ","枝豆","みそ汁"],
+  "en":["Café","Lunch","Drinks","Desserts","Set meals","Sides","House blend coffee","Caffè latte","Matcha latte","Yuzu soda","Matcha pudding","Cheesecake","Seasonal tart","Vanilla ice cream","Grilled salmon set","Teriyaki chicken set","Tempura set","Tofu patty set","Japanese rolled omelette","Chilled tofu","Edamame","Miso soup"],
+  "ko":["카페","점심","음료","디저트","정식","곁들임","블렌드 커피","카페라테","말차 라테","유자 소다","말차 푸딩","치즈 케이크","제철 타르트","바닐라 아이스크림","연어구이 정식","데리야키 치킨 정식","튀김 정식","두부 함박 정식","일본식 달걀말이","차가운 두부","풋콩","미소 된장국"],
+  "zh-Hans":["咖啡馆","午餐","饮品","甜点","套餐","小菜","拼配咖啡","拿铁咖啡","抹茶拿铁","柚子汽水","抹茶布丁","芝士蛋糕","时令水果挞","香草冰淇淋","烤三文鱼套餐","照烧鸡套餐","天妇罗套餐","豆腐汉堡排套餐","日式高汤蛋卷","凉拌豆腐","毛豆","味噌汤"],
+  "zh-Hant":["咖啡館","午餐","飲品","甜點","定食","小菜","綜合咖啡","拿鐵咖啡","抹茶拿鐵","柚子氣泡飲","抹茶布丁","起司蛋糕","季節水果塔","香草冰淇淋","烤鮭魚定食","照燒雞定食","天婦羅定食","豆腐漢堡排定食","日式高湯蛋捲","冷豆腐","毛豆","味噌湯"],
+  "fr":["Café","Déjeuner","Boissons","Desserts","Formules","Accompagnements","Café maison","Café latte","Latte au matcha","Soda au yuzu","Flan au matcha","Cheesecake","Tarte de saison","Glace à la vanille","Menu saumon grillé","Menu poulet teriyaki","Menu tempura","Menu galette de tofu","Omelette roulée au dashi","Tofu froid","Edamame","Soupe miso"],
+  "de":["Café","Mittagstisch","Getränke","Desserts","Menüs","Beilagen","Hausmischung","Caffè Latte","Matcha Latte","Yuzu-Limonade","Matcha-Pudding","Käsekuchen","Tarte der Saison","Vanilleeis","Menü mit gegrilltem Lachs","Teriyaki-Hähnchen-Menü","Tempura-Menü","Menü mit Tofu-Bratling","Gerolltes Dashi-Omelett","Kalter Tofu","Edamame","Misosuppe"],
+  "es":["Café","Almuerzo","Bebidas","Postres","Menús","Entrantes","Café de la casa","Café con leche","Latte de matcha","Refresco de yuzu","Flan de matcha","Tarta de queso","Tarta de temporada","Helado de vainilla","Menú de salmón a la parrilla","Menú de pollo teriyaki","Menú de tempura","Menú de hamburguesa de tofu","Tortilla japonesa con dashi","Tofu frío","Edamame","Sopa de miso"],
+  "it":["Caffè","Pranzo","Bevande","Dolci","Menù","Contorni","Caffè della casa","Caffellatte","Latte al matcha","Bibita allo yuzu","Budino al matcha","Cheesecake","Crostata di stagione","Gelato alla vaniglia","Menù con salmone alla griglia","Menù con pollo teriyaki","Menù con tempura","Menù con burger di tofu","Frittata arrotolata al dashi","Tofu freddo","Edamame","Zuppa di miso"],
+  "pt":["Café","Almoço","Bebidas","Sobremesas","Menus","Acompanhamentos","Café da casa","Café com leite","Latte de matcha","Refrigerante de yuzu","Pudim de matcha","Cheesecake","Tarte da época","Gelado de baunilha","Menu de salmão grelhado","Menu de frango teriyaki","Menu de tempura","Menu de hambúrguer de tofu","Omelete japonesa com dashi","Tofu frio","Edamame","Sopa de miso"]
+};
+const sampleLanguage=$('#starterLang');
+function showBilingualChoices(){
+  const code=sampleLanguage.value, words=menuWords[code], jp=menuWords.ja;
+  const cards=$('#starterCards'); cards.replaceChildren();
+  for(const type of [0,1]){
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=jp[type];
+    const foreign=document.createElement('small'); foreign.lang=code; foreign.textContent=words[type];
+    b.append(foreign); cards.append(b);
+    b.onclick=()=>{
+      if(!confirm(T('編集中のメニューを見本に切り替えますか？「元に戻す」で戻せます。','Open this sample in place of your menu? Undo will bring it back.'))) return;
+      flushCommit();
+      const price=type?[1280,1180,1350,1100,480,350,380,220]:[500,580,650,550,480,560,650,400];
+      const next=fresh('cafe');
+      next.design='edit'; next.cur='pre'; next.cols=1; next.fs=1.07;
+      next.shop={name:'喫茶 こもれび',nameEn:'KOMOREBI',tagline:type?'11:00 – 14:00':'09:00 – 17:00'};
+      next.foot={l1:'喫茶 こもれび',l2:'KOMOREBI'};
+      next.categories=[0,1].map(group=>{
+        const title=2+type*2+group;
+        return C(jp[title],words[title],[0,1,2,3].map(k=>{
+          const i=group*4+k, j=6+type*8+i;
+          return I(jp[j],String(price[i]),words[j]);
+        }));
+      });
+      state=next; save(); flushCommit(); syncUI(); render();
+      proofToggle.focus({preventScroll:true}); window.scrollTo(0,0);
+    };
+  }
+}
+sampleLanguage.onchange=showBilingualChoices;
+showBilingualChoices();
+$('#returnMenu').onclick=()=>{
+  proofToggle.focus({preventScroll:true}); window.scrollTo(0,0);
+};
+$('#showTools').onclick=()=>{
+  const target=$('.side .starters summary');
+  target.focus({preventScroll:true}); $('.side').scrollIntoView({block:'start'});
 };
 $('#samplesel').onchange=e=>{
   const v=e.target.value; e.target.value='';
@@ -3304,7 +3597,11 @@ $('#samplesel').onchange=e=>{
   state=fresh(v); save(); syncUI(); render(); resetHistory();
 };
 function syncUI(){
-  $$('#designs .dbtn').forEach((b,i)=>b.classList.toggle('on',DESIGNS[i].id===state.design));
+  $$('#designs .dbtn').forEach((b,i)=>{
+    const active=DESIGNS[i].id===state.design;
+    b.classList.toggle('on',active);
+    b.setAttribute('aria-pressed',String(active));
+  });
   $$('.sw-c').forEach(b=>b.classList.toggle('on',b.dataset.c===state.accent));
   $('#accentPick').value = /^#[0-9a-f]{6}$/i.test(state.accent)?state.accent:'#000000';
   $('#fontJp').value=state.fontJp; $('#fontEn').value=state.fontEn;
@@ -3652,6 +3949,8 @@ function showApp(entry='direct'){
   }
 }
 function showLP(){
+  flushMenu();
+  if(stage.inert) setProof(false);
   document.body.classList.remove('app-mode');
   document.body.classList.add('lp-mode');
   window.scrollTo(0,0);
@@ -3678,7 +3977,7 @@ if(lpD) DESIGNS.forEach(d=>{
       });
       return;
     }
-    if(localStorage.getItem(KEY) && !confirm(T('前回の編集内容ではなく、「'+d.nm+'」のサンプルを開きますか？（キャンセル＝編集中の内容のまま）','Open the '+d.nm+' sample instead of your current menu? (Cancel keeps your menu)'))) return;
+    if(readMenu() && !confirm(T('前回の編集内容ではなく、「'+d.nm+'」のサンプルを開きますか？（キャンセル＝編集中の内容のまま）','Open the '+d.nm+' sample instead of your current menu? (Cancel keeps your menu)'))) return;
     openDesignSample(d.id);
   };
   lpD.appendChild(b);
@@ -3689,7 +3988,7 @@ syncProUI();
 $$('.lpstart').forEach(b=>b.onclick=()=>{
   const k=b.dataset.sample;
   const msg=k==='blank' ? T('編集中の内容を消して、白紙から始めますか？','Clear your current menu and start from a blank page?') : T('前回の編集内容ではなく、サンプルから始めますか？（キャンセル＝前回の続き）','Start from the sample instead of your current menu? (Cancel keeps your menu)');
-  if(k && (!localStorage.getItem(KEY) || confirm(msg)))
+  if(k && (!readMenu() || confirm(msg)))
     { state=fresh(k); save(); syncUI(); render(); resetHistory(); }
   showApp('landing');
 });
@@ -3739,7 +4038,7 @@ else if(HD && DESIGNS.some(d=>d.id===HD)){
   } else { showApp('design_link'); }
 }
 else if(H==='app'){ showApp('app_link'); }
-else if(EN || localStorage.getItem(KEY)) showApp(EN?'english_entry':'saved_menu');
+else if(EN || readMenu()) showApp(EN?'english_entry':'saved_menu');
 }
 applyDeepLink();
 // 同じページを開いたままハッシュだけ変わったとき（記事やガイドのリンクを
@@ -3753,6 +4052,126 @@ syncUI(); render();
 clearTimeout(histTimer); histTimer=null;
 undoStack.length=0; redoStack.length=0; histBase=JSON.stringify(state); syncHistoryUI();
 setTimeout(fit,600);
+</script>
+<script>
+/* A read-only example. No editor objects, storage keys or user prices enter the demo. */
+(()=>{
+  const play=document.documentElement.hasAttribute('data-fits-play');
+  const en=document.documentElement.lang==='en';
+  const L=(ja,eng)=>en?eng:ja;
+  const el=id=>document.getElementById(id);
+  const entry=el('fitsEntry');
+  const feature='price_revision';
+  const dialog=document.createElement('dialog');
+  dialog.id='fitsDemo';
+  dialog.setAttribute('aria-labelledby','fitsTitle');
+  dialog.className='food';
+  const rows=[[L('焼き魚定食','Grilled fish'),950],[L('だし巻き','Rolled omelet'),500],[L('抹茶プリン','Matcha pudding'),380]];
+  const increments=[30,50,100];
+  const yen=n=>'¥'+n.toLocaleString('en-US');
+  const choices=increments.map(n=>'+'+yen(n));
+  const sample='<div aria-live="polite"><small>'+L('3品まとめて値上げ','Raise all three prices')+'</small>'+
+    rows.map(([name,p],i)=>'<div class="demo-price"><span>'+name+'</span><span>'+yen(p)+'</span><span>→</span><b id="fitsNew'+i+'"></b></div>').join('')+'</div>';
+  function preview(i){
+    rows.forEach((row,k)=>{el('fitsNew'+k).textContent=yen(row[1]+increments[i]);});
+  }
+  const free=L('料理名と価格の編集・A4の印刷','Edit dishes and prices, print on A4.');
+  const benefit=L('全品や分類別に価格を変更・改定前後の比較と取消','Revise all prices or one category, compare and undo.');
+  const example=L('全品をいくら値上げする？','Try a menu price change');
+  const again=L('購入を復元','Restore purchase');
+  const back=L('編集に戻る','Back to editor');
+  dialog.innerHTML='<div class="demo-head"><span>MENUFITS PRO　/　'+L('体験見本','PREVIEW')+'</span><button id="fitsClose" aria-label="'+L('閉じる','Close')+'">✕</button></div>'+
+    '<p id="fitsSource" hidden></p><h2 id="fitsTitle">'+example+'</h2><p>'+L('見本で試せます。編集中の内容は変わりません。','Try the sample without changing your work.')+'</p>'+
+    '<div class="example">'+sample+'<div class="demo-control">'+choices.map(s=>'<button aria-pressed="false">'+s+'</button>').join('')+'</div></div>'+
+    '<ul class="demo-list"><li><b>'+L('無料　','Free · ')+'</b>'+free+'</li><li><b>Pro　</b>'+benefit+'</li></ul>'+
+    '<p role="status" id="fitsStatus"></p><div class="demo-actions"><button id="fitsBuy" hidden></button><button id="fitsRestore" hidden>'+again+'</button><button id="fitsBack">'+back+'</button></div>';
+  document.body.appendChild(dialog);
+  dialog.addEventListener('keydown',e=>e.stopPropagation());
+  const buy=el('fitsBuy'),restore=el('fitsRestore'),status=el('fitsStatus');
+  let source='sidebar',tried=false;
+  function event(name){
+    if(play || window.ReactNativeWebView || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true)return;
+    try{
+      if(localStorage.getItem('menufitsAnalyticsOptOut')==='1')return;
+      trackEvent(name,{feature,location:source,language:en?'en':'ja'});
+    }catch(_){}
+  }
+  const buttons=dialog.querySelectorAll('.demo-control button');
+  function select(i){
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    preview(i);
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    select(i);
+    if(!tried){tried=true;event('pro_demo_try');}
+  });
+  const states={
+    disabled:L('この開発版は購入・復元の設定前です。無料編集を続けられます。','Purchases and restore are not configured in this build. You can keep editing for free.'),
+    unavailable:L('現在、Google Play で購入できません。無料編集はそのまま使えます。','Purchases are unavailable. Free editing still works.'),
+    checking:L('購入状況を確認中…','Checking Google Play…'),
+    retry:L('Google Play に接続して購入状況を再確認してください。','Reconnect to Google Play and check again.'),
+    verification:L('購入を確認できません。再購入せず復元をお試しください。','Could not verify your purchase. Try restoring it.'),
+    pending:L('お支払いは保留中です。完了後に復元できます。','Payment pending. Restore once payment is complete.'),
+    owned:L('このアプリの Pro は有効です。','Pro is active in this app.'),
+    ack:L('購入の確認処理中です。','Confirming your purchase…'),
+    ackRetry:L('購入の確認が未完了です。接続後に復元してください。','Confirmation incomplete. Reconnect and restore.'),
+    ready:L('Android版の買い切りです。Web版のライセンスは含みません。','One-time purchase for Android. Web licence sold separately.'),
+    launching:L('Google Play を開いています…','Opening Google Play…'),
+    cancelled:L('購入をキャンセルしました。','Purchase cancelled.')
+  };
+  function label(){
+    entry.hidden=!play && (isPro() || !!window.ReactNativeWebView);
+    el('fitsLabel').textContent=isPro()?L('Pro を管理','Manage Pro'):L('価格改定をまとめて試す','Preview a bulk price change');
+    el('fitsCaption').textContent=isPro()?again:L('Pro の見本を試す','Try the Pro sample');
+  }
+  function send(action){
+    if(window.FitsHost)window.FitsHost.postMessage(JSON.stringify({action}));
+    else status.textContent=states.unavailable;
+  }
+  if(play){
+    window.fitsPlayUpdate=(state,price,owned)=>{
+      if(playPro!==(owned===true)){
+        playPro=owned===true;
+        syncProUI();
+      }
+      label();
+      const valid=state==='ready' && !isPro() && typeof price==='string' && price.trim();
+      status.textContent=(state==='ready'&&!valid?'':states[state])||states.unavailable;
+      buy.hidden=!valid;
+      buy.textContent=valid?L('Pro を購入 ・ ','Buy Pro · ')+price:'';
+      restore.hidden=['disabled','checking','launching','ack'].includes(state);
+      restore.textContent=state==='cancelled'?L('もう一度見る','Check again'):again;
+    };
+    restore.onclick=()=>send('playRefresh');
+    buy.onclick=()=>{if(!buy.hidden){buy.hidden=true;restore.hidden=true;send('playBuy');}};
+    status.textContent=states.unavailable;
+  }else{
+    status.textContent=L('Web版の買い切りです。月額料金はかかりません。','One-time Web licence. No subscription.');
+    const webPrice=PRO_PRICE;
+    buy.textContent=L('購入条件を見る ・ ','Review Pro · ')+webPrice;
+    buy.hidden=false;
+    buy.onclick=()=>{
+      dialog.close();
+      event('pro_demo_details');
+      if(!isPro())requestProPurchase(feature);
+    };
+  }
+  function open(from,locked){
+    if(dialog.open || (!play && isPro()))return;
+    source=from; tried=false;
+    el('fitsSource').hidden=!locked;
+    el('fitsSource').textContent=locked?locked+L(' は Pro の機能です。',' requires Pro.'):'';
+    select(1);dialog.showModal();dialog.scrollTop=0;
+    event('pro_demo_view');
+    if(play)send('playRefresh');
+  }
+  if(play)window.openFitsDemo=f=>open('lock',PRO_FEATURE_LABELS[proBase(f)]);
+  else window.openPriceSample=()=>open('app_modal');
+  el('fitsTry').onclick=()=>open('sidebar');
+  el('fitsClose').onclick=el('fitsBack').onclick=()=>dialog.close();
+  label();
+  if(!play && new URLSearchParams(location.search).get('demo')==='price')open('washoku');
+})();
 </script>
 <!-- koko-ask-chatgpt -->
 <script data-product="menufits">
