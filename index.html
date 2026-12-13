@@ -2286,13 +2286,25 @@ function migrate(s){
   s.pos=np;
   return s;
 }
-let state, zoom='fit';
+function validMenuData(value){
+  const record=v=>v!==null && typeof v==='object' && !Array.isArray(v);
+  return record(value) && record(value.shop) && record(value.foot) && Array.isArray(value.categories) &&
+    value.categories.every(c=>record(c) && Array.isArray(c.items) && c.items.every(record) &&
+      (c.page==null || Number.isSafeInteger(+c.page) && +c.page>=1));
+}
+let state, zoom='fit', menuRecoveryRaw=null;
 function readMenu(){
   try{ return localStorage.getItem(KEY); }catch(e){ return null; }
 }
-try{ state=JSON.parse(readMenu()); }catch(e){}
-if(!state || !Array.isArray(state.categories)) state=fresh('cafe');
-migrate(state);
+const startupMenuRaw=readMenu();
+try{
+  const parsed=JSON.parse(startupMenuRaw);
+  if(!validMenuData(parsed)) throw Error('Invalid saved menu');
+  state=migrate(parsed);
+}catch(e){
+  state=fresh('cafe');
+  if(startupMenuRaw!==null) menuRecoveryRaw=startupMenuRaw;
+}
 
 let saveFailed=false, pendingSave=null, latestSave=null;
 function menuStatus(mode,label){
@@ -2306,6 +2318,10 @@ function persistMenu(){
   clearTimeout(pendingSave); clearTimeout(latestSave);
   pendingSave=latestSave=null;
   try{
+    if(menuRecoveryRaw!==null){
+      localStorage.setItem(KEY+'-recovery',menuRecoveryRaw);
+      menuRecoveryRaw=null;
+    }
     localStorage.setItem(KEY,JSON.stringify(state));
     saveFailed=false;
     menuStatus('saved',T('端末に保存済み','Saved locally'));
@@ -3260,16 +3276,40 @@ tt.addEventListener('click',e=>{
   else if(c==='clear'){ document.execCommand('removeFormat'); document.execCommand('hiliteColor',false,'transparent'); }
 });
 
+// Preserve an unreadable collection before the next successful replacement.
+const damagedCollections=new Map();
+const savedRecord=v=>v!==null && typeof v==='object' && !Array.isArray(v);
+function readCollection(key,empty,valid){
+  let raw;
+  try{
+    raw=localStorage.getItem(key);
+    if(raw===null) return empty();
+    const value=JSON.parse(raw);
+    if(!valid(value)) throw Error('Invalid saved collection');
+    return Array.isArray(value)?value:Object.assign(Object.create(null),value);
+  }catch(error){
+    if(typeof raw==='string') damagedCollections.set(key,raw);
+    return empty();
+  }
+}
+function writeCollection(key,value){
+  if(damagedCollections.has(key)){
+    localStorage.setItem(key+'-recovery',damagedCollections.get(key));
+    damagedCollections.delete(key);
+  }
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
 /* --- item library --- */
 const ILKEY='menu-template-itemlib-v1';
-const getIL=()=>{ try{ return JSON.parse(localStorage.getItem(ILKEY))||[] }catch(e){ return [] } };
+const getIL=()=>readCollection(ILKEY,()=>[],v=>Array.isArray(v)&&v.every(savedRecord));
 function libAddItem(it){
   const lib=getIL();
   const key=plain(it.name)+'|'+plain(it.price);
   const rec={name:it.name,price:it.price,desc:it.desc||'',badge:it.badge||'',photo:it.photo||'',ts:Date.now()};
   const i=lib.findIndex(l=>plain(l.name)+'|'+plain(l.price)===key);
   if(i>=0) lib[i]=rec; else lib.unshift(rec);
-  try{ localStorage.setItem(ILKEY,JSON.stringify(lib)); toast(T('「'+(plain(it.name)||'無名の品目')+'」をライブラリに登録しました','Saved “'+(plain(it.name)||'Untitled item')+'” to the library')); }
+  try{ writeCollection(ILKEY,lib); toast(T('「'+(plain(it.name)||'無名の品目')+'」をライブラリに登録しました','Saved “'+(plain(it.name)||'Untitled item')+'” to the library')); }
   catch(e){ toast(T('ブラウザ保存の容量オーバーです（写真つき品目が多すぎる可能性）','Browser storage is full (probably too many items with photos)')); }
 }
 function openLibPicker(ci){
@@ -3285,14 +3325,14 @@ function openLibPicker(ci){
       state.categories[ci].items.push({id:uid(),name:l.name,price:l.price,desc:l.desc||'',badge:l.badge||'',photo:l.photo||''});
       save(); render(); toast(T('「'+(plain(l.name)||'品目')+'」を挿入しました','Inserted “'+(plain(l.name)||'item')+'”')); }
     if(del){ const lib2=getIL(); lib2.splice(+del.dataset.ldel,1);
-      try{ localStorage.setItem(ILKEY,JSON.stringify(lib2)); openLibPicker(ci); }
+      try{ writeCollection(ILKEY,lib2); openLibPicker(ci); }
       catch(e){ toast(T('削除を保存できませんでした。','Could not save the deletion.')); } }
   };
 }
 
 /* --- shop profiles --- */
 const SPKEY='menu-template-shoplib-v1';
-const getSP=()=>{ try{ return JSON.parse(localStorage.getItem(SPKEY))||{} }catch(e){ return {} } };
+const getSP=()=>readCollection(SPKEY,()=>Object.create(null),v=>savedRecord(v)&&Object.values(v).every(p=>savedRecord(p)&&savedRecord(p.shop)&&savedRecord(p.foot)));
 function refreshShopLib(sel){
   const sp=getSP(), el2=$('#shopSel');
   el2.innerHTML='<option value="">'+T('店舗プロフィール…（'+Object.keys(sp).length+'件）','Shop profiles… ('+Object.keys(sp).length+')')+'</option>';
@@ -3308,7 +3348,7 @@ $('#shopSaveBtn').onclick=()=>{
   const sp=getSP();
   if(sp[nm] && !confirm(T('「'+nm+'」を上書きしますか？','Overwrite “'+nm+'”?'))) return;
   sp[nm]={ts:Date.now(),shop:JSON.parse(JSON.stringify(state.shop)),foot:JSON.parse(JSON.stringify(state.foot)),logo:state.logo||null};
-  try{ localStorage.setItem(SPKEY,JSON.stringify(sp)); refreshShopLib(nm); toast(T('店舗情報「'+nm+'」を登録しました','Saved shop profile “'+nm+'”')); }
+  try{ writeCollection(SPKEY,sp); refreshShopLib(nm); toast(T('店舗情報「'+nm+'」を登録しました','Saved shop profile “'+nm+'”')); }
   catch(e){ toast(T('容量オーバー：ロゴ画像が大きい可能性があります','Storage full — the logo image may be too large')); }
 };
 $('#shopApplyBtn').onclick=()=>{
@@ -3323,7 +3363,7 @@ $('#shopDelBtn').onclick=()=>{
   const k=$('#shopSel').value; if(!k) return;
   if(!confirm(T('店舗プロフィール「'+k+'」を削除しますか？','Delete shop profile “'+k+'”?'))) return;
   const sp=getSP(); delete sp[k];
-  try{ localStorage.setItem(SPKEY,JSON.stringify(sp)); refreshShopLib(); }
+  try{ writeCollection(SPKEY,sp); refreshShopLib(); }
   catch(e){ toast(T('削除を保存できませんでした。','Could not save the deletion.')); }
 };
 refreshShopLib();
@@ -3469,7 +3509,7 @@ $('#bgDel').onclick=()=>{ state.bgImg=null; save(); render(); };
 $('#bgop').oninput=e=>{ state.bgOp=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--bg-op',state.bgOp)); };
 const SLOTKEY='menu-template-slots-v1';
-function getSlots(){ try{ return JSON.parse(localStorage.getItem(SLOTKEY))||{} }catch(e){ return {} } }
+function getSlots(){ return readCollection(SLOTKEY,()=>Object.create(null),v=>savedRecord(v)&&Object.values(v).every(p=>savedRecord(p)&&validMenuData(p.state))); }
 function refreshSlots(sel){
   const slots=getSlots(), el2=$('#slotSel');
   el2.innerHTML='<option value="">'+T('保存スロット…（'+Object.keys(slots).length+'件）','Save slots… ('+Object.keys(slots).length+')')+'</option>';
@@ -3490,20 +3530,25 @@ $('#slotSaveBtn').onclick=()=>{
   if(!slots[nm] && Object.keys(slots).length>=FREE_SLOTS && proGate('slot')) return;
   if(slots[nm] && !confirm(T('「'+nm+'」を上書きしますか？','Overwrite “'+nm+'”?'))) return;
   slots[nm]={ts:Date.now(),state:JSON.parse(JSON.stringify(state))};
-  try{ localStorage.setItem(SLOTKEY,JSON.stringify(slots)); refreshSlots(nm); }
+  try{ writeCollection(SLOTKEY,slots); refreshSlots(nm); }
   catch(e){ alert(T('ブラウザ保存の容量を超えました。写真が多い場合は「ファイルに保存（.json）」をご利用ください。','Browser storage is full. With many photos, use “Save file (.json)” instead.')); }
 };
 $('#slotLoadBtn').onclick=()=>{
   const k=$('#slotSel').value; if(!k) return;
   if(!confirm(T('「'+k+'」を開きます。いま編集中の内容は置き換わります。よろしいですか？','Open “'+k+'”? It replaces what you are editing now.'))) return;
-  state=migrate(JSON.parse(JSON.stringify(getSlots()[k].state)));
+  const saved=getSlots()[k];
+  if(!saved || !validMenuData(saved.state)){
+    alert(T('この保存スロットは読み込めませんでした。編集中の内容は保持しています。','This save slot could not be opened. Your current menu is unchanged.'));
+    return;
+  }
+  state=migrate(JSON.parse(JSON.stringify(saved.state)));
   save(); syncUI(); render(); resetHistory(); noticeProData(state);
 };
 $('#slotDelBtn').onclick=()=>{
   const k=$('#slotSel').value; if(!k) return;
   if(!confirm(T('スロット「'+k+'」を削除しますか？','Delete slot “'+k+'”?'))) return;
   const slots=getSlots(); delete slots[k];
-  try{ localStorage.setItem(SLOTKEY,JSON.stringify(slots)); refreshSlots(); }
+  try{ writeCollection(SLOTKEY,slots); refreshSlots(); }
   catch(e){ toast(T('削除を保存できませんでした。','Could not save the deletion.')); }
 };
 refreshSlots();
@@ -3525,9 +3570,7 @@ $('#impInput').onchange=e=>{
     const previous=state;
     try{
       const o=JSON.parse(r.result);
-      if(!o?.shop || !o.foot || !Array.isArray(o.categories) ||
-         !o.categories.every(c=>Array.isArray(c?.items) && c.items.every(it=>it && typeof it==='object') &&
-           (c.page==null || Number.isSafeInteger(+c.page) && +c.page>=1))) throw Error('Invalid menu');
+      if(!validMenuData(o)) throw Error('Invalid menu');
       state=migrate(o);
       syncUI(); render();
     }catch(err){
@@ -3537,6 +3580,7 @@ $('#impInput').onchange=e=>{
     }
     save(); resetHistory(); noticeProData(state);
   };
+  r.onerror=()=>alert(T('このファイルは読み込めませんでした。','This file could not be opened.'));
   r.readAsText(f);
 };
 // Japanese paired with a human-readable second line, stored as normal editable fields.
@@ -4041,6 +4085,10 @@ else if(H==='app'){ showApp('app_link'); }
 else if(EN || readMenu()) showApp(EN?'english_entry':'saved_menu');
 }
 applyDeepLink();
+if(menuRecoveryRaw!==null){
+  menuStatus('error',T('以前の保存を確認','Check previous save'));
+  toast(T('以前の保存データを読み込めませんでした。元データは次の保存時に控えを残します。','The previous save could not be opened. Its original data will be kept as a recovery copy before saving again.'));
+}
 // 同じページを開いたままハッシュだけ変わったとき（記事やガイドのリンクを
 // 続けて押した場合など）にも反映する。これが無いと2つ目のリンクが無反応に見える。
 addEventListener('hashchange', applyDeepLink);
