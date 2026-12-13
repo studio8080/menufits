@@ -56,6 +56,30 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
 .feat p{font-size:14px;margin:0}
 .plan .soon{font-size:12.5px;color:#8a3b17;margin:8px 0 0}
 .langsw{font-size:13px}
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
+a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
+a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
+a.koko-brand img:last-child{width:81px;height:auto}
+a.koko-brand:hover{border-color:#ad7815;box-shadow:0 2px 6px #704d1726}
+a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ a.koko-brand img:first-child{transition:transform .18s ease}
+ a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
+}
+@media print{a.koko-brand{display:none!important}}
+.latest-update{--news:#81451c;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
+.latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
+.latest-update summary::-webkit-details-marker{display:none}
+.latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
+.latest-update[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
+.latest-update summary:focus-visible{outline:3px solid var(--news);outline-offset:2px}
+.latest-update summary span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#505663}
+.latest-update summary b{background:var(--news);color:white;font-size:12px;padding:2px 7px;border-radius:4px}
+.latest-update strong{font-size:14px;line-height:1.5;letter-spacing:normal}
+.latest-update .update-info{padding:4px 14px 14px;line-height:1.7}
+.latest-update .update-info div+div{margin-top:6px}
+.latest-update a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;color:var(--news)}
+@media print{.latest-update{display:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"MenuFits","url":"https://menufits.kokokikaku.com/en/",
@@ -103,6 +127,10 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
       <a class="btn big primary" href="../?lang=en#washoku">Open the sushi sample</a>
       <a class="btn big" href="../?lang=en#blank">Start from a blank page</a>
     </div>
+    <details class="latest-update">
+      <summary><span><b>Latest update</b><time datetime="2026-12-13">13 Dec 2026</time></span><strong>3 new Pro menus, 3 patterns and 2 frames</strong></summary>
+      <div class="update-info"><div>Open Bilingual menus to try Bakery, Sushi or Gelato. New patterns include Gingham, Rain and Confetti. Choose Rounded or Rails for the frame.</div><div>The editor now opens even if a save is damaged. An unreadable JSON file leaves your menu intact.</div></div>
+    </details>
     <div class="demo" aria-hidden="true">
       <span class="jp">握り</span><span class="en">Nigiri · two pieces</span>
       <span class="it"><span>Tuna <small style="color:#8b8578">— maguro, lean bluefin</small></span><span>$7.50</span></span>
@@ -183,7 +211,7 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
         <p class="lead">For more polish and several menus. Not a subscription.</p>
         <ul>
           <li>All 11 designs, 378 font pairings</li>
-          <li>23 background patterns, 8 frames, custom colours</li>
+          <li>26 background patterns, 10 frames, custom colours</li>
           <li>Front and back covers, booklets of 3+ pages</li>
           <li>Free-placement text and image blocks</li>
           <li>Unlimited save slots, item library, shop profiles</li>
@@ -240,7 +268,7 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
     <a href="privacy.html">Privacy</a>
     <a href="../tokushoho.html" lang="ja">特定商取引法に基づく表記</a>
     <a href="../?lang=ja" lang="ja">日本語</a>
-    <a href="https://kokokikaku.com/" target="_blank" rel="noopener">Operated by Koko Kikaku (Japan)</a>
+    <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="../assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="../assets/brand/koko-wordmark.webp" alt="Koko Kikaku" width="81" height="33"></a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">Contact</a>
   </div>
 
