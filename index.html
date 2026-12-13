@@ -488,6 +488,8 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .chip b{position:absolute;left:0;right:0;bottom:0;font-size:8.5px;font-weight:600;
   letter-spacing:.03em;color:#4c473c;background:rgba(255,255,254,.85);padding:2px 0 3px;text-align:center;line-height:1}
 .chip .dv{position:absolute;inset:5px 5px 14px}
+.dv-roundline{border:1px solid #8a6d3a;border-radius:8px}
+.dv-rails{border-block:3px double #8a6d3a}
 .dv-frame{border:1.2px solid #8a6d3a}
 .dv-double{border:1px solid #8a6d3a;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4.5px rgba(138,109,58,.55)}
 .dv-corner{background:
@@ -1010,6 +1012,9 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .pattern-w{position:absolute;inset:-50%;pointer-events:none;opacity:var(--pat-op,.08);
   --pc:var(--pat-col,color-mix(in srgb,var(--ink) 80%,transparent));
   transform:translate(var(--pat-x,0mm),var(--pat-y,0mm)) scale(var(--pat-scale,1))}
+.p-gingham{background-image:linear-gradient(90deg,var(--pc) 50%,transparent 50%),linear-gradient(var(--pc) 50%,transparent 50%);background-size:8mm 8mm;background-blend-mode:multiply}
+.p-rain{background:repeating-linear-gradient(110deg,var(--pc) 0 .22mm,transparent .22mm 2mm,var(--pc) 2mm 2.6mm,transparent 2.6mm 7mm)}
+.p-confetti{background-image:radial-gradient(ellipse 1mm .5mm at 25% 80%,var(--pc) 95%,transparent),radial-gradient(circle at 76% 40%,var(--pc) .7mm,transparent .75mm),linear-gradient(45deg,transparent 39%,var(--pc) 40% 60%,transparent 61%);background-size:12mm 12mm,12mm 12mm,2mm 2mm;background-position:0 0,0 0,4mm 3mm;background-repeat:repeat,repeat,no-repeat}
 .p-dots{background-image:radial-gradient(var(--pc) .32mm,transparent .38mm);background-size:3.8mm 3.8mm}
 .p-grid{background-image:
   linear-gradient(var(--pc) .18mm,transparent .18mm),
@@ -1066,6 +1071,9 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 
 .deco-w{position:absolute;inset:0;pointer-events:none;
   --dc:var(--deco-col,color-mix(in srgb,var(--accent) 82%,var(--ink)))}
+.x-roundline::before,.x-rails::before{content:"";position:absolute;inset:var(--deco-in,6.5mm)}
+.x-roundline::before{border:1.2pt solid var(--dc);border-radius:7mm}
+.x-rails::before{border-block:3pt double var(--dc)}
 .x-frame::before{content:"";position:absolute;inset:var(--deco-in,6.5mm);border:.6pt solid var(--dc)}
 .x-double::before{content:"";position:absolute;inset:var(--deco-in,6.5mm);border:.5pt solid var(--dc)}
 .x-double::after{content:"";position:absolute;inset:calc(var(--deco-in,6.5mm) + 1.7mm);border:1.5pt solid color-mix(in srgb,var(--dc) 50%,transparent)}
@@ -1208,7 +1216,8 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 #starterCards small{padding:0;font-weight:400}
 @media print{.starters{display:none}}
 #starterCards button::after{content:"→"}
-#starterCards button{justify-content:space-between}
+#starterCards button{justify-content:space-between;overflow-wrap:anywhere}
+#starterCards .starter-pro{flex:none;font-size:10px;color:#714300;background:#ffefc6;padding:3px 5px;border-radius:4px}
 #starterCards small{margin-left:auto}
 #starterCards button::after{margin-left:0}
 @media screen and (max-width:900px){
@@ -1318,6 +1327,33 @@ body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
 #fitsDemo #fitsRestore{color:var(--action);text-decoration:underline}
 #fitsDemo [hidden],.fits-intro[hidden]{display:none!important}
 @media print{#fitsDemo,.fits-intro{display:none!important}}
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
+a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
+a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
+a.koko-brand img:last-child{width:81px;height:auto}
+a.koko-brand:hover{border-color:#ad7815;box-shadow:0 2px 6px #704d1726}
+a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ a.koko-brand img:first-child{transition:transform .18s ease}
+ a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
+}
+@media print{a.koko-brand{display:none!important}}
+.latest-update{--news:#81451c;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
+.latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
+.latest-update summary::-webkit-details-marker{display:none}
+.latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
+.latest-update[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
+.latest-update summary:focus-visible{outline:3px solid var(--news);outline-offset:2px}
+.latest-update summary span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#505663}
+.latest-update summary b{background:var(--news);color:white;font-size:12px;padding:2px 7px;border-radius:4px}
+.latest-update strong{font-size:14px;line-height:1.5;letter-spacing:normal}
+.latest-update .update-info{padding:4px 14px 14px;line-height:1.7}
+.latest-update .update-info div+div{margin-top:6px}
+.latest-update a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;color:var(--news)}
+@media print{.latest-update{display:none!important}}
+.menuCanvas .latest-update{width:calc(100% - 24px);margin:10px auto 0}
+body.proofing .latest-update{display:none}
+.sidefoot a.koko-brand,.lprow a.koko-brand{display:inline-flex}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -1363,7 +1399,11 @@ body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
       <button class="lpbtn primary lpstart" data-sample="cafe">サンプルから始める</button>
       <button class="lpbtn lpstart" data-sample="blank">白紙から作る</button>
     </div>
-    <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
+    <details class="latest-update">
+      <summary><span><b>最新の更新</b><time datetime="2026-12-13">2026年12月13日</time></span><strong>Proに併記テンプレート3種・背景3柄・飾り枠2種を追加</strong></summary>
+      <div class="update-info"><div>「日本語＋外国語のメニュー」でベーカリー・寿司・ジェラートを選べます。背景にギンガム・時雨・紙吹雪、飾り枠に角丸・上下線を追加しました。</div><div>保存データが壊れていても起動でき、読み込めないJSONを開いても編集中のメニューを保持します。</div><a href="releases.html" target="_blank" rel="noopener">更新履歴を見る</a></div>
+    </details>
+        <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
   </section>
   <section class="lpsec">
     <h2>３つの特徴</h2>
@@ -1402,7 +1442,7 @@ body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
         <p class="lead">作り込みと作り分けのための上乗せ。月額課金ではありません。</p>
         <ul>
           <li>デザイン全11種・書体378通り</li>
-          <li>背景パターン23種・飾り枠8種、色の個別調整</li>
+          <li>背景パターン26種・飾り枠10種、色の個別調整</li>
           <li>表紙・裏表紙と3ページ以上の冊子</li>
           <li>自由配置のテキスト・画像ブロック</li>
           <li>スロット保存が無制限、品目ライブラリ、店舗プロフィール</li>
@@ -1464,7 +1504,7 @@ body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
       <a href="privacy.html">プライバシー・免責</a><span>・</span>
       <a href="tokushoho.html">特定商取引法に基づく表記</a><span>・</span>
       <a href="https://zenginpon.kokokikaku.com/" target="_blank" rel="noopener" data-en-hide>姉妹ツール 全銀ポン（振込データ変換）</a><span data-en-hide>・</span>
-      <a href="https://kokokikaku.com/" target="_blank" rel="noopener">運営：ここ企画</a>
+      <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener" data-en="Contact">お問い合わせ</a>
     </div>
     <div class="lprow lpshare">
@@ -1767,7 +1807,7 @@ body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
       <a href="privacy.html" data-en-href="en/privacy.html" data-en="Privacy">プライバシー・免責</a>
       <a href="en/terms.html" hidden data-en-show>Terms &amp; refunds</a>
       <a href="tokushoho.html" data-en-hide>特定商取引法に基づく表記</a>
-      <a href="https://kokokikaku.com/" target="_blank" rel="noopener" data-en="Operated by Koko Kikaku">運営：ここ企画</a>
+      <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener" data-en="Contact">お問い合わせ</a>
       <a href="./?lang=ja" data-lang-switch data-en="日本語" hidden>English</a>
     </nav>
@@ -1788,7 +1828,8 @@ body.proofing .stagewrap{min-height:calc(100dvh - 62px)}
       </button>
       <button type="button" id="proofPrint" data-en="PDF / Print">PDF・印刷</button>
     </div>
-  <div class="stagewrap">
+  <div id="editorUpdate"></div>
+    <div class="stagewrap">
     <div class="warn" id="warn" data-en-html="Too much content to fit on one page. Use &lt;b&gt;Pg+&lt;/b&gt; on a category to move it to page 2, or trim items and descriptions.">内容が多く、自動調整でも1ページに収まりません。カテゴリーの <b>頁+</b> で2ページ目に送るか、品目・説明文を減らしてください。</div>
     <div class="warn fitnote" id="fitnote" data-en-html="Text has been shrunk slightly to fit one page. Moving a category to page 2 with &lt;b&gt;Pg+&lt;/b&gt; restores the full size.">1ページに収めるため、文字を自動で少し小さくしています。<b>頁+</b> で2ページ目に送ると、元の大きさに戻ります。</div>
     <div class="stagebox" id="stagebox"><div id="stage"></div></div>
@@ -2908,6 +2949,7 @@ $('#stage').addEventListener('pointerdown',e=>{
 // ロック地点から必ずこれを呼ぶ。決済ページへ直行させず、触った機能の名前と
 // 値段・買い切りである点・解放される内容を見せてから送り出す。
 const PRO_FEATURE_LABELS={
+  bilingual:T('Proの併記テンプレート','Pro bilingual templates'),
   price_revision:T('一括価格改定','Bulk price revision'),
   design:T('このデザイン','This design'), font_jp:T('この和文書体','This Japanese font'), font_en:T('この欧文書体','This Latin font'),
   pattern:T('この背景パターン','This background pattern'), deco:T('この飾り枠','This frame'),
@@ -2920,12 +2962,13 @@ const PRO_FEATURE_LABELS={
 const PRO_ITEMS=[
   ['price_revision',T('全品・カテゴリー別の価格改定、変更前後の確認と取消','Revise all prices or a category, preview and undo')],
   ['design',  T('デザインが全11種になる（今後の追加もそのまま使えます）','All 11 designs (and any added later)')],
-  ['material',T('書体378通り・背景パターン23種・飾り枠8種。紙や文字の色も個別に調整','378 font pairings, 23 patterns, 8 frames, and custom paper and text colours')],
+  ['material',T('書体378通り・背景パターン26種・飾り枠10種。紙や文字の色も個別に調整','378 font pairings, 26 patterns, 10 frames, and custom paper and text colours')],
   ['cover',   T('表紙・裏表紙を付けて、3ページ以上の冊子にできる','Front and back covers, and booklets of three pages or more')],
   ['layout',  T('自由配置ブロックと、テンプレート文字のその場ドラッグ・拡大縮小','Free-placement text and image blocks; drag and resize any template text')],
   ['reuse',   T('スロット保存が無制限に。品目ライブラリと店舗プロフィールも','Unlimited save slots, an item library and shop profiles')],
 ];
 const PRO_GROUP={
+  bilingual:'design',
   price_revision:'price_revision',
   design:'design', font_jp:'material', font_en:'material', pattern:'material',
   deco:'material', color:'material', bgimg:'material',
@@ -3038,9 +3081,11 @@ const PATTERNS=[['',T('なし','None')],['washi',T('和紙','Washi')],['seigaiha
   ['grid',T('方眼','Grid')],['stripe',T('斜線','Stripe')],['check',T('市松','Check')],['linen',T('リネン','Linen')],
   ['herr',T('杉綾','Herringbone')],['wave',T('波','Wave')],['diam',T('ダイヤ','Diamond')],['zig',T('山道','Zigzag')],['rings',T('輪','Rings')],['cross',T('十字','Cross')],
   ['terrazzo',T('テラゾー','Terrazzo')],['fans',T('扇','Fans')],['leafp',T('リーフ','Leaf')],['tilem',T('タイル','Tile')],
-  ['sashiko',T('刺し子','Sashiko')],['star',T('星','Star')],['bubble',T('泡','Bubble')],['tri',T('三角','Triangle')],['argyle',T('アーガイル','Argyle')],['hex',T('六角','Hexagon')]];
+  ['sashiko',T('刺し子','Sashiko')],['star',T('星','Star')],['bubble',T('泡','Bubble')],['tri',T('三角','Triangle')],['argyle',T('アーガイル','Argyle')],['hex',T('六角','Hexagon')],
+  ['gingham',T('ギンガム','Gingham')],['rain',T('時雨','Rain')],['confetti',T('紙吹雪','Confetti')]];
 const DECOS=[['',T('なし','None')],['frame',T('細枠','Thin')],['double',T('二重','Double')],['corner',T('角','Corners')],['ornfr',T('飾り','Ornate')],
-  ['stitch',T('点線','Stitch')],['deco2',T('太枠','Thick')],['ticket',T('チケット','Ticket')],['flor',T('花角','Floral')]];
+  ['stitch',T('点線','Stitch')],['deco2',T('太枠','Thick')],['ticket',T('チケット','Ticket')],['flor',T('花角','Floral')],
+  ['roundline',T('角丸','Rounded')],['rails',T('上下線','Rails')]];
 const patWrap=$('#patChips');
 PATTERNS.forEach(([id,nm])=>{
   const locked=FREE_PAT.indexOf(id)<0;
@@ -3596,30 +3641,87 @@ const menuWords={
   "it":["Caffè","Pranzo","Bevande","Dolci","Menù","Contorni","Caffè della casa","Caffellatte","Latte al matcha","Bibita allo yuzu","Budino al matcha","Cheesecake","Crostata di stagione","Gelato alla vaniglia","Menù con salmone alla griglia","Menù con pollo teriyaki","Menù con tempura","Menù con burger di tofu","Frittata arrotolata al dashi","Tofu freddo","Edamame","Zuppa di miso"],
   "pt":["Café","Almoço","Bebidas","Sobremesas","Menus","Acompanhamentos","Café da casa","Café com leite","Latte de matcha","Refrigerante de yuzu","Pudim de matcha","Cheesecake","Tarte da época","Gelado de baunilha","Menu de salmão grelhado","Menu de frango teriyaki","Menu de tempura","Menu de hambúrguer de tofu","Omelete japonesa com dashi","Tofu frio","Edamame","Sopa de miso"]
 };
+// Title, two headings, then three dishes per heading. Prices are sample yen amounts.
+const proMenus=[
+  {name:'小麦の庭',nameEn:'KOMUGI',design:'terra',pattern:'gingham',deco:'roundline',accent:'#935126',prices:[360, 180, 260, 220, 320, 240],labels:{
+    "ja":["ベーカリー","食事パン","菓子パン","バゲット","塩パン","くるみパン","あんパン","シナモンロール","メロンパン"],
+    "en":["Bakery","Bread","Sweet buns","Baguette","Salt butter roll","Walnut bread","Red bean bun","Cinnamon roll","Melon pan"],
+    "ko":["베이커리","식사빵","단팥빵과 간식빵","바게트","소금빵","호두빵","단팥빵","시나몬 롤","멜론빵"],
+    "zh-Hans":["面包店","主食面包","甜面包","法棍","盐面包","核桃面包","红豆面包","肉桂卷","蜜瓜面包"],
+    "zh-Hant":["麵包店","主食麵包","甜麵包","法棍","鹽可頌","核桃麵包","紅豆麵包","肉桂捲","菠蘿麵包"],
+    "fr":["Boulangerie","Pains","Brioches","Baguette","Pain au beurre salé","Pain aux noix","Brioche aux haricots rouges","Roulé à la cannelle","Melon pan"],
+    "de":["Bäckerei","Brot","Süßgebäck","Baguette","Salzbrötchen","Walnussbrot","Brötchen mit Bohnenpaste","Zimtschnecke","Melonpan"],
+    "es":["Panadería","Panes","Bollería","Baguette","Pan salado","Pan de nuez","Bollo de judías rojas","Rollo de canela","Melonpan"],
+    "it":["Panetteria","Pane","Dolci","Baguette","Panino al sale","Pane alle noci","Panino con fagioli rossi","Girella alla cannella","Melonpan"],
+    "pt":["Padaria","Pães","Pães doces","Baguete","Pão com sal","Pão de nozes","Pão de feijão vermelho","Rolo de canela","Melonpan"],
+  }},
+  {name:'鮨 なぎさ',nameEn:'NAGISA',design:'lum',pattern:'rain',deco:'rails',accent:'#315879',prices:[380, 340, 300, 520, 360, 390],labels:{
+    "ja":["寿司","握り","巻き物","まぐろ","真鯛","蒸し海老","鉄火巻き","かっぱ巻き","納豆巻き"],
+    "en":["Sushi","Nigiri","Rolls","Tuna","Sea bream","Steamed shrimp","Tuna roll","Cucumber roll","Natto roll"],
+    "ko":["초밥","쥠초밥","김초밥","참치","참돔","찐 새우","참치말이","오이말이","낫토말이"],
+    "zh-Hans":["寿司","握寿司","寿司卷","金枪鱼","真鲷","蒸虾","金枪鱼卷","黄瓜卷","纳豆卷"],
+    "zh-Hant":["壽司","握壽司","壽司卷","鮪魚","真鯛","蒸蝦","鮪魚卷","小黃瓜卷","納豆卷"],
+    "fr":["Sushis","Nigiris","Makis","Thon","Daurade","Crevette vapeur","Maki au thon","Maki au concombre","Maki au natto"],
+    "de":["Sushi","Nigiri","Maki","Thunfisch","Meerbrasse","Gedämpfte Garnele","Thunfischrolle","Gurkenrolle","Nattō-Rolle"],
+    "es":["Sushi","Nigiri","Maki","Atún","Dorada","Gamba al vapor","Maki de atún","Maki de pepino","Maki de natto"],
+    "it":["Sushi","Nigiri","Maki","Tonno","Orata","Gambero al vapore","Maki al tonno","Maki al cetriolo","Maki al natto"],
+    "pt":["Sushi","Nigiri","Maki","Atum","Dourada","Camarão ao vapor","Maki de atum","Maki de pepino","Maki de natto"],
+  }},
+  {name:'空のジェラート',nameEn:'SORA',design:'pop',pattern:'confetti',deco:'roundline',accent:'#b04358',prices:[420, 550, 480, 520, 560, 460],labels:{
+    "ja":["ジェラート","定番","季節の果物","ミルク","ピスタチオ","抹茶","いちご","白桃","レモン"],
+    "en":["Gelato","Classics","Seasonal fruit","Milk","Pistachio","Matcha","Strawberry","White peach","Lemon"],
+    "ko":["젤라토","기본 메뉴","제철 과일","우유","피스타치오","말차","딸기","백도","레몬"],
+    "zh-Hans":["意式冰淇淋","经典","时令水果","牛奶","开心果","抹茶","草莓","白桃","柠檬"],
+    "zh-Hant":["義式冰淇淋","經典","當季水果","牛奶","開心果","抹茶","草莓","白桃","檸檬"],
+    "fr":["Glaces","Classiques","Fruits de saison","Lait","Pistache","Matcha","Fraise","Pêche blanche","Citron"],
+    "de":["Eisdiele","Klassiker","Obst der Saison","Milch","Pistazie","Matcha","Erdbeere","Weißer Pfirsich","Zitrone"],
+    "es":["Heladería","Clásicos","Fruta de temporada","Leche","Pistacho","Matcha","Fresa","Melocotón blanco","Limón"],
+    "it":["Gelateria","Classici","Frutta di stagione","Latte","Pistacchio","Matcha","Fragola","Pesca bianca","Limone"],
+    "pt":["Gelataria","Clássicos","Fruta da época","Leite","Pistácio","Matcha","Morango","Pêssego branco","Limão"],
+  }},
+];
+function proMenuSample(preset,lang){
+  const next=fresh('cafe'), jp=preset.labels.ja, words=preset.labels[lang];
+  const {design,pattern,deco,accent,name,nameEn}=preset;
+  Object.assign(next,{design,pattern,deco,accent,cur:'pre',cols:1,patOp:.055,
+    shop:{name,nameEn,tagline:''},foot:{l1:jp[0],l2:words[0]}});
+  next.categories=[0,1].map(g=>C(jp[g+1],words[g+1],[0,1,2].map(k=>{
+    const i=g*3+k;
+    return I(jp[i+3],String(preset.prices[i]),words[i+3]);
+  })));
+  return next;
+}
 const sampleLanguage=$('#starterLang');
 function showBilingualChoices(){
   const code=sampleLanguage.value, words=menuWords[code], jp=menuWords.ja;
   const cards=$('#starterCards'); cards.replaceChildren();
-  for(const type of [0,1]){
+  for(let type=0;type<2+proMenus.length;type++){
+    const preset=proMenus[type-2];
     const b=document.createElement('button');
-    b.type='button'; b.textContent=jp[type];
-    const foreign=document.createElement('small'); foreign.lang=code; foreign.textContent=words[type];
+    b.type='button'; b.textContent=preset?preset.labels.ja[0]:jp[type];
+    if(preset){
+      const tag=document.createElement('b');tag.className='starter-pro';tag.textContent='PRO';b.prepend(tag);
+    }
+    const foreign=document.createElement('small'); foreign.lang=code; foreign.textContent=preset?preset.labels[code][0]:words[type];
     b.append(foreign); cards.append(b);
     b.onclick=()=>{
+      if(preset && proGate('bilingual')) return;
       if(!confirm(T('編集中のメニューを見本に切り替えますか？「元に戻す」で戻せます。','Open this sample in place of your menu? Undo will bring it back.'))) return;
       flushCommit();
-      const price=type?[1280,1180,1350,1100,480,350,380,220]:[500,580,650,550,480,560,650,400];
-      const next=fresh('cafe');
-      next.design='edit'; next.cur='pre'; next.cols=1; next.fs=1.07;
-      next.shop={name:'喫茶 こもれび',nameEn:'KOMOREBI',tagline:type?'11:00 – 14:00':'09:00 – 17:00'};
-      next.foot={l1:'喫茶 こもれび',l2:'KOMOREBI'};
-      next.categories=[0,1].map(group=>{
-        const title=2+type*2+group;
-        return C(jp[title],words[title],[0,1,2,3].map(k=>{
-          const i=group*4+k, j=6+type*8+i;
-          return I(jp[j],String(price[i]),words[j]);
-        }));
-      });
+      const next=preset?proMenuSample(preset,code):fresh('cafe');
+      if(!preset){
+        const price=type?[1280,1180,1350,1100,480,350,380,220]:[500,580,650,550,480,560,650,400];
+        next.design='edit'; next.cur='pre'; next.cols=1; next.fs=1.07;
+        next.shop={name:'喫茶 こもれび',nameEn:'KOMOREBI',tagline:type?'11:00 – 14:00':'09:00 – 17:00'};
+        next.foot={l1:'喫茶 こもれび',l2:'KOMOREBI'};
+        next.categories=[0,1].map(group=>{
+          const title=2+type*2+group;
+          return C(jp[title],words[title],[0,1,2,3].map(k=>{
+            const i=group*4+k, j=6+type*8+i;
+            return I(jp[j],String(price[i]),words[j]);
+          }));
+        });
+      }
       state=next; save(); flushCommit(); syncUI(); render();
       proofToggle.focus({preventScroll:true}); window.scrollTo(0,0);
     };
@@ -4456,6 +4558,30 @@ setTimeout(fit,600);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
 })();
+</script>
+<script>
+{
+  const update=document.querySelector('.latest-update');
+  const copy=update.cloneNode(true);
+  if(document.documentElement.lang==='en'){
+    const summary=copy.querySelector('summary');
+    summary.querySelector('b').textContent='Latest update';
+    summary.querySelector('time').textContent='13 Dec 2026';
+    summary.querySelector('strong').textContent='3 new Pro menus, 3 patterns and 2 frames';
+    copy.querySelector('.update-info div').textContent='Open Bilingual menus to try Bakery, Sushi or Gelato. New patterns include Gingham, Rain and Confetti. Choose Rounded or Rails for the frame.';
+    copy.querySelector('.update-info div+div').textContent='The editor now opens even if a save is damaged. An unreadable JSON file leaves your menu intact.';
+    copy.querySelector('a')?.remove();
+    update.replaceWith(copy.cloneNode(true));
+  }
+  document.getElementById('editorUpdate').replaceWith(copy);
+  document.querySelectorAll('.latest-update').forEach(panel=>{
+    panel.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && panel.open){
+        event.stopPropagation(); panel.open=false; panel.querySelector('summary').focus();
+      }
+    });
+  });
+}
 </script>
 </body>
 </html>
