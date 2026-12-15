@@ -151,18 +151,26 @@ html[lang="en"] #lp{display:none}
 .skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip-link:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;
   padding:10px 16px;border-radius:8px;background:#26231c;color:#fff;outline:2px solid #26231c;outline-offset:2px}
-.lph{display:flex;align-items:center;padding:26px 0 0}
+.lph{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;padding:20px 0 0}
 .lpbrand{display:flex;align-items:center;gap:10px;font-family:var(--f-en-sans);font-size:20px;font-weight:600;letter-spacing:.06em}
 .lplogo{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
   background:#26231c;color:#f2ead8;font-family:Georgia,serif;font-size:19px}
 .lpkana{font-family:var(--f-gothic);font-size:11.5px;font-weight:500;color:#8b8578;letter-spacing:.14em;margin-top:4px}
-.lphnav{margin-left:auto;display:flex;align-items:center;gap:18px}
-.lphnav a{font-family:var(--f-gothic);font-size:12.5px;font-weight:600;letter-spacing:.08em;color:#6c675b;text-decoration:none;white-space:nowrap}
+.lphnav{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.lphnav a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--f-gothic);font-size:12.5px;font-weight:600;letter-spacing:.08em;color:#6c675b;text-decoration:none;white-space:nowrap}
 .lphnav a:hover{color:#1c1912}
-@media(max-width:640px){.lphnav{gap:12px}.lphnav a{font-size:11.5px}.lphnav a.opt{display:none}}
+.lphnav .updates-nav{color:#81451c;text-decoration:underline;text-underline-offset:5px}
+.lphnav a:focus-visible,.release-brief:focus-visible{outline:3px solid #81451c;outline-offset:2px}
+@media(max-width:640px){.lphnav{column-gap:12px}.lphnav a{font-size:11.5px}.lphnav a.opt{display:none}}
 .lphero{padding:64px 0 54px;text-align:center}
+@media(max-width:480px),(min-width:641px) and (max-width:720px){.lpkana{display:none}}
+@media(max-width:480px){
+  .lph{padding-top:12px}
+  .lphero{padding-top:32px}
+}
 .lpeyebrow{font-family:var(--f-en-sans);font-size:clamp(10px,1.2vw,12px);font-weight:600;letter-spacing:.42em;color:#a3785a;margin-bottom:22px}
 .lphero h1{font-family:var(--f-mincho);font-size:clamp(30px,5vw,46px);font-weight:500;letter-spacing:.06em;line-height:1.5;margin:0 0 20px}
+@media(max-width:380px){.lphero h1{font-size:clamp(24px,7.75vw,29px)}}
 .lphero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(201,162,39,.4) 62% 90%,transparent 90%)}
 .lplead{font-size:clamp(13.5px,1.6vw,15.5px);line-height:2.1;color:#6c675b;letter-spacing:.06em;margin:0 0 30px}
 .lpcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -174,6 +182,12 @@ html[lang="en"] #lp{display:none}
 .lpbtn.primary{background:#26231c;color:#f7f4ec}
 .lpbtn.primary:hover{background:#312d24}
 .lpbtn.mini{padding:9px 16px;font-size:12.5px;border-width:1px}
+@media(max-width:480px) and (max-height:650px){
+  .lphero{padding-top:16px}
+  .lpeyebrow,.lphero h1{margin-bottom:12px}
+  .lplead{line-height:1.8;margin-bottom:18px}
+  .lphero .lpcta{gap:8px}
+}
 .lpnote{margin-top:20px;font-size:12px;color:#9a948a;letter-spacing:.06em}
 .lpsec{padding:44px 0;border-top:1px solid rgba(28,25,18,.08)}
 .lpsec h2{font-family:var(--f-mincho);font-size:clamp(19px,2.6vw,24px);font-weight:600;letter-spacing:.18em;text-align:center;margin:0 0 8px}
@@ -1444,6 +1458,18 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 @media print{a.koko-brand{display:none!important}}
 .latest-update{--news:#81451c;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
 .latest-update[hidden]{display:none}
+#lp .latest-update summary span{flex-wrap:wrap;row-gap:2px}
+.release-brief{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 12px;
+  width:fit-content;max-width:100%;min-height:44px;margin:14px auto;padding:8px 24px 8px 0;
+  text-align:left;color:#33291d;font:13px/1.6 var(--f-gothic);text-decoration:none}
+.release-brief span{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#60594f;font-size:12px}
+.release-brief b{color:#81451c}
+.release-brief strong{text-wrap:balance;text-decoration:underline;text-decoration-color:#81451c80;text-underline-offset:3px}
+.release-brief::after{content:"";position:absolute;right:6px;width:7px;height:7px;border:solid #81451c;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.release-brief:hover strong{text-decoration-color:currentColor}
+.latest-update:not([hidden]) + .release-brief{display:none}
+@media(max-width:540px){.release-brief{justify-content:flex-start}}
+@media print{.release-brief{display:none}}
 .latest-update{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .latest-update details{min-width:0}
 .latest-update .update-dismiss{margin:4px 6px 4px 0;min-width:44px;min-height:44px;padding:0 8px;border:1px solid #81451c55;border-radius:5px;background:#fff;color:#733d18;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
@@ -1537,6 +1563,7 @@ body.proofing .latest-update{display:none}
   <header class="lph">
     <div class="lpbrand"><span class="lplogo">M</span>MenuFits<span class="lpkana">メニューフィッツ</span></div>
     <nav class="lphnav" aria-label="サイト内">
+      <a class="updates-nav" href="releases.html">更新情報</a>
       <a href="articles.html">読みもの</a>
       <a class="opt" href="templates.html">テンプレート</a>
       <a class="opt" href="pro.html">料金</a>
@@ -1560,7 +1587,8 @@ body.proofing .latest-update{display:none}
       </details>
       <button type="button" class="update-dismiss">閉じる</button>
     </section>
-        <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
+    <a class="release-brief" href="releases.html"><span><b>最新の更新</b></span><strong>更新履歴を見る</strong></a>
+    <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
   </section>
   <section class="lpsec">
     <h2>３つの特徴</h2>
@@ -5222,6 +5250,12 @@ setTimeout(fit,600);
   const releaseId = landing.dataset.releaseId || version;
   if (!/^\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?$/.test(releaseId)) return;
   landing.querySelector('a').setAttribute('href', 'releases.html#' + releaseId);
+  // Keep the home-page link current even after dismissal or when storage is blocked.
+  const brief = document.querySelector('#lp .release-brief');
+  if (brief) {
+    brief.setAttribute('href', 'releases.html#' + releaseId);
+    brief.replaceChildren(...Array.from(landing.querySelector('summary').children, child => child.cloneNode(true)));
+  }
   const key = 'menufits.releaseNotice.' + releaseId;
   const storageNames = ['localStorage', 'sessionStorage'];
   for (const name of storageNames) {
