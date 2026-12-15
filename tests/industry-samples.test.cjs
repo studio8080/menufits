@@ -45,4 +45,3 @@ test('the new sample’s content is available with a safe free fallback, not an 
   }
  }
 });
-
