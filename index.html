@@ -49,7 +49,7 @@
    ============================================================ */
 
 /* ---- 表示言語（英語UI。INTERNATIONAL-PLAN.md §5-1） -------------------
-   ?lang=en / ?lang=ja → localStorage の menufitsLang → 日本語、の順で決める。
+   ?lang=ja / en / fr / it（fr・it はプレビュー）→ localStorage の menufitsLang → 日本語、の順で決める。
    ブラウザの言語設定では切り替えない（日本語の利用者の挙動を変えないため）。
    文字列は T('日本語','English') でその場に並べて持つ。**直すときは両方。**
    解析のローダーより先に置いているのは、ui_lang を送るため。
@@ -57,14 +57,307 @@
 (function(){
   var lang='ja';
   try{
-    var q=(location.search.match(/[?&]lang=(en|ja)(?:&|$)/)||[])[1];
+    var q=(location.search.match(/[?&]lang=(en|ja|fr|it)(?:&|$)/)||[])[1];
     if(q){ lang=q; try{ localStorage.setItem('menufitsLang',q); }catch(e){} }
-    else if(localStorage.getItem('menufitsLang')==='en') lang='en';
+    else { const saved=localStorage.getItem('menufitsLang'); if(['ja','en','fr','it'].includes(saved))lang=saved; }
   }catch(e){}
   window.MENUFITS_LANG=lang;
-  window.T=function(ja,en){ return window.MENUFITS_LANG==='ja' ? ja : en; };
-  if(lang==='en'){ try{
-    document.documentElement.lang='en';
+  // Preview dictionaries apply to interface strings only. Original texts, input and prices stay local.
+  const editorStrings={
+    "Language":["Langue","Lingua"],
+    "Contact":["Contact","Contatti"],
+    "Restaurant menus / A4 · no sign-up · runs in your browser":["Menus et tarifs A4 · sans inscription · dans le navigateur","Menu e listini A4 · senza registrazione · nel browser"],
+    "Restaurant menus / A4 · no sign-up · saved on device":["Menus A4 · sans inscription · enregistrés sur cet appareil","Menu A4 · senza registrazione · salvati sul dispositivo"],
+    "↩ Undo":["↩ Annuler","↩ Annulla"],
+    "Redo ↪":["Rétablir ↪","Ripeti ↪"],
+    "Bilingual menus":["Menus bilingues","Menu bilingui"],
+    "Second language":["Deuxième langue","Seconda lingua"],
+    "Opens an editable sample with prices in yen. Use Undo to go back.":["Exemple modifiable, prix en yens. Cliquez sur « Annuler » pour revenir en arrière.","Esempio modificabile con prezzi in yen. Scegli «Annulla» per tornare indietro."],
+    "Revise prices":["Modifier les prix","Modifica prezzi"],
+    "Undo last price revision":["Annuler la dernière modification des prix","Annulla l’ultima modifica dei prezzi"],
+    "Download last revision backup":["Télécharger la sauvegarde précédente","Scarica il backup precedente"],
+    "01 _ Design":["01 _ Style","01 _ Stile"],
+    "02 _ Colour":["02 _ Couleur","02 _ Colore"],
+    "Pick any accent colour":["Choisir la couleur d’accent","Scegli un colore in risalto"],
+    "Fine-tune (override each colour)":["Personnaliser les couleurs","Personalizza i colori"],
+    "Paper":["Papier","Carta"],
+    "Text":["Texte","Testo"],
+    "Pattern":["Motif","Motivo"],
+    "Frame":["Cadre","Cornice"],
+    "03 _ Fonts (Japanese × Latin)":["03 _ Polices (japonais et latin)","03 _ Caratteri (giapponesi e latini)"],
+    "Japanese: design default":["Japonais : police du modèle","Giapponese: carattere del modello"],
+    "Latin: design default":["Latin : police du modèle","Latino: carattere del modello"],
+    "04 _ Background & frame":["04 _ Fond et cadre","04 _ Sfondo e cornice"],
+    "Strength":["Intensité","Intensità"],
+    "Scale":["Échelle","Scala"],
+    "Offset":["Décalage","Posizione"],
+    "Margin":["Marge","Margine"],
+    "Background image (your own)":["Votre image de fond","La tua immagine di sfondo"],
+    "Choose image":["Choisir une image","Scegli immagine"],
+    "Remove":["Retirer","Rimuovi"],
+    "05 _ Layout":["05 _ Mise en page","05 _ Impaginazione"],
+    "Columns: design default":["Colonnes du modèle","Colonne del modello"],
+    "1 column":["1 colonne","1 colonna"],
+    "2 columns":["2 colonnes","2 colonne"],
+    "Price: ¥1,200":["Prix : ¥1,200","Prezzo: ¥1,200"],
+    "Price: 1,200 円":["Prix : 1,200 円","Prezzo: 1,200 円"],
+    "Price: no symbol (12.50)":["Prix sans symbole (12.50)","Prezzo senza simbolo (12.50)"],
+    "Price: $12.50":["Prix : $12.50","Prezzo: $12.50"],
+    "Price: £12.50":["Prix : £12.50","Prezzo: £12.50"],
+    "Price: €12.50":["Prix : €12.50","Prezzo: €12.50"],
+    "Price: 12,50 €":["Prix : 12,50 €","Prezzo: 12,50 €"],
+    "06 _ Images (optional)":["06 _ Images (facultatif)","06 _ Immagini (facoltative)"],
+    "Choose logo":["Choisir le logo","Scegli logo"],
+    "Header photo":["Photo d’en-tête","Foto di copertina"],
+    "07 _ Front & back cover":["07 _ Couvertures","07 _ Copertine"],
+    "08 _ Save & open":["08 _ Enregistrer et ouvrir","08 _ Salva e apri"],
+    "Save to slot":["Enregistrer une version","Salva una versione"],
+    "Open":["Ouvrir","Apri"],
+    "Slots are saved in this browser only. To move to another computer or keep a safe copy, save a file below.":["Les versions restent dans ce navigateur. Pour sauvegarder le menu ou le transférer, enregistrez un fichier ci-dessous.","Le versioni restano nel browser. Per conservarne una copia o trasferirle, salva un file qui sotto."],
+    "Slots are saved on this device only. To move to another computer or keep a safe copy, save a file below.":["Les versions restent sur cet appareil. Pour sauvegarder le menu ou le transférer, enregistrez un fichier ci-dessous.","Le versioni restano su questo dispositivo. Per conservarne una copia o trasferirle, salva un file qui sotto."],
+    "Save file (.json)":["Enregistrer (.json)","Salva file (.json)"],
+    "Open file":["Ouvrir un fichier","Apri file"],
+    "PDF / Print":["PDF / Imprimer","PDF / Stampa"],
+    "See Pro":["Découvrir Pro","Scopri Pro"],
+    "Unlock":["Activer","Attiva"],
+    "Already bought? Paste your key and press Unlock.":["Déjà acheté ? Collez votre clé et choisissez « Activer ».","Hai già acquistato? Incolla il codice e scegli «Attiva»."],
+    "09 _ My data (shops & items)":["09 _ Mes boutiques et articles","09 _ Negozi e articoli"],
+    "Save current shop info":["Enregistrer la boutique","Salva dati del negozio"],
+    "Apply":["Appliquer","Applica"],
+    "10 _ Start over":["10 _ Recommencer","10 _ Ricomincia"],
+    "Load a sample…":["Charger un exemple…","Carica un esempio…"],
+    "Café":["Café","Caffetteria"],
+    "Sushi (bilingual)":["Sushis (bilingue)","Sushi (bilingue)"],
+    "Izakaya (bilingual)":["Izakaya (bilingue)","Izakaya (bilingue)"],
+    "Ramen (bilingual)":["Ramen (bilingue)","Ramen (bilingue)"],
+    "Patisserie":["Pâtisserie","Pasticceria"],
+    "Ramen & extras":["Ramen et suppléments","Ramen ed extra"],
+    "Hair salon":["Salon de coiffure","Parrucchiere"],
+    "Shoe repair":["Cordonnerie","Calzolaio"],
+    "Photo studio":["Studio photo","Studio fotografico"],
+    "Art classes":["Cours d’art","Corsi d’arte"],
+    "Blank page":["Page vierge","Pagina vuota"],
+    "View: fit width":["Ajuster à la largeur","Adatta alla larghezza"],
+    "View: actual size":["Taille réelle","Dimensioni reali"],
+    "Help":["Aide (anglais)","Guida (inglese)"],
+    "Back to home":["Retour à l’accueil","Torna alla home"],
+    "Back to sheet ↑":["Retour au menu ↑","Torna al foglio ↑"],
+    "Back to the sheet ↑":["Retour au menu ↑","Torna al foglio ↑"],
+    "How it works":["Mode d’emploi (anglais)","Come funziona (inglese)"],
+    "Pricing":["Tarifs (anglais)","Prezzi (inglese)"],
+    "Release notes (Japanese)":["Nouveautés (japonais)","Novità (giapponese)"],
+    "Privacy":["Confidentialité (anglais)","Privacy (inglese)"],
+    "Home":["Accueil","Home"],
+    "Save JSON":["Enregistrer le JSON","Salva JSON"],
+    "Tools":["Outils","Strumenti"],
+    "Preview":["Aperçu","Anteprima"],
+    "Edit":["Modifier","Modifica"],
+    "Edit items & prices":["Articles et prix","Articoli e prezzi"],
+    "You can also tap text on the page.":["Ou touchez le texte sur la page.","Puoi anche toccare il testo sul foglio."],
+    "Items & prices":["Articles et prix","Articoli e prezzi"],
+    "Cancel":["Annuler","Annulla"],
+    "Save before going home?":["Enregistrer avant de revenir à l’accueil ?","Salvare prima di tornare alla home?"],
+    "Download a JSON copy":["Télécharger une copie JSON","Scarica una copia JSON"],
+    "Save and go home":["Enregistrer et revenir à l’accueil","Salva e torna alla home"],
+    "Go home without saving":["Revenir sans enregistrer","Torna senza salvare"],
+    "Undo (Ctrl+Z)":["Annuler (Ctrl+Z)","Annulla (Ctrl+Z)"],
+    "Redo (Ctrl+Shift+Z)":["Rétablir (Ctrl+Maj+Z)","Ripeti (Ctrl+Maiusc+Z)"],
+    "Back to design default":["Rétablir le modèle","Ripristina il modello"],
+    "Back to auto (text colour)":["Auto (couleur du texte)","Auto (colore del testo)"],
+    "Back to auto (accent)":["Auto (couleur d’accent)","Auto (colore in risalto)"],
+    "Bold":["Gras","Grassetto"],
+    "Underline":["Souligner","Sottolinea"],
+    "Highlight":["Surligner","Evidenzia"],
+    "Accent colour":["Couleur d’accent","Colore in risalto"],
+    "Clear formatting":["Effacer le formatage","Rimuovi formattazione"],
+    "Drag to move freely":["Glisser pour déplacer","Trascina per spostare"],
+    "Smaller text":["Réduire le texte","Riduci testo"],
+    "Larger text":["Agrandir le texte","Ingrandisci testo"],
+    "Reset position and size":["Rétablir la position et la taille","Ripristina posizione e dimensioni"],
+    "Move and resize this text (MenuFits Pro)":["Déplacer et redimensionner ce texte (MenuFits Pro)","Sposta e ridimensiona il testo (MenuFits Pro)"],
+    "Mincho (serif)":["Mincho (avec empattements)","Mincho (con grazie)"],
+    "Gothic & rounded (sans)":["Gothiques et arrondies","Gothic e arrotondati"],
+    "Display":["Fantaisie","Decorativi"],
+    "Serif":["Avec empattements","Con grazie"],
+    "Sans serif":["Sans empattements","Senza grazie"],
+    "Script":["Manuscrites","Corsivi"],
+    "Food and drink samples":["Exemples de menus","Esempi di menu"],
+    "Service price-list samples":["Exemples de tarifs","Esempi di listini"],
+    "License key (MNPRO-…)":["Clé de licence (MNPRO-…)","Codice licenza (MNPRO-…)"],
+    "Saved locally":["Enregistré ici","Salvato in locale"],
+    "The draft changed in another tab. Download a JSON copy.":["Le brouillon a changé dans un autre onglet. Téléchargez une copie JSON.","Bozza modificata in un’altra scheda. Scarica una copia JSON."],
+    "Local save failed. Download a JSON copy.":["Échec de l’enregistrement. Téléchargez une copie JSON.","Salvataggio non riuscito. Scarica una copia JSON."],
+    "Changed elsewhere · not saved":["Modifié ailleurs · non enregistré","Modificato altrove · non salvato"],
+    "Unsaved":["Non enregistré","Non salvato"],
+    "Pending":["En attente","In attesa"],
+    "Nothing more to undo":["Rien à annuler","Niente da annullare"],
+    "Undone":["Action annulée","Azione annullata"],
+    "Nothing to redo":["Rien à rétablir","Niente da ripetere"],
+    "Redone":["Action rétablie","Azione ripetuta"],
+    "Move up":["Monter","Sposta su"],
+    "Move down":["Descendre","Sposta giù"],
+    "Duplicate":["Dupliquer","Duplica"],
+    "Add / remove tag":["Ajouter ou retirer une étiquette","Aggiungi o rimuovi etichetta"],
+    "Save to item library":["Ajouter à la bibliothèque","Salva nella raccolta"],
+    "Add / replace photo":["Ajouter ou remplacer la photo","Aggiungi o sostituisci foto"],
+    "Remove photo":["Retirer la photo","Rimuovi foto"],
+    "Add below":["Ajouter en dessous","Aggiungi sotto"],
+    "Delete":["Supprimer","Elimina"],
+    "Item name":["Nom de l’article","Nome dell’articolo"],
+    "Tag":["Étiquette","Etichetta"],
+    "Description (optional)":["Description (facultatif)","Descrizione (facoltativa)"],
+    "Insert from item library":["Insérer depuis la bibliothèque","Inserisci dalla raccolta"],
+    "Move to next page":["Déplacer à la page suivante","Sposta alla pagina successiva"],
+    "Move to previous page":["Déplacer à la page précédente","Sposta alla pagina precedente"],
+    "Add category below":["Ajouter une catégorie en dessous","Aggiungi categoria sotto"],
+    "Category":["Catégorie","Categoria"],
+    "Subtitle":["Sous-titre","Sottotitolo"],
+    "Design assets":["Éléments graphiques","Elementi grafici"],
+    "Choose an asset to place on this page.":["Choisissez un élément pour cette page.","Scegli un elemento per questa pagina."],
+    "Close":["Fermer","Chiudi"],
+    "Drag to move":["Glisser pour déplacer","Trascina per spostare"],
+    "Replace image":["Remplacer l’image","Sostituisci immagine"],
+    "Bring forward":["Avancer","Porta avanti"],
+    "Send backward":["Reculer","Porta indietro"],
+    "Type text":["Saisir du texte","Scrivi testo"],
+    "Add a text block":["Ajouter un bloc de texte","Aggiungi un blocco di testo"],
+    "＋ Text":["＋ Texte","＋ Testo"],
+    "Add an image block":["Ajouter une image","Aggiungi immagine"],
+    "＋ Image":["＋ Image","＋ Immagine"],
+    "＋ Assets":["＋ Éléments","＋ Elementi"],
+    "SUBTITLE":["SOUS-TITRE","SOTTOTITOLO"],
+    "Restaurant name":["Nom de l’établissement","Nome dell’attività"],
+    "Tagline":["Slogan","Slogan"],
+    "＋ Add category":["＋ Ajouter une catégorie","＋ Aggiungi categoria"],
+    "Address, phone":["Adresse, téléphone","Indirizzo, telefono"],
+    "Opening hours, social":["Horaires, réseaux sociaux","Orari, social"],
+    "Thank you for dining with us. We hope to see you again soon.":["Merci de votre visite. À bientôt !","Grazie per la visita. A presto!"],
+    " page":[" page"," pagina"],
+    " pages":[" pages"," pagine"],
+    "Section ":["Section ","Sezione "],
+    "Price":["Prix","Prezzo"],
+    "Edited fields use plain text. Use Undo to restore the original formatting.":["Les champs modifiés passent en texte brut. « Annuler » restaure la mise en forme initiale.","Le modifiche usano testo semplice. Scegli «Annulla» per ripristinare la formattazione."],
+    "New category":["Nouvelle catégorie","Nuova categoria"],
+    "None":["Aucun","Nessuno"],
+    "Dots":["Pois","Pois"],
+    "Grid":["Grille","Griglia"],
+    "Stripe":["Rayures","Righe"],
+    "Check":["Damier","Scacchi"],
+    "Linen":["Lin","Lino"],
+    "Herringbone":["Chevrons","Spina di pesce"],
+    "Wave":["Vagues","Onde"],
+    "Diamond":["Losanges","Rombi"],
+    "Rings":["Anneaux","Anelli"],
+    "Cross":["Croix","Croci"],
+    "Fans":["Éventails","Ventagli"],
+    "Leaf":["Feuilles","Foglie"],
+    "Tile":["Carreaux","Piastrelle"],
+    "Star":["Étoiles","Stelle"],
+    "Bubble":["Bulles","Bolle"],
+    "Triangle":["Triangles","Triangoli"],
+    "Argyle":["Losanges","Rombi"],
+    "Hexagon":["Hexagones","Esagoni"],
+    "Gingham":["Vichy","Quadretti"],
+    "Rain":["Pluie","Pioggia"],
+    "Thin":["Fin","Sottile"],
+    "Double":["Double","Doppia"],
+    "Corners":["Coins","Angoli"],
+    "Ornate":["Orné","Decorata"],
+    "Stitch":["Couture","Cuciture"],
+    "Thick":["Épais","Spessa"],
+    "Ticket":["Billet","Biglietto"],
+    "Floral":["Floral","Floreale"],
+    "Rounded":["Arrondi","Arrotondata"],
+    "Rails":["Filets","Linee"],
+    "Pattern: ":["Motif : ","Motivo: "],
+    "Centred":["Centré","Centrata"],
+    "Full photo":["Pleine page","Foto intera"],
+    "Editorial":["Éditorial","Editoriale"],
+    "Cover style: ":["Couverture : ","Copertina: "],
+    "Frame: ":["Cadre : ","Cornice: "],
+    "Nothing to reset":["Rien à réinitialiser","Niente da ripristinare"],
+    "Position and size reset":["Position et taille rétablies","Posizione e dimensioni ripristinate"],
+    "The library is empty. Save items with the ☆ on each item":["Bibliothèque vide. Ajoutez des articles avec ☆.","Raccolta vuota. Aggiungi gli articoli con ☆."],
+    "(untitled)":["(sans titre)","(senza titolo)"],
+    "Could not save the deletion.":["Suppression non enregistrée.","Impossibile salvare l’eliminazione."],
+    "Name this profile":["Nom du profil","Nome del profilo"],
+    "Shop":["Boutique","Negozio"],
+    "Choose a shop from the list first":["Choisissez d’abord une boutique","Scegli prima un negozio"],
+    "Please enter your key.":["Saisissez votre clé.","Inserisci il codice."],
+    "Checking…":["Vérification…","Verifica…"],
+    "MenuFits Pro unlocked":["MenuFits Pro activé","MenuFits Pro attivo"],
+    "Could not connect. Check your network and try again.":["Connexion impossible. Vérifiez le réseau et réessayez.","Connessione non riuscita. Controlla la rete e riprova."],
+    "This file uses Pro settings. You can still view and print it as is":["Ce fichier utilise des réglages Pro. Vous pouvez le consulter et l’imprimer tel quel.","Il file usa impostazioni Pro. Puoi visualizzarlo e stamparlo così com’è."],
+    "Name this save":["Nom de la version","Nome della versione"],
+    "Menu":["Menu","Menu"],
+    "This save slot could not be opened. Your current menu is unchanged.":["Impossible d’ouvrir cette version. Le menu actuel est inchangé.","Impossibile aprire questa versione. Il menu attuale non è cambiato."],
+    "This file could not be opened.":["Impossible d’ouvrir ce fichier.","Impossibile aprire il file."],
+    "Open this sample in place of your menu? Undo will bring it back.":["Remplacer le menu par cet exemple ? « Annuler » permet de le restaurer.","Sostituire il menu con questo esempio? «Annulla» lo ripristinerà."],
+    "This clears what you are editing now. Continue?":["Le contenu actuel sera effacé. Continuer ?","Il contenuto attuale verrà cancellato. Continuare?"],
+    "Remove front cover":["Retirer la couverture","Rimuovi copertina"],
+    "Add front cover":["Ajouter une couverture","Aggiungi copertina"],
+    "Remove back cover":["Retirer le dos","Rimuovi retro"],
+    "Add back cover":["Ajouter un dos","Aggiungi retro"],
+    "Clear your current menu and start from a blank page?":["Effacer le menu actuel et recommencer sur une page vierge ?","Cancellare il menu attuale e ripartire da una pagina vuota?"],
+    "Start from the sample instead of your current menu? (Cancel keeps your menu)":["Remplacer le menu par l’exemple ? Annulez pour garder le menu actuel.","Sostituire il menu con l’esempio? Annulla per conservare il menu attuale."],
+    "Going home without saving removes this session’s autosaved draft.":["Un retour sans enregistrer supprimera le brouillon sauvegardé automatiquement pendant cette session.","Tornando senza salvare, eliminerai la bozza salvata automaticamente in questa sessione."],
+    "Going home without saving restores the draft from before you opened the editor, including undoing this session’s autosaves.":["Sans enregistrement, le brouillon reviendra à son état initial, même après les sauvegardes automatiques de cette session.","Se torni senza salvare, la bozza tornerà allo stato iniziale, annullando anche i salvataggi automatici di questa sessione."],
+    " Named save slots stay unchanged.":[" Les versions nommées resteront intactes."," Le versioni con nome resteranno invariate."],
+    "Another tab changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.":["Brouillon modifié ailleurs. Rien n’a été écrasé. Téléchargez une copie JSON pour garder vos modifications.","Bozza modificata altrove. Nessun dato sovrascritto. Scarica una copia JSON per conservare le modifiche."],
+    "Could not verify browser storage. Your editor is still open. Download a JSON copy or check storage space and permissions.":["Stockage du navigateur inaccessible. L’éditeur reste ouvert. Téléchargez une copie JSON ou vérifiez l’espace et les autorisations.","Impossibile verificare lo spazio del browser. L’editor resta aperto. Scarica una copia JSON o controlla spazio e autorizzazioni."],
+    "Open the sample instead of your current menu? (Cancel keeps your menu)":["Ouvrir l’exemple à la place du menu actuel ? Annulez pour garder votre menu.","Aprire l’esempio al posto del menu attuale? Annulla per conservare il menu."],
+    "Check previous save":["Vérifier la sauvegarde précédente","Controlla il salvataggio precedente"],
+    "Loading a file. Try again when it finishes.":["Chargement du fichier. Réessayez à la fin.","Caricamento in corso. Riprova al termine."],
+    "Another window changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.":["Brouillon modifié ailleurs. Rien n’a été écrasé. Téléchargez une copie JSON pour garder vos modifications.","Bozza modificata altrove. Nessun dato sovrascritto. Scarica una copia JSON per conservare le modifiche."],
+    "Could not verify device storage. Your editor is still open. Download a JSON copy or check storage space and permissions.":["Stockage de l’appareil inaccessible. L’éditeur reste ouvert. Téléchargez une copie JSON ou vérifiez l’espace et les autorisations.","Impossibile verificare lo spazio sul dispositivo. L’editor resta aperto. Scarica una copia JSON o controlla spazio e autorizzazioni."],
+    "Bistro & bar":["Bistrot et bar","Bistrot e bar"],
+    "Japanese, vertical":["Japonais vertical","Giapponese verticale"],
+    "Minimal café":["Café minimaliste","Caffè minimal"],
+    "Natural, set meals":["Menus du jour","Menu del giorno"],
+    "Izakaya & ramen":["Izakaya et ramen","Izakaya e ramen"],
+    "Fine dining, courses":["Gastronomie","Alta cucina"],
+    "Vermilion, dim sum":["Vermillon, dim sum","Vermiglio, dim sum"],
+    "Retro café, pop":["Café rétro","Caffè rétro"],
+    "Photo menu":["Menu en photos","Menu fotografico"],
+    "Bistronomy":["Bistronomie","Bistronomia"],
+    "Asian, spice":["Saveurs d’Asie","Sapori asiatici"],
+    "Yakitori & grill":["Yakitori et grillades","Yakitori e griglia"],
+    "Pastries & sweets":["Pâtisseries","Dolci"],
+    "Salon & services":["Salon et services","Salone e servizi"],
+    "Latest update":["Nouveautés","Novità"],
+    "Choose whether to save before going back home":["Choisissez d’enregistrer ou non avant de revenir à l’accueil","Scegli se salvare prima di tornare alla home"],
+    "Keep this edit, go back without saving it, or cancel and stay in the editor.":["Enregistrez, revenez sans enregistrer ou annulez pour continuer la modification.","Salva, torna senza salvare o annulla per continuare a modificare."],
+    "Open your saved draft using “Resume your menu” on the home page. This update is for the web editor.":["Sur l’accueil, choisissez « Reprendre mon menu » pour retrouver votre brouillon. Pour l’éditeur web uniquement.","Scegli «Riprendi il menu» nella home per riaprire la bozza. Solo per l’editor web."],
+    "3 new Pro menus, 3 patterns and 2 frames":["3 nouveaux menus Pro, 3 motifs et 2 cadres","3 nuovi menu Pro, 3 motivi e 2 cornici"],
+    "Dismiss":["Fermer","Chiudi"],
+    "Try a menu price change":["Simuler une modification des prix","Simula una modifica dei prezzi"],
+    "Preview a bulk price change":["Simuler une modification des prix","Simula una modifica dei prezzi"],
+    "Try the Pro sample":["Découvrir l’exemple Pro","Prova l’esempio Pro"],
+    "Edit dishes and prices, print on A4.":["Modifier les plats et les prix, imprimer en A4.","Modifica piatti e prezzi, stampa in A4."],
+    "Revise all prices or one category, compare and undo.":["Modifier tous les prix ou une catégorie, comparer et annuler.","Aggiorna tutti i prezzi o una categoria, confronta e annulla."],
+    "Back to editor":["Retour à l’éditeur","Torna all’editor"],
+    "Add dish photos with the <b>📷</b> button that appears on each item.":["Ajoutez une photo en cliquant sur <b>📷</b> à côté de l’article.","Aggiungi le foto con il pulsante <b>📷</b> di ogni articolo."],
+    "The front cover shows your <b>logo, header photo and name</b>; the back cover a <b>message, address and opening hours</b>, each in its own layout.":["À l’avant : <b>logo, photo et nom</b>. Au dos : <b>message, adresse et horaires</b>.","Sul fronte: <b>logo, foto e nome</b>. Sul retro: <b>messaggio, indirizzo e orari</b>."],
+    "Save items you reuse with the <b>☆</b> on each item, then insert them from a category's <b>📋</b>.":["Ajoutez un article aux favoris avec <b>☆</b>. Insérez-le depuis <b>📋</b> dans la catégorie.","Salva gli articoli da riutilizzare con <b>☆</b> e inseriscili dalla categoria con <b>📋</b>."],
+    "Too much content to fit on one page. Use <b>Pg+</b> on a category to move it to page 2, or trim items and descriptions.":["Contenu trop long. Utilisez <b>Pg+</b> pour déplacer une catégorie à la page 2 ou réduisez les descriptions.","Contenuto troppo lungo. Usa <b>Pg+</b> per spostare una categoria a pagina 2 o accorcia le descrizioni."],
+    "Text has been shrunk slightly to fit one page. Moving a category to page 2 with <b>Pg+</b> restores the full size.":["Texte réduit pour tenir sur une page. Déplacez une catégorie à la page 2 avec <b>Pg+</b> pour rétablir la taille.","Il testo è stato ridotto per stare in una pagina. Sposta una categoria a pagina 2 con <b>Pg+</b> per ripristinare le dimensioni."],
+    "<b>Click any text on the page</b> and type over it.<br><b>Hover</b> an item or category for add, reorder and delete buttons.<br>Your work saves automatically in this browser.<br>Made a mistake? <b>Ctrl+Z</b> undoes it.":["<b>Cliquez sur un texte pour le modifier.</b> Survolez un article ou une catégorie pour ajouter, déplacer ou supprimer.<br>Enregistrement automatique dans ce navigateur. Pour annuler : <b>Ctrl+Z</b>.","<b>Fai clic sul testo per modificarlo.</b> Passa su un articolo o una categoria per aggiungere, spostare o eliminare.<br>Salvataggio automatico nel browser. Per annullare: <b>Ctrl+Z</b>."],
+    "<b>Click any text on the page</b> and type over it.<br><b>Hover</b> an item or category for add, reorder and delete buttons.<br>Your work saves automatically on this device.<br>Made a mistake? <b>Ctrl+Z</b> undoes it.":["<b>Touchez le texte pour le modifier.</b> Enregistrement automatique sur cet appareil. Pour annuler : <b>Ctrl+Z</b>.","<b>Tocca il testo per modificarlo.</b> Salvataggio automatico sul dispositivo. Per annullare: <b>Ctrl+Z</b>."]
+  };
+  window.T=function(ja,en){
+    const locale=window.MENUFITS_LANG;
+    if(locale==='ja')return ja;
+    if(locale!=='fr' && locale!=='it')return en;
+    const i=locale==='fr'?0:1;
+    if(Object.hasOwn(editorStrings,en))return editorStrings[en][i];
+    if(typeof en==='string'){
+      const count=/^(Shop profiles|Save slots)… \((\d+)\)$/.exec(en);
+      if(count)return (count[1]==='Shop profiles'?['Boutiques','Negozi']:['Versions','Versioni'])[i]+' ('+count[2]+')';
+    }
+    return en;
+  };
+  if(lang!=='ja'){ try{
+    document.documentElement.lang=lang;
     // ホーム画面に追加したときの名前と起動先を英語にする（日本語の manifest だと日本語LPで起動する）
     var mf=document.querySelector('link[rel="manifest"]'); if(mf) mf.setAttribute('href','/en/manifest.webmanifest');
   }catch(e){} }
@@ -96,7 +389,7 @@
     region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT',
       'LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
   window.gtag('js', new Date());
-  window.gtag('set','user_properties',{ui_lang: window.MENUFITS_LANG==='en' ? 'en' : 'ja'});
+  window.gtag('set','user_properties',{ui_lang: window.MENUFITS_LANG});
   // session_id は購入から30日間キーを取り出せる鍵。解析には伏せて送る（analytics.js と同じ処理）
   var gaConfig={anonymize_ip:true};
   try{ var gu=new URL(location.href); if(gu.searchParams.has('session_id')){ gu.searchParams.set('session_id','redacted'); gaConfig.page_location=gu.toString(); } }catch(e){}
@@ -146,7 +439,7 @@ body{
 body.lp-mode .app{display:none}
 body.app-mode #lp{display:none}
 /* 英語UIは日本語のLPを出さずにエディタを開く（読み込み中のちらつき防止） */
-html[lang="en"] #lp{display:none}
+html:not([lang="ja"]) #lp{display:none}
 #lp{max-width:880px;margin:0 auto;padding:0 24px 60px;color:#2b2820}
 .skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip-link:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;
@@ -1570,9 +1863,30 @@ body.proofing .latest-update{display:none}
 
 .proofBar{flex-wrap:wrap}
 .proofBar .mfLanguage{flex:0 0 auto}
+#localePreview{padding:6px 12px;font:12px/1.45 system-ui,sans-serif;color:#504634;background:#fff9eb;border-bottom:1px solid #dfd8c9}
+#localePreview[hidden],.ttool[hidden]{display:none}
+@media print{#localePreview{display:none!important}}
+:is(html[lang="fr"],html[lang="it"]) :is(.side .btn,.quickBar button,#quickMenu button,#menuExit button){white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+:is(html[lang="fr"],html[lang="it"]) #quickMenu header{flex-wrap:wrap}
+:is(html[lang="fr"],html[lang="it"]) #quickMenu header strong{margin-right:auto}
+:is(html[lang="fr"],html[lang="it"]) .quickBar button{flex:0 1 auto}
+@media(max-width:400px){:is(html[lang="fr"],html[lang="it"]) .quickBar span{display:none}}
+@media(max-width:365px){.mfLanguage{gap:4px;font-size:12px}}
+
 @media(max-width:600px){.proofBar .mfLanguage{gap:4px;font-size:12px}.proofBar .mfLanguage select{padding-inline:5px}}
 @media(max-width:360px){.proofBar .mfLanguage svg{display:none}}
 </style>
+<script data-language-preview>
+/* Keep language previews off search results; the JA/EN canonical pages stay indexable. */
+if (['fr','it'].includes(new URLSearchParams(location.search).get('lang'))) {
+  const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
+  robots.name='robots';
+  robots.content='noindex,follow';
+  robots.dataset.languagePreview='true';
+  if(!robots.isConnected)document.head.append(robots);
+}
+</script>
+
 </head>
 <body class="lp-mode">
 <div id="lp" tabindex="-1">
@@ -1584,7 +1898,7 @@ body.proofing .latest-update{display:none}
       <a href="articles.html">読みもの</a>
       <a class="opt" href="templates.html">テンプレート</a>
       <a class="opt" href="pro.html">料金</a>
-      <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option></select></label>
+      <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option></select></label>
     </nav>
   </header>
   <main id="lp-content" tabindex="-1">
@@ -2047,7 +2361,7 @@ body.proofing .latest-update{display:none}
   <div class="menuCanvas">
     <div class="proofBar">
       <button id="homeMenu" type="button" aria-haspopup="dialog" aria-controls="menuExit" title="トップに戻る" data-en-title="Back to home" data-en="Home">トップ</button>
-      <label class="mfLanguage" for="editorLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="editorLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option></select></label>
+      <label class="mfLanguage" for="editorLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="editorLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option></select></label>
       <div class="paperInfo">
         <svg width="17" height="21" viewBox="0 0 17 21" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 1h10l5 5v14H1zM11 1v5h5M4 10h9M4 14h6"/></svg>
         <span id="paperCount"></span>
@@ -2070,6 +2384,7 @@ body.proofing .latest-update{display:none}
     </header>
     <div id="quickRows"></div>
   </dialog>
+  <div id="localePreview" role="status" hidden></div>
   <div id="editorUpdate"></div>
     <div class="stagewrap">
     <div class="warn" id="warn" data-en-html="Too much content to fit on one page. Use &lt;b&gt;Pg+&lt;/b&gt; on a category to move it to page 2, or trim items and descriptions.">内容が多く、自動調整でも1ページに収まりません。カテゴリーの <b>頁+</b> で2ページ目に送るか、品目・説明文を減らしてください。</div>
@@ -2162,8 +2477,11 @@ function applyStaticLang(){
     select.value=window.MENUFITS_LANG;
     select.previousElementSibling.textContent=T('言語','Language');
   }
+  const hint=$('#localePreview');
+  hint.textContent=({"fr":"Aperçu en français · Certaines rubriques restent en anglais. Le contenu du menu ne sera pas traduit.","it":"Anteprima italiana · Alcune sezioni restano in inglese. Il contenuto del menu non viene tradotto."})[window.MENUFITS_LANG] || '';
+  hint.hidden=!hint.textContent;
   if(!EN){document.title=japaneseTitle;return;}
-  document.title='MenuFits — Japanese & bilingual menu maker | Koko Kikaku';
+  document.title=({fr:'MenuFits — Éditeur de menus et de tarifs',it:'MenuFits — Editor di menu e listini'})[window.MENUFITS_LANG] || 'MenuFits — Japanese & bilingual menu maker | Koko Kikaku';
   const metaEn = 'MenuFits by Koko Kikaku is a menu maker for sushi bars, ramen shops and izakayas. Create one menu and an A4 PDF for free, with Japanese typefaces and English. No sign-up; menu data stays in your browser.';
   ['description','twitter:description'].forEach(name=>{ const m=document.querySelector('meta[name="'+name+'"]'); if(m) m.content=metaEn; });
   ['og:title','og:description'].forEach(name=>{ const m=document.querySelector('meta[property="'+name+'"]'); if(m) m.content=name==='og:title'?document.title:metaEn; });
@@ -3675,7 +3993,7 @@ DESIGNS.forEach(d=>{
   b.dataset.pro=locked?'1':'';
   b.dataset.look=d.id;
   b.innerHTML=`<span class="sw" style="background:${d.sw}"></span>`+
-    `<span class="nm">${d.nm}${locked?'<i class="probadge">PRO</i>':''}<small>${EN?d.en:d.jp}</small></span>`;
+    `<span class="nm">${d.nm}${locked?'<i class="probadge">PRO</i>':''}<small>${T(d.jp,d.en)}</small></span>`;
   b.querySelector('.sw').setAttribute('aria-hidden','true');
   b.onclick=()=>{
     if(locked && proGate('design:'+d.id)) return;
@@ -4733,7 +5051,7 @@ function showApp(entry='direct'){
   if(!menuEditorOpened){
     menuEditorOpened=true;
     const source=['landing','design','sample_link','design_link','app_link','english_entry','saved_menu'].includes(entry)?entry:'direct';
-    try{ trackEvent('menu_editor_open',{entry:source,ui_lang:EN?'en':'ja'}); }catch(e){}
+    try{ trackEvent('menu_editor_open',{entry:source,ui_lang:EN?(['fr','it'].includes(window.MENUFITS_LANG)?window.MENUFITS_LANG:'en'):'ja'}); }catch(e){}
   }
 }
 function showLP(){
@@ -4755,7 +5073,7 @@ if(lpD) DESIGNS.forEach(d=>{
   const b=el('button','dbtn');
   b.dataset.pro=locked?'1':'';
   b.innerHTML=`<span class="sw" style="background:${d.sw}"></span>`+
-    `<span class="nm">${d.nm}${locked?'<i class="probadge">PRO</i>':''}<small>${EN?d.en:d.jp}</small></span>`;
+    `<span class="nm">${d.nm}${locked?'<i class="probadge">PRO</i>':''}<small>${T(d.jp,d.en)}</small></span>`;
   b.onclick=()=>{
     // LPは「まだ何も試していない人」が触る場所。買うか帰るかの二択にしない。
     if(locked && !isPro()){
@@ -4829,7 +5147,7 @@ function finishMenuExit(keep){
   clearTimeout(histTimer);
   menuExit.close();
   if(typeof window.menuHomeAfterExit==='function') return window.menuHomeAfterExit();
-  if(EN) return location.replace('en/');
+  if(EN) return location.replace(['fr','it'].includes(window.MENUFITS_LANG)?'en/?lang='+window.MENUFITS_LANG:'en/');
   window.scrollTo(0,0);
   history.replaceState(null,'','#home');
   location.reload();
@@ -4869,7 +5187,7 @@ function applyDeepLink(){
 const H=(location.hash||'').replace('#','');
 const HD=H.slice(0,2)==='d-' ? H.slice(2) : '';
 if(H==='home'){
-  if(EN) location.replace('en/');
+  if(EN) location.replace(['fr','it'].includes(window.MENUFITS_LANG)?'en/?lang='+window.MENUFITS_LANG:'en/');
   else if(document.body.classList.contains('app-mode')) showLP();
   return;
 }
@@ -4921,7 +5239,7 @@ undoStack.length=0; redoStack.length=0; histBase=JSON.stringify(state); syncHist
 const languageInput=$('#editorLanguage');
 languageInput.onchange=()=>{
   const value=languageInput.value;
-  if(!['ja','en'].includes(value) || value===window.MENUFITS_LANG) return;
+  if(!['ja','en','fr','it'].includes(value) || value===window.MENUFITS_LANG) return;
   const status=$('#menuSave');
   const priorStatus=[['端末に保存済み','Saved locally'],['保存待ち','Pending'],['未保存','Unsaved'],['以前の保存を確認','Check previous save'],['別タブで更新・未保存','Changed elsewhere · not saved']].find(pair=>status.textContent===T(...pair));
   hideTT(); hideFieldTool(); selectBlk(null);
@@ -4958,7 +5276,12 @@ languageInput.onchange=()=>{
   window.dispatchEvent(new Event('menufitslanguage'));
 };
 $('#homeLanguage').onchange=event=>{
-  if(event.target.value==='en')location.assign('en/');
+  const value=event.target.value;
+  if(value==='en'){
+    try{localStorage.setItem('menufitsLang','en');}catch{}
+    location.assign('en/');
+  }
+  else if(value==='fr'||value==='it')location.assign('en/?lang='+value);
 };
 setTimeout(fit,600);
 </script>
@@ -4970,8 +5293,8 @@ setTimeout(fit,600);
     installDemo();
   },{once:true});
   const play=document.documentElement.hasAttribute('data-fits-play');
-  const en=document.documentElement.lang==='en';
-  const L=(ja,eng)=>en?eng:ja;
+  const en=document.documentElement.lang!=='ja';
+  const L=(ja,eng)=>T(ja,eng);
   const el=id=>document.getElementById(id);
   const entry=el('fitsEntry');
   const feature='price_revision';
@@ -5006,7 +5329,7 @@ setTimeout(fit,600);
     if(play || window.ReactNativeWebView || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true)return;
     try{
       if(localStorage.getItem('menufitsAnalyticsOptOut')==='1')return;
-      trackEvent(name,{feature,location:source,language:en?'en':'ja'});
+      trackEvent(name,{feature,location:source,language:window.MENUFITS_LANG});
     }catch(_){}
   }
   const buttons=dialog.querySelectorAll('.demo-control button');
@@ -5212,12 +5535,12 @@ setTimeout(fit,600);
   }
   function mount() {
     const robots = document.querySelector('meta[name="robots"]');
-    if (robots && /noindex/i.test(robots.content)) return;
+    if (robots && !robots.hasAttribute('data-language-preview') && /noindex/i.test(robots.content)) return;
     if (/\/(?:pro-unlock|404|google[^/]*)(?:\.html|\/|$)/i.test(location.pathname)) return;
     if (document.querySelector('.koko-ask,.koko-ask-dialog')) return;
     const footer = document.querySelector('footer');
     if (!footer || typeof HTMLDialogElement === 'undefined') return;
-    const en = !!product.en && /^en/i.test(document.documentElement.lang);
+    const en = !!product.en && document.documentElement.lang!=='ja';
     const language = en ? 'en' : 'ja', words = ui[language], content = product[language];
     const canonical = document.querySelector('link[rel="canonical"]');
     const page = pageContext(productId, language, location.href, canonical && canonical.href);
@@ -5310,7 +5633,7 @@ setTimeout(fit,600);
       else { status.textContent = words.failed; manualLabel.hidden = false; manual.hidden = false; manual.value = text; manual.focus(); manual.select(); }
     });
     const observer = new MutationObserver(() => {
-      const nextEn = !!product.en && /^en/i.test(document.documentElement.lang);
+      const nextEn = !!product.en && document.documentElement.lang!=='ja';
       if (nextEn === en) return;
       observer.disconnect(); shareObserver.disconnect(); dialog.remove(); root.remove(); css.remove();
       if (appRow) appRow.remove(); else if (appTrigger) appTrigger.remove();
@@ -5366,7 +5689,8 @@ setTimeout(fit,600);
     document.querySelectorAll('.latest-update').forEach(panel=>{
       panel.setAttribute('aria-label',source.getAttribute('aria-label') || source.querySelector('summary b').textContent);
       for(const part of ['summary b','time','strong','.update-info div','.update-info div+div','a','.update-dismiss']){
-        panel.querySelector(part).textContent=source.querySelector(part).textContent;
+        const text=source.querySelector(part).textContent;
+        panel.querySelector(part).textContent=EN?T(text,text):text;
       }
     });
   }

@@ -49,7 +49,7 @@ test('the remembered language applies without a parameter, and ?lang=ja override
 });
 
 test('unknown values and blocked storage fall back to Japanese', () => {
-  assert.equal(run({ search: '?lang=fr' }).c.MENUFITS_LANG, 'ja');
+  assert.equal(run({ search: '?lang=xx' }).c.MENUFITS_LANG, 'ja');
   assert.equal(run({ search: '?lang=english' }).c.MENUFITS_LANG, 'ja');
   assert.equal(run({ storageThrows: true }).c.MENUFITS_LANG, 'ja');
   // 保存できなくても、パラメータがあればそのページは英語で出す
@@ -112,4 +112,45 @@ test('en/pro-unlock.html records a US$19 purchase once and returns to the Englis
   assert.equal(calls[0][1].currency, 'USD');
   assert.equal(calls[0][1].value, 19);
   assert.match(script, /location\.href = '\.\.\/\?lang=en';/);
+});
+
+test('preview languages do not translate user text or choose the yen checkout',()=>{
+  for(const [code,preview,cancel] of [['fr','Aperçu','Annuler'],['it','Anteprima','Annulla']]){
+    const {c,store}=run({search:'?lang='+code});
+    assert.equal(c.document.documentElement.lang,code);
+    assert.equal(store.get('menufitsLang'),code);
+    assert.equal(c.T('仕上がり確認','Preview'),preview);
+    assert.equal(c.T('キャンセル','Cancel'),cancel);
+    assert.equal(c.T('¥1,480','US$19'),'US$19');
+    assert.equal(c.T('pro.html','en/#pricing'),'en/#pricing');
+    assert.equal(c.T('そのまま','<Demo & Co.>'),'<Demo & Co.>');
+    assert.equal(run({stored:{menufitsLang:code}}).c.MENUFITS_LANG,code);
+    assert.equal(run({search:'?lang='+code,storageThrows:true}).c.MENUFITS_LANG,code);
+  }
+});
+test('UI language controls are separate from bilingual menu samples',()=>{
+  const en=read('en/index.html');
+  for(const source of [html,en]){
+    assert.ok(source.includes('for="homeLanguage"'));
+    for(const locale of ['ja','en','fr','it'])assert.ok(source.includes('value="'+locale+'" lang="'+locale+'"'));
+  }
+  assert.ok(html.includes('for="editorLanguage"'));
+  assert.ok(html.includes('id="starterLang"'));
+  const handler=html.slice(html.indexOf('languageInput.onchange='),html.indexOf("$('#homeLanguage').onchange="));
+  assert.doesNotMatch(handler,/location[.](?:replace|assign|href)|resetHistory|writeMenuRaw|localStorage[.]clear|[.]reload[(]/);
+  assert.ok(handler.includes("history.replaceState(null,'','?lang='+value+'#app')"));
+});
+
+test('only preview query URLs are marked noindex; neither preview has a stand-in public locale page',()=>{
+  for(const source of [html,read('en/index.html')]){
+    const script=source.match(/<script data-language-preview>([\s\S]+?)<\/script>/)[1];
+    for(const query of ['','?lang=ja','?lang=en','?lang=fr','?lang=it','?lang=xx']){
+      const robots={dataset:{},content:'index,follow'};
+      const document={querySelector:()=>robots,head:{append(){}}};
+      vm.runInNewContext(script,{document,location:{search:query},URLSearchParams});
+      assert.equal(robots.content,['?lang=fr','?lang=it'].includes(query)?'noindex,follow':'index,follow');
+    }
+    assert.doesNotMatch(source, /hreflang="(?:fr|it)"|href="\/(?:fr|it)\//);
+  }
+  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:fr|it)\//);
 });

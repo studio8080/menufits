@@ -122,6 +122,17 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 .ph,.phnav{flex-wrap:wrap}
 @media(max-width:780px){header.ph{gap:8px;justify-content:space-between}header.ph .phnav{display:flex;order:3;flex:1 0 100%;gap:8px;justify-content:flex-start}header.ph .mfLanguage{margin-left:auto}header.ph>.btn.mini{flex-basis:auto;padding-inline:11px}}
 </style>
+<script data-language-preview>
+/* Keep language previews off search results; the JA/EN canonical pages stay indexable. */
+if (['fr','it'].includes(new URLSearchParams(location.search).get('lang'))) {
+  const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
+  robots.name='robots';
+  robots.content='noindex,follow';
+  robots.dataset.languagePreview='true';
+  if(!robots.isConnected)document.head.append(robots);
+}
+</script>
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -137,7 +148,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
     <a class="opt" href="#how">How it works</a>
     <a class="opt" href="#pricing">Pricing</a>
     <a class="opt" href="#faq">FAQ</a>
-    <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>Language</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja">日本語</option><option value="en" lang="en" selected>English</option></select></label>
+    <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>Language</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja">日本語</option><option value="en" lang="en" selected>English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option></select></label>
   </nav>
   <a class="btn mini" href="../?lang=en#washoku">Open editor</a>
 </header>
@@ -577,9 +588,39 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 })();
 </script>
 <script>
-document.getElementById('homeLanguage').onchange=event=>{
-  if(event.target.value==='ja')location.assign('../?lang=ja#home');
-};
+(()=>{
+  const select=document.getElementById('homeLanguage');
+  const locale=new URLSearchParams(location.search).get('lang');
+  if(locale==='fr'||locale==='it'){
+    const copy=({"fr":["Langue","Créer des menus et tarifs prêts à imprimer","Personnalisez un modèle de menu ou de tarifs, puis imprimez-le au format A4. Sans inscription ni installation.","Ouvrir l’éditeur","Reprendre mon menu","Essayer le menu de sushis","Commencer sur une page vierge","Nouveautés","Choisissez d’enregistrer ou non avant de revenir à l’accueil"],"it":["Lingua","Menu e listini pronti da stampare","Personalizza un menu o un listino e stampalo in formato A4. Nessuna registrazione né installazione.","Apri l’editor","Riprendi il menu","Prova il menu di sushi","Inizia da una pagina vuota","Novità","Scegli se salvare prima di tornare alla home"]})[locale];
+    const set=(selector,text)=>{
+      const n=document.querySelector(selector);
+      if(n){n.textContent=text;n.lang=locale;}
+    };
+    select.value=locale;
+    select.previousElementSibling.textContent=copy[0];
+    select.parentElement.lang=locale;
+    set('.hero h1',copy[1]);set('.hero .lead',copy[2]);set('header.ph .mini',copy[3]);
+    set('#resumeMenu',copy[4]);set('.hero .ctas [href$="#washoku"]',copy[5]);set('.hero .ctas [href$="#blank"]',copy[6]);
+    set('.updates-nav',copy[7]);set('.latest-update summary b',copy[7]);
+    const headline=document.querySelector('.latest-update summary strong');
+    if(headline && headline.textContent.trim()==='Choose whether to save before going back home')set('.latest-update summary strong',copy[8]);
+    const hint=document.createElement('p');
+    hint.lang=locale;hint.textContent=({"fr":"Aperçu en français · Certaines rubriques restent en anglais. Le contenu du menu ne sera pas traduit.","it":"Anteprima italiana · Alcune sezioni restano in inglese. Il contenuto del menu non viene tradotto."})[locale];
+    hint.style.cssText='font:13px/1.5 system-ui;color:#514630;margin:0 0 14px';
+    document.querySelector('.hero .ctas').before(hint);
+    document.querySelectorAll('a[href^="../?lang=en"]').forEach(a=>a.href=a.getAttribute('href').replace('lang=en','lang='+locale));
+    try{localStorage.setItem('menufitsLang',locale);}catch{}
+  }
+  select.onchange=()=>{
+    if(select.value==='ja')location.assign('../?lang=ja#home');
+    if(select.value==='fr'||select.value==='it')location.assign('?lang='+select.value);
+    if(select.value==='en'){
+      try{localStorage.setItem('menufitsLang','en');}catch{}
+      location.assign('./');
+    }
+  };
+})();
 </script>
 </body>
 </html>
