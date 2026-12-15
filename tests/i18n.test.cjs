@@ -80,7 +80,7 @@ for (const [name, src] of [['index.html inline loader', null], ['analytics.js', 
 }
 
 test('English UI never falls back to the yen payment link', () => {
-  assert.match(html, /const proPurchaseUrl=\(\)=>EN\?PRO_PURCHASE_URL_EN:PRO_PURCHASE_URL;/);
+  assert.match(html, /const proPurchaseUrl=\(\)=>EN\?\(internationalCheckoutHeld\(\)\?'':PRO_PURCHASE_URL_EN\):PRO_PURCHASE_URL;/);
   assert.doesNotMatch(html, /location\.href=PRO_PURCHASE_URL;/);
 });
 

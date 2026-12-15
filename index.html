@@ -837,6 +837,8 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .modal p,.modal li{font-size:13px;line-height:1.9;color:#3a3a37;margin:6px 0}
 .modal ol,.modal ul{padding-left:1.3em;margin:6px 0}
 .modal .foot{display:flex;gap:8px;margin-top:22px}
+.modal .pro-purchase-actions{flex-wrap:wrap}
+.modal .pro-purchase-actions #proBuy:disabled{white-space:normal}
 
 /* name + badge wrapper (one cell / one flex item in every design) */
 .it-nw{display:inline-flex;align-items:baseline;gap:1.5mm;min-width:0;flex-wrap:wrap}
@@ -2576,7 +2578,35 @@ const PRO_PURCHASE_URL='https://buy.stripe.com/bJecMY2tI5nC0f1dSz9R601';
 // **円のリンクを海外の購入者に使わせない**（各国の税の義務がこちらに残るため）。
 // 空のあいだは英語UIでは「準備中」と案内する。
 const PRO_PURCHASE_URL_EN='https://buy.stripe.com/4gM28kc4i8zO7HtbKr9R607'; // 2026-09-25 作成（MenuFits Pro (English)・US$19・MP 有効）
-const proPurchaseUrl=()=>EN?PRO_PURCHASE_URL_EN:PRO_PURCHASE_URL;
+// 案内のための安全側の目安。Stripeの請求先国の確認や規約の対象国は置き換えない。
+function showInternationalCheckout(){
+  try{
+    const zone=String(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    // Exact IANA zones from the held markets' codes, plus older browser aliases. A hint, not a billing-country check.
+    const heldZones=(
+      'Europe/Vienna Europe/Brussels Europe/Sofia Europe/Zurich Asia/Nicosia Asia/Famagusta Europe/Prague '+
+      'Europe/Berlin Europe/Busingen Europe/Copenhagen Europe/Tallinn Europe/Madrid Africa/Ceuta Atlantic/Canary '+
+      'Europe/Helsinki Europe/Paris Europe/London Europe/Athens Europe/Zagreb Europe/Budapest Europe/Dublin Atlantic/Reykjavik '+
+      'Europe/Rome Europe/Vaduz Europe/Vilnius Europe/Luxembourg Europe/Riga Europe/Malta Europe/Amsterdam Europe/Oslo '+
+      'Europe/Warsaw Europe/Lisbon Atlantic/Madeira Atlantic/Azores Europe/Bucharest Europe/Stockholm Europe/Ljubljana Europe/Bratislava Asia/Dubai '+
+      'Europe/Nicosia Europe/Belfast Europe/Mariehamn GB GB-Eire Eire Iceland Poland Portugal'
+    ).split(' ');
+    if(!zone || heldZones.includes(zone)) return false;
+    const recognized=Intl.DateTimeFormat('en',{timeZone:zone}).resolvedOptions().timeZone;
+    // UTC/offsets may be fallbacks; don't guess. Don't map a non-held market into the held list via a merged alias.
+    return /^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)\//.test(recognized || '');
+  }catch(_){ return false; }
+}
+const CHECKOUT_NOTICE={
+  en:{"hidden":"Checkout not shown in this browser","notice":"Online checkout isn’t shown for this browser. Please check the supported billing countries. The free editor and existing keys still work.","countries":"Supported billing countries"},
+  fr:{"hidden":"Paiement non affiché dans ce navigateur","notice":"Le paiement en ligne ne s’affiche pas dans ce navigateur. Vérifiez les pays de facturation pris en charge. L’éditeur gratuit et les clés existantes restent utilisables.","countries":"Pays de facturation pris en charge"},
+  it:{"hidden":"Pagamento non mostrato in questo browser","notice":"Il pagamento online non è mostrato in questo browser. Controlla i paesi di fatturazione supportati. L’editor gratuito e le chiavi esistenti restano utilizzabili.","countries":"Paesi di fatturazione supportati"},
+  es:{"hidden":"Pago no mostrado en este navegador","notice":"El pago en línea no se muestra en este navegador. Consulta los países de facturación admitidos. El editor gratuito y las claves existentes siguen funcionando.","countries":"Países de facturación admitidos"},
+  de:{"hidden":"Zahlung wird in diesem Browser nicht angezeigt","notice":"Die Online-Zahlung wird in diesem Browser nicht angezeigt. Prüfe die unterstützten Rechnungsländer. Der kostenlose Editor und bestehende Schlüssel funktionieren weiterhin.","countries":"Unterstützte Rechnungsländer"},
+};
+const checkoutNotice=(key)=>(CHECKOUT_NOTICE[window.MENUFITS_LANG] || CHECKOUT_NOTICE.en)[key];
+const internationalCheckoutHeld=()=>EN && !showInternationalCheckout();
+const proPurchaseUrl=()=>EN?(internationalCheckoutHeld()?'':PRO_PURCHASE_URL_EN):PRO_PURCHASE_URL;
 let PRO_PRICE=T('¥1,480','US$19');
 
 // 無料で使える範囲。増減させたら pro.html の比較表も直すこと。
@@ -4202,6 +4232,7 @@ function requestProPurchase(feature,opts){
   const base=proBase(feature);
   const label=PRO_FEATURE_LABELS[base]||T('この機能','This feature');
   const grp=PRO_GROUP[base]||'';
+  const held=internationalCheckoutHeld();
   openModal(`
     <h2>${T(label+'は MenuFits Pro の機能です',label+' is part of MenuFits Pro')}</h2>
     <p>${T('いまお使いの機能はこれまでどおり無料のままです。Pro は、作り込みと作り分けのための上乗せです。','Everything you use now stays free. Pro adds more polish and lets you keep several menus.')}</p>
@@ -4210,13 +4241,14 @@ function requestProPurchase(feature,opts){
     <ul class="promodal-list">
       ${PRO_ITEMS.map(([g,t])=>`<li class="${g===grp?'hit':''}" data-f="${g}">${t}</li>`).join('')}
     </ul>
-    <div class="foot">
-      <button class="btn primary" id="proBuy">${T('購入する（'+PRO_PRICE+'）','Buy Pro ('+PRO_PRICE+')')}</button>
+    <div class="foot pro-purchase-actions">
+      <button class="btn primary" id="proBuy"${held?' disabled':''}>${held?checkoutNotice('hidden'):T('購入する（'+PRO_PRICE+'）','Buy Pro ('+PRO_PRICE+')')}</button>
       ${opts&&opts.freeAction?`<button class="btn" id="proFree">${opts.freeLabel||T('無料で始める','Start free')}</button>`:''}
       <button class="btn" id="fitsPriceDemo">${T('一括改定を試す','Try bulk pricing')}</button>
       <button class="btn" id="proDetail">${T('詳しく見る','Learn more')}</button>
       <button class="btn" id="mClose">${T('とじる','Close')}</button>
-    </div>`);
+    </div>
+    ${EN?`<p class="pro-region-note"${held?' role="status"':''} style="margin:0;font-size:13px">${held?checkoutNotice('notice')+' ':''}<a href="en/terms.html">${checkoutNotice('countries')}</a></p>`:''}`);
   $('#fitsPriceDemo').onclick=()=>{mask.classList.remove('on');window.openPriceSample();};
   const fr=$('#proFree'); if(fr) fr.onclick=()=>{
     trackEvent('pro_free_start',{feature:feature});
@@ -4224,6 +4256,7 @@ function requestProPurchase(feature,opts){
     opts.freeAction();
   };
   const buy=$('#proBuy'); if(buy) buy.onclick=()=>{
+    if(internationalCheckoutHeld()) return;
     trackEvent('pro_buy_click',{feature:feature,location:'app_modal'});
     const url=proPurchaseUrl();
     if(!url){ toast(T('ただいま販売の準備中です。もう少しお待ちください','Pro for international customers is coming soon. Everything free keeps working in the meantime.')); return; }
