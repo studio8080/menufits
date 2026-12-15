@@ -1425,8 +1425,8 @@ body.proofing .latest-update{display:none}
       <button class="lpbtn lpstart" data-sample="blank">白紙から作る</button>
     </div>
     <details class="latest-update">
-      <summary><span><b>最新の更新</b><time datetime="2026-12-13">2026年12月13日</time></span><strong>Proに併記テンプレート3種・背景3柄・飾り枠2種を追加</strong></summary>
-      <div class="update-info"><div>「日本語＋外国語のメニュー」でベーカリー・寿司・ジェラートを選べます。背景にギンガム・時雨・紙吹雪、飾り枠に角丸・上下線を追加しました。</div><div>保存データが壊れていても起動でき、読み込めないJSONを開いても編集中のメニューを保持します。</div><a href="releases.html" target="_blank" rel="noopener">更新履歴を見る</a></div>
+      <summary><span><b>最新の更新</b><time datetime="2026-12-15">2026年12月15日</time></span><strong>Web版のProに11テーマ×3種のデザイン素材を追加</strong></summary>
+      <div class="update-info"><div>各ページの「＋ 素材」から、ボタン風ラベル・フレーム・ステッカーをメニューに配置できます。</div><div>配置した素材はメニューと一緒に保存でき、印刷やPDFにも反映されます。Android版と料金に変更はありません。</div><a href="releases.html#2026-12-15" target="_blank" rel="noopener">更新履歴を見る</a></div>
     </details>
         <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
   </section>
@@ -4729,10 +4729,10 @@ setTimeout(fit,600);
   if(document.documentElement.lang==='en'){
     const summary=copy.querySelector('summary');
     summary.querySelector('b').textContent='Latest update';
-    summary.querySelector('time').textContent='13 Dec 2026';
-    summary.querySelector('strong').textContent='3 new Pro menus, 3 patterns and 2 frames';
-    copy.querySelector('.update-info div').textContent='Open Bilingual menus to try Bakery, Sushi or Gelato. New patterns include Gingham, Rain and Confetti. Choose Rounded or Rails for the frame.';
-    copy.querySelector('.update-info div+div').textContent='The editor now opens even if a save is damaged. An unreadable JSON file leaves your menu intact.';
+    summary.querySelector('time').textContent='15 Dec 2026';
+    summary.querySelector('strong').textContent='Web Pro: 3 design assets for each of 11 themes';
+    copy.querySelector('.update-info div').textContent='Use the design asset button on any page to add a button-style label, frame or sticker to your menu.';
+    copy.querySelector('.update-info div+div').textContent='Design assets are saved with your menu and appear in print and PDF. No change to the Android app or pricing.';
     copy.querySelector('a')?.remove();
     update.replaceWith(copy.cloneNode(true));
   }
