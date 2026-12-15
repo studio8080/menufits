@@ -1,0 +1,302 @@
+/* Translations are editorial copy for the three newest entries, keyed by stable release ID. */
+(() => {
+  'use strict';
+  const copy={
+  "en": [
+    "Release notes",
+    "Language",
+    "Home",
+    "Open editor",
+    "Articles (Japanese)",
+    "Templates (Japanese)",
+    "Pricing (Japanese)",
+    "Older entries below are available in Japanese.",
+    "NEW",
+    "IMPROVED",
+    "FIXED",
+    "Updates to MenuFits",
+    "Free menu wording suggestions",
+    "In the web editor, look up wording in a free dictionary of 56 common terms in Japanese, English, French, Italian, Spanish and German. For example, look up French “Café” to find English “Coffee”. Lookups happen on your device, and your text is not sent out.",
+    "If no suggestion matches, enter your own wording in any language. Check it and choose “Add to menu” to fill an empty field only. The original, any existing description and prices stay unchanged. Check the result before printing. The dictionary does not cover ingredients or allergens.",
+    "The interface now previews eight languages in addition to Japanese and English. This is separate from the six-language wording dictionary, which you can use regardless of your display language or purchase region.",
+    "Choose whether to save before going back home",
+    "In the web editor, select “Home”, then save, go back without saving, or cancel. Choose “Resume your menu” on the home page to open a saved draft.",
+    "New menu and price-list samples",
+    "|Seven industry samples|: yakitori, pastries and ramen menus, plus price lists for hair salons, shoe repair, photo studios and art classes. You can edit them in free designs and export to A4 PDF.",
+    "SUMIBI, SORBET and ATELIER were added to MenuFits Pro on the web. The samples open in Japanese and English. The Android app and prices did not change.",
+    "Added |How to show prices on a food menu (Japanese)| and |How to create a service price list (Japanese)| to the guides."
+  ],
+  "fr": [
+    "Notes de version",
+    "Langue",
+    "Accueil",
+    "Ouvrir l’éditeur",
+    "Articles (japonais)",
+    "Modèles (japonais)",
+    "Tarifs (japonais)",
+    "Les entrées plus anciennes ci-dessous sont disponibles en japonais.",
+    "NOUVEAU",
+    "AMÉLIORÉ",
+    "CORRIGÉ",
+    "Mises à jour de MenuFits",
+    "Suggestions gratuites pour vos menus",
+    "Dans l’éditeur web, cherchez gratuitement parmi 56 termes courants en japonais, anglais, français, italien, espagnol et allemand. Par exemple, cherchez « Café » en français pour obtenir « Coffee » en anglais. La recherche se fait sur votre appareil, sans envoi de texte.",
+    "Si aucune suggestion ne convient, saisissez votre propre texte dans la langue de votre choix. Vérifiez-le, puis ajoutez-le au menu : seul un champ vide sera rempli. Le texte d’origine, les descriptions existantes et les prix restent inchangés. Vérifiez le résultat avant l’impression. Le dictionnaire ne couvre ni les ingrédients ni les allergènes.",
+    "L’interface propose désormais huit langues en aperçu, en plus du japonais et de l’anglais. Le dictionnaire de six langues reste indépendant de la langue de l’interface et de la région d’achat.",
+    "Choisissez d’enregistrer ou non avant de revenir à l’accueil",
+    "Dans l’éditeur web, choisissez « Accueil », puis enregistrez, revenez sans enregistrer ou annulez. Sur l’accueil, choisissez « Reprendre mon menu » pour rouvrir votre brouillon.",
+    "Nouveaux modèles de menus et de tarifs",
+    "|Sept modèles par activité| : menus de yakitori, pâtisserie et ramen, et tarifs pour salon de coiffure, cordonnerie, studio photo et cours d’art. Vous pouvez les modifier avec les styles gratuits, puis les exporter en PDF A4.",
+    "SUMIBI, SORBET et ATELIER ont été ajoutés à MenuFits Pro sur le web. Les modèles s’ouvrent en japonais et en anglais. L’application Android et les prix n’ont pas changé.",
+    "Deux guides ont été ajoutés : |Afficher les prix sur un menu (japonais)| et |Créer une liste de tarifs pour des services (japonais)|."
+  ],
+  "it": [
+    "Note di rilascio",
+    "Lingua",
+    "Home",
+    "Apri l’editor",
+    "Articoli (giapponese)",
+    "Modelli (giapponese)",
+    "Prezzi (giapponese)",
+    "Le voci precedenti riportate sotto sono disponibili in giapponese.",
+    "NOVITÀ",
+    "MIGLIORATO",
+    "CORRETTO",
+    "Aggiornamenti di MenuFits",
+    "Suggerimenti gratuiti per i menu",
+    "Nell’editor web puoi cercare 56 termini comuni in giapponese, inglese, francese, italiano, spagnolo e tedesco. Per esempio, cercando il francese «Café» trovi l’inglese «Coffee». La ricerca è gratuita, avviene sul dispositivo e non invia i tuoi testi.",
+    "Se non trovi un suggerimento adatto, inserisci il testo nella lingua che preferisci. Controllalo e aggiungilo al menu: verrà compilato solo un campo vuoto. Testo originale, descrizioni esistenti e prezzi non cambiano. Controlla il risultato prima di stampare. Il dizionario non include ingredienti o allergeni.",
+    "Oltre a giapponese e inglese, l’interfaccia offre otto lingue in anteprima. Il dizionario in sei lingue è indipendente dalla lingua dell’interfaccia e dal paese di acquisto.",
+    "Scegli se salvare prima di tornare alla home",
+    "Nell’editor web, scegli «Home» e decidi se salvare, tornare senza salvare o annullare. Dalla home scegli «Riprendi il menu» per riaprire una bozza salvata.",
+    "Nuovi modelli di menu e listini",
+    "|Sette modelli per attività|: menu per yakitori, pasticceria e ramen, e listini per parrucchieri, calzolai, studi fotografici e corsi d’arte. Puoi modificarli con gli stili gratuiti ed esportarli in PDF A4.",
+    "SUMIBI, SORBET e ATELIER sono stati aggiunti a MenuFits Pro sul web. I modelli si aprono in giapponese e in inglese. L’app Android e i prezzi non sono cambiati.",
+    "Nuove guide: |Come indicare i prezzi di un menu (giapponese)| e |Come creare un listino per servizi (giapponese)|."
+  ],
+  "es": [
+    "Notas de la versión",
+    "Idioma",
+    "Inicio",
+    "Abrir el editor",
+    "Artículos (japonés)",
+    "Plantillas (japonés)",
+    "Precios (japonés)",
+    "Las entradas anteriores que aparecen abajo están disponibles en japonés.",
+    "NUEVO",
+    "MEJORA",
+    "CORRECCIÓN",
+    "Actualizaciones de MenuFits",
+    "Sugerencias gratuitas para el menú",
+    "En el editor web, busca gratis entre 56 términos habituales en japonés, inglés, francés, italiano, español y alemán. Por ejemplo, busca «Café» en francés para encontrar «Coffee» en inglés. La búsqueda se hace en tu dispositivo; no se envía tu texto.",
+    "Si no hay una sugerencia adecuada, escribe tu texto en el idioma que quieras. Revísalo y añádelo al menú: solo se completará un campo vacío. El original, las descripciones previas y los precios no cambian. Comprueba el resultado antes de imprimir. El diccionario no incluye ingredientes ni alérgenos.",
+    "La interfaz ofrece ocho idiomas en vista previa, además del japonés y el inglés. El diccionario de seis idiomas no depende del idioma de la interfaz ni de la región de compra.",
+    "Elige si quieres guardar antes de volver al inicio",
+    "En el editor web, elige «Inicio» y decide si quieres guardar, volver sin guardar o cancelar. En el inicio, elige «Retomar mi menú» para abrir tu borrador guardado.",
+    "Nuevos modelos de menús y tarifas",
+    "|Siete modelos por sector|: menús de yakitori, pastelería y ramen, y tarifas para peluquerías, reparación de calzado, estudios fotográficos y clases de arte. Puedes editarlos con diseños gratuitos y exportarlos en PDF A4.",
+    "SUMIBI, SORBET y ATELIER se añadieron a MenuFits Pro en la web. Los modelos se abren en japonés e inglés. La aplicación Android y los precios no cambiaron.",
+    "Añadimos dos guías: |Cómo mostrar precios en un menú (japonés)| y |Cómo crear una lista de tarifas de servicios (japonés)|."
+  ],
+  "de": [
+    "Versionshinweise",
+    "Sprache",
+    "Startseite",
+    "Editor öffnen",
+    "Artikel (Japanisch)",
+    "Vorlagen (Japanisch)",
+    "Preise (Japanisch)",
+    "Die älteren Einträge unten sind auf Japanisch verfügbar.",
+    "NEU",
+    "VERBESSERT",
+    "BEHOBEN",
+    "Updates für MenuFits",
+    "Kostenlose Textvorschläge für Speisekarten",
+    "Suche im Web-Editor kostenlos nach 56 gängigen Begriffen auf Japanisch, Englisch, Französisch, Italienisch, Spanisch und Deutsch. Suche etwa nach „Café“ auf Französisch, um „Coffee“ auf Englisch zu finden. Die Suche läuft auf deinem Gerät; dein Text wird nicht übertragen.",
+    "Wenn kein Vorschlag passt, gib deinen eigenen Text in einer beliebigen Sprache ein. Prüfe ihn und füge ihn ins Menü ein: Es wird nur ein leeres Feld befüllt. Originaltext, bestehende Beschreibungen und Preise bleiben unverändert. Prüfe das Ergebnis vor dem Drucken. Zutaten und Allergene sind nicht im Wörterbuch enthalten.",
+    "Neben Japanisch und Englisch sind acht weitere Sprachen als Vorschau verfügbar. Das Wörterbuch mit sechs Sprachen ist unabhängig von der Anzeigesprache und der Kaufregion.",
+    "Vor der Rückkehr zur Startseite speichern oder verwerfen",
+    "Wähle im Web-Editor „Start“ und entscheide, ob du speichern, ohne Speichern zurückkehren oder abbrechen möchtest. Über „Menü fortsetzen“ auf der Startseite öffnest du einen gespeicherten Entwurf.",
+    "Neue Vorlagen für Menüs und Preislisten",
+    "|Sieben Branchenvorlagen|: Menüs für Yakitori, Konditoreien und Ramen sowie Preislisten für Friseursalons, Schuhreparaturen, Fotostudios und Kunstkurse. Du kannst sie mit kostenlosen Designs bearbeiten und als A4-PDF ausgeben.",
+    "SUMIBI, SORBET und ATELIER wurden zu MenuFits Pro im Web hinzugefügt. Die Vorlagen lassen sich auf Japanisch und Englisch öffnen. Die Android-App und die Preise blieben unverändert.",
+    "Zwei neue Anleitungen: |Preise auf einer Speisekarte angeben (Japanisch)| und |Eine Preisliste für Dienstleistungen erstellen (Japanisch)|."
+  ],
+  "pt-BR": [
+    "Notas da versão",
+    "Idioma",
+    "Início",
+    "Abrir editor",
+    "Artigos (em japonês)",
+    "Modelos (em japonês)",
+    "Preços (em japonês)",
+    "As notas antigas abaixo estão disponíveis em japonês.",
+    "NOVO",
+    "MELHORIA",
+    "CORREÇÃO",
+    "Atualizações do MenuFits",
+    "Sugestões gratuitas para cardápios",
+    "No editor web, consulte gratuitamente 56 termos comuns em japonês, inglês, francês, italiano, espanhol e alemão. Por exemplo, busque “Café” em francês para encontrar “Coffee” em inglês. A busca é feita no seu dispositivo, sem enviar seu texto.",
+    "Se não houver sugestão adequada, digite seu próprio texto em qualquer idioma. Confira e adicione ao cardápio: apenas um campo vazio será preenchido. O original, as descrições existentes e os preços não mudam. Confira antes de imprimir. O dicionário não inclui ingredientes nem alérgenos.",
+    "Além do japonês e do inglês, há oito idiomas em prévia na interface. O dicionário de seis idiomas pode ser usado independentemente do idioma da interface ou da região de compra.",
+    "Escolha se quer salvar antes de voltar ao início",
+    "No editor web, selecione “Início” e escolha salvar, voltar sem salvar ou cancelar. Na página inicial, selecione “Continuar meu cardápio” para abrir o rascunho salvo.",
+    "Novos modelos de cardápios e tabelas de preços",
+    "|Sete modelos por atividade|: cardápios de yakitori, confeitaria e lámen, além de tabelas de preços para salões de cabeleireiro, sapatarias, estúdios de fotografia e cursos de arte. Você pode editar com estilos gratuitos e exportar em PDF A4.",
+    "SUMIBI, SORBET e ATELIER foram adicionados ao MenuFits Pro na web. Os modelos abrem em japonês e inglês. O aplicativo Android e os preços não mudaram.",
+    "Novos guias: |Como exibir preços no cardápio (em japonês)| e |Como criar uma tabela de preços de serviços (em japonês)|."
+  ],
+  "ko": [
+    "업데이트 내역",
+    "언어",
+    "홈",
+    "편집기 열기",
+    "읽을거리 (일본어)",
+    "템플릿 (일본어)",
+    "요금 (일본어)",
+    "아래의 이전 업데이트는 일본어로 제공됩니다.",
+    "새 기능",
+    "개선",
+    "수정",
+    "MenuFits 업데이트",
+    "무료 메뉴 번역 후보",
+    "웹 편집기에서 일본어·영어·프랑스어·이탈리아어·스페인어·독일어의 자주 쓰는 메뉴 문구 56개를 무료로 검색할 수 있습니다. 예를 들어 프랑스어 ‘Café’를 검색해 영어 ‘Coffee’를 찾을 수 있습니다. 검색은 기기에서 처리되며 입력한 문구는 외부로 전송하지 않습니다.",
+    "맞는 후보가 없으면 원하는 언어로 직접 입력하세요. 내용을 확인하고 메뉴판에 추가하면 빈 칸만 채워집니다. 원문과 기존 설명, 가격은 그대로입니다. 인쇄하기 전에 결과를 확인하세요. 재료와 알레르기 유발 물질 표기는 사전에 포함되지 않습니다.",
+    "일본어·영어에 더해 8개 언어의 인터페이스 미리 보기를 제공합니다. 6개 언어의 메뉴 문구 사전은 화면 언어나 구매 지역과 관계없이 사용할 수 있습니다.",
+    "홈으로 돌아가기 전에 저장 여부 선택",
+    "웹 편집기에서 ‘홈’을 누른 뒤 저장하고 돌아가기, 저장하지 않고 돌아가기, 취소 중 선택할 수 있습니다. 홈의 ‘이어서 편집’에서 저장한 초안을 엽니다.",
+    "메뉴판과 요금표 예시 추가",
+    "|업종별 예시 7종|을 추가했습니다. 야키토리·디저트·라멘 메뉴판과 미용실·신발 수선점·사진관·미술 교실 요금표입니다. 무료 디자인으로도 편집한 뒤 A4 PDF로 내보낼 수 있습니다.",
+    "웹의 MenuFits Pro에 SUMIBI·SORBET·ATELIER를 추가했습니다. 예시는 일본어와 영어로 열 수 있습니다. Android 앱과 가격은 그대로입니다.",
+    "|음식 메뉴에 가격을 표기하는 법 (일본어)|과 |서비스 요금표 만드는 법 (일본어)|을 읽을거리에 추가했습니다."
+  ],
+  "zh-Hans": [
+    "更新日志",
+    "语言",
+    "首页",
+    "打开编辑器",
+    "文章（日文）",
+    "模板（日文）",
+    "价格（日文）",
+    "下方较早的更新条目提供日文原文。",
+    "新增",
+    "改进",
+    "修复",
+    "MenuFits 更新记录",
+    "免费菜单译文建议",
+    "在网页版编辑器中，可免费查询日语、英语、法语、意大利语、西班牙语和德语的 56 个常用菜单用语。例如，查询法语“Café”可找到英语“Coffee”。查询在设备上完成，不会将输入的文字发送到外部。",
+    "没有合适的建议时，可以用任意语言自行输入。确认后添加到菜单，只会填入空白栏；原文、已有说明和价格不会改变。请在打印前核对。该词典不包括配料或过敏原用语。",
+    "除日语和英语外，操作界面新增 8 种语言预览。它与 6 种语言的菜单词典不同；词典不受显示语言或购买地区的限制。",
+    "返回首页前可选择是否保存",
+    "在网页版编辑器中，选择“首页”，然后选择保存、不保存直接返回或取消。在首页选择“继续编辑”即可打开已保存的草稿。",
+    "新增菜单和价目表模板",
+    "新增|七种行业模板|：日式烤鸡串、甜点和拉面菜单，以及美发店、鞋履修理、摄影工作室和美术课程价目表。可使用免费设计编辑，并导出 A4 PDF。",
+    "网页版 MenuFits Pro 新增 SUMIBI、SORBET 和 ATELIER，模板可用日语或英语打开。Android 应用和价格没有变化。",
+    "新增两篇指南：|如何在菜单上标价（日文）|、|如何制作服务价目表（日文）|。"
+  ],
+  "zh-Hant": [
+    "更新紀錄",
+    "語言",
+    "首頁",
+    "開啟編輯器",
+    "文章（日文）",
+    "範本（日文）",
+    "價格（日文）",
+    "下方較早的更新項目提供日文原文。",
+    "新增",
+    "改善",
+    "修正",
+    "MenuFits 更新紀錄",
+    "免費菜單譯文建議",
+    "在網頁版編輯器中，可免費查詢日文、英文、法文、義大利文、西班牙文和德文的 56 個常見菜單用語。例如，查詢法文「Café」可找到英文「Coffee」。查詢在裝置上完成，不會把你輸入的文字傳送到外部。",
+    "找不到合適的建議時，可用任何語言自行輸入。確認後加到菜單，只會填入空白欄位；原文、原有說明與價格不變。請在列印前核對。詞典不包含食材或過敏原用語。",
+    "操作介面除了日文和英文，也提供 8 種語言預覽。這與 6 種語言的菜單詞典分開，詞典不受畫面語言或購買地區影響。",
+    "回到首頁前可選擇是否儲存",
+    "在網頁版編輯器中，選擇「首頁」後，可以儲存後返回、不儲存直接返回或取消。在首頁選擇「繼續編輯」可開啟已儲存的草稿。",
+    "新增菜單與價目表範本",
+    "新增|七種產業範本|：日式烤雞串、甜點和拉麵菜單，以及美髮店、修鞋店、攝影工作室和美術教室價目表。可用免費設計編輯並匯出 A4 PDF。",
+    "網頁版 MenuFits Pro 新增 SUMIBI、SORBET、ATELIER，範本可用日文或英文開啟。Android 應用程式與價格不變。",
+    "新增兩篇指南：|如何在菜單上標價（日文）|、|如何製作服務價目表（日文）|。"
+  ]
+};
+  const language=document.getElementById('historyLanguage');
+  const header=document.querySelector('header.ph');
+  const links=Array.from(header.querySelectorAll('.phnav a'));
+  const head=document.querySelector('main .head');
+  const crumb=document.querySelector('main .crumb');
+  const fallback=document.getElementById('older-releases-language');
+  // [stable anchor, localized title position, body paragraph count]
+  const entries=[
+    ['2026-12-15-menu-wording',12,3],
+    ['2026-12-15-editor-home',16,1],
+    ['2026-12-15-industry-templates',18,3]
+  ].map(([id,offset,count])=>{
+    const h=document.getElementById(id);
+    const section=h.closest('section');
+    return {h,section,offset,count,originalTitle:h.lastChild.textContent.trim(),lines:Array.from(section.querySelectorAll('li>span:last-child')),tags:Array.from(section.querySelectorAll('.tag'))};
+  });
+  const ja=['リリースノート','言語','トップ','アプリを開く','読みもの','テンプレート','料金','', 'NEW','IMPROVED','FIXED','MenuFits の更新履歴です。'];
+  const saved=entries.map(entry=>({
+    lines:entry.lines.map(node=>Array.from(node.childNodes,child=>child.cloneNode(true))),
+    tags:entry.tags.map(node=>node.textContent)
+  }));
+  const originalDates=entries.map(entry=>entry.h.querySelector('time').textContent);
+  const older=Array.from(document.querySelectorAll('main section.card')).filter(section=>!entries.some(entry=>entry.section===section));
+  older.forEach(section=>section.lang='ja');
+  const originalLead=head.querySelector('p').cloneNode(true);
+  const robots=document.querySelector('meta[name="robots"]');
+  const localeAllowed=(tag)=>tag==='ja'||Object.hasOwn(copy,tag);
+  const selected=new URL(location.href).searchParams.get('lang');
+  const localize=(tag,updateURL)=>{
+    if(!localeAllowed(tag))return;
+    const local=tag==='ja'?ja:copy[tag];
+    document.documentElement.lang=tag;
+    language.value=tag;
+    document.title=local[0]+' | MenuFits';
+    document.querySelector('label[for="historyLanguage"]>span').textContent=local[1];
+    header.querySelector('.brand').setAttribute('aria-label','MenuFits · '+local[2]);
+    header.querySelector('.brand').href=tag==='ja'?'./?lang=ja#home':tag==='en'?'en/':'en/?lang='+encodeURIComponent(tag);
+    header.querySelector('.kana').hidden=tag!=='ja';
+    header.querySelector('.btn.mini').textContent=local[3];
+    header.querySelector('.btn.mini').href='./?lang='+encodeURIComponent(tag)+'#app';
+    links.forEach((a,i)=>{a.textContent=local[4+i];});
+    crumb.lastChild.textContent=' ／ '+local[0];
+    crumb.querySelector('a').href=header.querySelector('.brand').href;
+    head.querySelector('h1').textContent=local[0];
+    head.querySelector('p').replaceChildren(...(tag==='ja'?[...originalLead.childNodes].map(n=>n.cloneNode(true)):[document.createTextNode(local[11])]));
+    fallback.hidden=tag==='ja';
+    fallback.textContent=local[7];
+    entries.forEach((entry,i)=>{
+      entry.section.lang=tag;
+      const time=entry.h.querySelector('time');
+      time.textContent=tag==='ja'?originalDates[i]:new Intl.DateTimeFormat(tag,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(time.dateTime));
+      entry.h.lastChild.textContent=' '+(tag==='ja'?entry.originalTitle:local[entry.offset]);
+      entry.lines.forEach((node,j)=>{
+        const old=saved[i].lines[j];
+        if(tag==='ja'){node.removeAttribute('lang');node.replaceChildren(...old.map(n=>n.cloneNode(true)));return;}
+        const parts=local[entry.offset+j+1].split('|');
+        const anchors=old.filter(n=>n.nodeType===Node.ELEMENT_NODE&&n.matches('a'));
+        // Only the display text changes; preserve existing article destinations.
+        if(parts.length!==anchors.length*2+1){node.replaceChildren(...old.map(n=>n.cloneNode(true)));node.lang='ja';return;}
+        node.removeAttribute('lang');
+        node.replaceChildren(...parts.map((part,k)=>{
+          if(k%2===0)return document.createTextNode(part);
+          const anchor=anchors[(k-1)/2].cloneNode(true);
+          anchor.textContent=part;
+          anchor.hreflang='ja';
+          return anchor;
+        }));
+      });
+      entry.tags.forEach((node,j)=>{node.textContent=tag==='ja'?saved[i].tags[j]:local[node.classList.contains('imp')?9:node.classList.contains('fix')?10:8];});
+    });
+    if(updateURL){
+      const url=new URL(location.href);
+      // Alter only the locale parameter; keep stable fragments for bookmarked entries.
+      if(tag==='ja')url.searchParams.delete('lang');else url.searchParams.set('lang',tag);
+      history.replaceState(history.state,'',url);
+    }
+    robots.content=tag==='ja'?'index,follow':'noindex,follow';
+  };
+  localize(localeAllowed(selected)?selected:'ja',false);
+  language.addEventListener('change',()=>localize(language.value,true));
+})();

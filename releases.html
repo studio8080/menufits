@@ -35,9 +35,23 @@
   .rel:last-of-type{padding-bottom:0}
   .rel .date{font-family:var(--f-en);font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--brown);margin-bottom:10px}
   /* Keep the linked release title below the sticky navigation. */
+  .release-language{display:flex;align-items:center;gap:6px;font:600 13px/1.35 system-ui;white-space:nowrap}
+  #historyLanguage{appearance:auto;field-sizing:content;min-height:44px;max-width:100%;padding:4px 7px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa59b;background:#fff;color:#27231c;font:inherit}
+  #historyLanguage:focus-visible{outline:3px solid #296746;outline-offset:2px}
+  .older-note{padding:12px 15px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:#605449}
+  .ph{flex-wrap:wrap}
+  .ph .kana[hidden]{display:none}
+  @media(max-width:540px){.ph{row-gap:4px}.release-language{margin-left:auto}}
   .rel .date[id]{scroll-margin-top:90px}
-  @media(max-width:480px){.rel .date[id]{scroll-margin-top:130px}}
-  @media(max-width:380px){.rel .date time{display:block}}
+  @media(max-width:480px){.rel .date[id]{scroll-margin-top:155px}}
+  .rel h2.date{font:650 17px/1.5 system-ui,sans-serif;letter-spacing:normal;color:var(--ink)}
+  .rel h2.date time{font:600 12.5px/1.5 var(--f-en);letter-spacing:.08em;color:var(--brown);margin-inline-end:7px}
+  @media(max-width:480px){
+    .rel .date time{display:block}
+    .rel li{display:block}
+    .rel li>.tag{display:inline-block;margin:0 0 6px}
+    .rel li>span:last-child{display:block;overflow-wrap:anywhere}
+  }
   .rel ul{list-style:none;padding:0;margin:0}
   .rel li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:14px;line-height:1.9}
   .tag{
@@ -73,6 +87,7 @@
     <a class="opt" href="pro.html">料金</a>
   </nav>
   <a class="btn mini" href="./">アプリを開く</a>
+  <label class="release-language" for="historyLanguage"><span>言語</span><select id="historyLanguage" translate="no"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="es" value="es">Español</option><option lang="de" value="de">Deutsch</option><option lang="pt-BR" value="pt-BR">Português (Brasil)</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option></select></label>
 </header>
 
 <main>
@@ -113,6 +128,8 @@
       </ul>
     </div>
   </section>
+
+  <p class="older-note" id="older-releases-language" hidden></p>
 
   <section class="card" aria-labelledby="2026-12-15">
     <div class="rel">
@@ -500,5 +517,6 @@
   else mount();
 })();
 </script>
+<script src="release-history.js"></script>
 </body>
 </html>
