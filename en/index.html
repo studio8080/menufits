@@ -57,6 +57,13 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
 .feat p{font-size:14px;margin:0}
 .plan .soon{font-size:12.5px;color:#8a3b17;margin:8px 0 0}
 .langsw{font-size:13px}
+.ph,.ph .phnav{flex-wrap:wrap;row-gap:0}
+.ph .phnav a{display:inline-flex;align-items:center;min-height:44px}
+.ph .phnav .updates-nav{color:#81451c;text-decoration:underline;text-underline-offset:5px}
+.ph .phnav a:focus-visible{outline:3px solid #81451c;outline-offset:2px}
+#latest-update{scroll-margin-top:140px}
+@media(min-width:641px) and (max-width:740px){.ph .phnav{column-gap:10px}.ph .phnav a{font-size:11.5px}}
+@media(max-width:480px){.ph{padding-top:4px;row-gap:5px}.hero .lead{margin:10px 0 16px}}
 a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
 a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
 a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
@@ -110,6 +117,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
   </a>
   <span class="sp"></span>
   <nav class="phnav" aria-label="Site">
+    <a class="updates-nav" href="#latest-update">What's new</a>
     <a class="opt" href="#how">How it works</a>
     <a class="opt" href="#pricing">Pricing</a>
     <a class="opt" href="#faq">FAQ</a>
@@ -139,9 +147,14 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
       <a class="btn big" href="../?lang=en#blank">Start from a blank page</a>
     </div>
     <details class="latest-update">
-      <summary><span><b>Latest update</b><time datetime="2026-12-15">15 Dec 2026</time></span><strong>Seven industry samples and three new Pro designs</strong></summary>
-      <div class="update-info"><div>Try the new food menus and service price lists below.</div><div>Every sample can be edited and printed with a free design. <a href="../releases.html#2026-12-15-industry-templates">Release notes (Japanese)</a></div></div>
+      <summary id="latest-update"><span><b>Latest update</b><time datetime="2026-12-15">15 Dec 2026</time></span><strong>Choose whether to save before going back home</strong></summary>
+      <div class="update-info"><div>Keep this edit, go back without saving it, or cancel and stay in the editor.</div><div>Open your saved draft using “Resume your menu” on the home page. This update is for the web editor.</div><a href="../releases.html#2026-12-15-editor-home" hreflang="ja">Release notes (Japanese)</a></div>
     </details>
+    <script>
+    document.querySelector('.updates-nav').addEventListener('click', () => {
+      document.querySelector('.latest-update').open = true;
+    });
+    </script>
     <div class="demo" aria-hidden="true">
       <span class="jp">握り</span><span class="en">Nigiri · two pieces</span>
       <span class="it"><span>Tuna <small style="color:#8b8578">— maguro, lean bluefin</small></span><span>$7.50</span></span>

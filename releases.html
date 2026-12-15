@@ -34,6 +34,10 @@
   .rel:first-of-type{border-top:0;padding-top:0}
   .rel:last-of-type{padding-bottom:0}
   .rel .date{font-family:var(--f-en);font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--brown);margin-bottom:10px}
+  /* Keep the linked release title below the sticky navigation. */
+  .rel .date[id]{scroll-margin-top:90px}
+  @media(max-width:480px){.rel .date[id]{scroll-margin-top:130px}}
+  @media(max-width:380px){.rel .date time{display:block}}
   .rel ul{list-style:none;padding:0;margin:0}
   .rel li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:14px;line-height:1.9}
   .tag{
