@@ -101,6 +101,9 @@ test('orphaned print readiness cannot retain a handler on another open dialog',(
  assert.match(html,/if\(!isCurrent\(sequence\)\)return/);
  assert.match(html,/\['beforeprint'|\(.'beforeprint'|EventListener\('beforeprint'/);
  assert.match(html,/@page\{size:A4;margin:0\}/);
+ assert.match(html,/.modal \.foot:has\(#printAvailableFonts\)\{flex-wrap:wrap\}/);
+ assert.match(html,/.modal \.foot:has\(#printAvailableFonts\) \.btn\{[^}]*\bmin-height:44px;[^}]*\bwhite-space:normal;/);
+ assert.match(html,/@media\(max-width:460px\)\{\.modal \.foot:has\(#printAvailableFonts\) \.btn\{flex-basis:100%\}\}/);
  assert.match(html,/print-color-adjust:exact/);
 });
 

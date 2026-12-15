@@ -890,6 +890,9 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .modal p,.modal li{font-size:13px;line-height:1.9;color:#3a3a37;margin:6px 0}
 .modal ol,.modal ul{padding-left:1.3em;margin:6px 0}
 .modal .foot{display:flex;gap:8px;margin-top:22px}
+.modal .foot:has(#printAvailableFonts){flex-wrap:wrap}
+.modal .foot:has(#printAvailableFonts) .btn{min-width:0;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:460px){.modal .foot:has(#printAvailableFonts) .btn{flex-basis:100%}}
 .modal .pro-purchase-actions{flex-wrap:wrap}
 .modal .pro-purchase-actions #proBuy:disabled{white-space:normal}
 
