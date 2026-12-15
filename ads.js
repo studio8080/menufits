@@ -46,7 +46,7 @@
      同日、サポートデスクから登録復活の連絡が来た。管理画面でメディアが「承認」、
      プリントアースが「提携中」（申請中ではない）であることを確かめてから ON に戻した。
      また登録が外れたら、まずここを false にすること。 */
-  var ENABLED = true;
+  var ENABLED = false; // Pause affiliate display while program terms are being checked.
   var boxes = document.querySelectorAll('[data-ad]');
   var notes = document.querySelectorAll('[data-ad-note]');
   if (!boxes.length && !notes.length) return;

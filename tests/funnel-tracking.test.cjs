@@ -42,7 +42,7 @@ for (const privacy of ['enabled', 'default', 'optout', 'dnt']) test('editing and
   assert.ok(!JSON.stringify(events).includes('private shop name'));
 });
 
-function ads({privacy, pro, brokenTracker} = {}) {
+function ads({privacy, pro, brokenTracker, usePausedConfig = false} = {}) {
   const events = [], listeners = {};
   const attrs = {};
   const slot = {appendChild() {}, setAttribute: (name, value) => {attrs[name] = value;}, getAttribute: name => attrs[name]};
@@ -59,7 +59,7 @@ function ads({privacy, pro, brokenTracker} = {}) {
     MenuFitsAnalytics:{active:()=>privacy!=='optout'&&privacy!=='dnt'},
     trackEvent: (...args) => {if (brokenTracker) throw Error('blocked'); events.push(args);}
   };
-  c.window = c; vm.runInNewContext(read('ads.js'), c);
+  c.window = c; const adScript = read('ads.js'); vm.runInNewContext(usePausedConfig ? adScript : adScript.replace('var ENABLED = false;', 'var ENABLED = true;'), c);
   vm.runInNewContext(read('revenue-metrics.js'), c);
   return {events, click(href) {link.href = href; listeners.click?.({type:'click',button:0,target:link});}, listeners, attrs};
 }
@@ -77,3 +77,5 @@ for (const options of [{pro: true},{privacy:'optout'},{privacy:'dnt'}]) test('ex
 test('tracking failure does not throw from the affiliate click handler', () => {
   assert.doesNotThrow(() => ads({brokenTracker:true}).click('https://af.moshimo.com/af/c/click'));
 });
+
+test('current paused public config never renders or records an affiliate placement', () => { const p = ads({usePausedConfig:true}); p.click('https://af.moshimo.com/af/c/click'); assert.deepEqual(p.events,[]); assert.equal(p.attrs['data-revenue'],undefined); });
