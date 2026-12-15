@@ -1553,10 +1553,10 @@ body.proofing .latest-update{display:none}
       <button class="lpbtn primary lpstart" data-sample="cafe">サンプルから始める</button>
       <button class="lpbtn lpstart" data-sample="blank">白紙から作る</button>
     </div>
-    <section class="latest-update" data-release-id="2026-12-15-industry-templates" aria-label="最新の更新" hidden>
+    <section class="latest-update" data-release-id="2026-12-15-editor-home" aria-label="最新の更新" hidden>
       <details>
-      <summary><span><b>最新の更新</b><time datetime="2026-12-15">2026年12月15日</time></span><strong>飲食メニュー・サービス料金表の見本7種と新デザイン3種を追加</strong></summary>
-      <div class="update-info"><div>焼き鳥・洋菓子・ラーメンのほか、美容室・靴修理・写真館・絵画教室の見本を、そのまま編集できます。</div><div>見本は無料デザインでも編集・A4 PDF出力できます。新デザイン3種はWeb Pro向けです。Android版・料金は変更していません。</div><a href="releases.html#2026-12-15-industry-templates" target="_blank" rel="noopener">更新履歴を見る</a></div>
+      <summary><span><b>最新の更新</b><time datetime="2026-12-15">2026年12月15日</time></span><strong>編集画面からトップへ戻るときに、保存を確認</strong></summary>
+      <div class="update-info"><div>今回の編集を保存して戻る、保存せず戻る、編集を続ける、のいずれかを選べます。</div><div>保存した下書きは、トップの「前回の続き」から開けます。この更新はWeb版です。</div><a href="releases.html#2026-12-15-editor-home" target="_blank" rel="noopener">更新履歴を見る</a></div>
       </details>
       <button type="button" class="update-dismiss">閉じる</button>
     </section>
@@ -5234,9 +5234,9 @@ setTimeout(fit,600);
     const summary = landing.querySelector('summary');
     summary.querySelector('b').textContent = 'Latest update';
     summary.querySelector('time').textContent = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(version));
-    summary.querySelector('strong').textContent = 'Seven industry samples and three new Pro designs';
-    landing.querySelector('.update-info div').textContent = 'Start with yakitori, cake shop or ramen menus, or a price list for salon, shoe repair, photo studio or art classes.';
-    landing.querySelector('.update-info div+div').textContent = 'Edit and print any sample with a free design. Three additional designs are available in Web Pro; Android and pricing are unchanged.';
+    summary.querySelector('strong').textContent = 'Choose whether to save before going back home';
+    landing.querySelector('.update-info div').textContent = 'Keep this edit, go back without saving it, or cancel and stay in the editor.';
+    landing.querySelector('.update-info div+div').textContent = 'Open your saved draft using “Continue editing” on the home page. This update is for the web editor.';
     landing.querySelector('a').textContent = 'Release notes (Japanese)';
     landing.querySelector('.update-dismiss').textContent = 'Dismiss';
   }
