@@ -294,10 +294,38 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
           <li>Free-placement text and image blocks</li>
           <li>Unlimited save slots, item library, shop profiles</li>
         </ul>
-        <a class="btn primary" href="https://buy.stripe.com/4gM28kc4i8zO7HtbKr9R607" rel="noopener">Buy Pro — US$19</a>
+        <a id="globalProBuy" class="btn primary" data-checkout="https://buy.stripe.com/4gM28kc4i8zO7HtbKr9R607" style="display:none" rel="noopener">Buy Pro — US$19</a>
+        <p id="globalProMarketNote" class="soon" role="status">Online checkout isn’t shown for this browser. The free editor and existing keys still work.</p>
+        <script>
+        (function(){
+          function showInternationalCheckout(){
+            try{
+              const zone=String(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+              // Exact IANA zones from the held markets' codes, plus older browser aliases. A hint, not a billing-country check.
+              const heldZones=(
+                'Europe/Vienna Europe/Brussels Europe/Sofia Europe/Zurich Asia/Nicosia Asia/Famagusta Europe/Prague '+
+                'Europe/Berlin Europe/Busingen Europe/Copenhagen Europe/Tallinn Europe/Madrid Africa/Ceuta Atlantic/Canary '+
+                'Europe/Helsinki Europe/Paris Europe/London Europe/Athens Europe/Zagreb Europe/Budapest Europe/Dublin Atlantic/Reykjavik '+
+                'Europe/Rome Europe/Vaduz Europe/Vilnius Europe/Luxembourg Europe/Riga Europe/Malta Europe/Amsterdam Europe/Oslo '+
+                'Europe/Warsaw Europe/Lisbon Atlantic/Madeira Atlantic/Azores Europe/Bucharest Europe/Stockholm Europe/Ljubljana Europe/Bratislava Asia/Dubai '+
+                'Europe/Nicosia Europe/Belfast Europe/Mariehamn GB GB-Eire Eire Iceland Poland Portugal'
+              ).split(' ');
+              if(!zone || heldZones.includes(zone)) return false;
+              const recognized=Intl.DateTimeFormat('en',{timeZone:zone}).resolvedOptions().timeZone;
+              // UTC/offsets may be fallbacks; don't guess. Don't map a non-held market into the held list via a merged alias.
+              return /^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)\//.test(recognized || '');
+            }catch(_){ return false; }
+          }
+          const control=document.getElementById("globalProBuy");
+          if(!showInternationalCheckout() || !control?.dataset.checkout) return;
+          control.href=control.dataset.checkout;
+          control.style.display="";
+          document.getElementById("globalProMarketNote").hidden=true;
+        })();
+        </script>
         <p class="soon" style="color:#8b8578">Checkout is run by Stripe; your receipt comes from Link, our reseller. Your key appears right after payment and is emailed to you.</p>
         <p class="meta">One key works on up to 5 devices. Features added later are included. Full refund within 14 days of purchase.
-          Offered in Australia, New Zealand, Singapore and <a href="terms.html">other countries</a>; not yet in the EU, UK, Switzerland or UAE.</p>
+          Offered in Australia, New Zealand, Singapore and other eligible markets; not yet in the EU/EEA, UK, Switzerland or UAE. <a href="terms.html">Check the supported billing countries</a>.</p>
       </div>
     </div>
   </section>
@@ -620,7 +648,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
       }
     }
     const hint=document.createElement('p');
-    hint.lang=locale;hint.textContent=({"fr":"Aperçu partiel · Certaines pages restent en anglais. Votre texte ne sera pas traduit.","it":"Anteprima · Alcune pagine restano in inglese. I tuoi testi non vengono tradotti.","es":"Vista previa en español · Algunas secciones siguen en inglés. Tus textos no se traducen.","de":"Deutsche Vorschau · Einige Bereiche bleiben auf Englisch. Deine Texte werden nicht übersetzt.","pt-BR":"Prévia · Algumas páginas ficam em inglês. Seu texto não será traduzido.","ko":"미리 보기 · 일부 페이지는 영어로 표시됩니다. 입력한 글은 번역되지 않습니다.","zh-Hans":"预览版 · 部分页面仍以英文显示。你输入的文字不会被翻译。","zh-Hant":"預覽版 · 部分頁面仍以英文顯示。你輸入的文字不會被翻譯。"})[locale];
+    hint.lang=locale;hint.textContent=({"fr":"Aperçu partiel · Certaines pages restent en anglais. Votre texte ne sera pas traduit automatiquement.","it":"Anteprima · Alcune pagine restano in inglese. I tuoi testi non vengono tradotti automaticamente.","es":"Vista previa en español · Algunas secciones siguen en inglés. Tus textos no se traducen automáticamente.","de":"Deutsche Vorschau · Einige Bereiche bleiben auf Englisch. Deine Texte werden nicht automatisch übersetzt.","pt-BR":"Prévia · Algumas páginas ficam em inglês. Seu texto não será traduzido automaticamente.","ko":"미리 보기 · 일부 페이지는 영어로 표시됩니다. 입력한 글은 자동으로 번역되지 않습니다.","zh-Hans":"预览版 · 部分页面仍以英文显示。你输入的文字不会自动翻译。","zh-Hant":"預覽版 · 部分頁面仍以英文顯示。你輸入的文字不會自動翻譯。"})[locale];
     hint.style.cssText='font:13px/1.5 system-ui;color:#514630;margin:0 0 14px';
     document.querySelector('.hero .ctas').before(hint);
     document.querySelectorAll('a[href^="../?lang=en"]').forEach(a=>a.href=a.getAttribute('href').replace('lang=en','lang='+locale));
