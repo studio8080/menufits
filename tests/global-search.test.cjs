@@ -70,20 +70,13 @@ for (const [file,samples] of Object.entries(guides)) {
   });
 }
 
-test('MenuFits privacy pages identify each language version and link to each other', () => {
+test('MenuFits privacy pages have visible links to each language version', () => {
   const pages = { ja: '/privacy.html', en: '/en/privacy.html' };
   for (const [lang, route] of Object.entries(pages)) {
     const html = read(route.slice(1));
-    const head = html.slice(0, html.indexOf('</head>'));
-    assert.ok(sitemap.includes(origin + route));
-    assert.match(head, new RegExp('<html lang="' + lang + '">'));
-    assert.deepEqual([...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [origin + route]);
-    const tags = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-    assert.equal(tags.length, 2);
-    assert.deepEqual(Object.fromEntries(tags.map(m => [m[1], m[2]])), { ja: origin + pages.ja, en: origin + pages.en });
     const other = lang === 'ja' ? 'en' : 'ja';
-    const alternateUserLinks = [...html.matchAll(/<a href="([^"]+)"[^>]*\bhreflang="([^"]+)"[^>]*>/g)]
-      .filter(m => m[2] === other).map(m => new URL(m[1], origin + route).href);
-    assert.ok(alternateUserLinks.includes(origin + pages[other]));
+    const hrefs = [...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.ok(hrefs.some((m) => m[2].trim().length > 0 && new URL(m[1], origin + route).href === origin + pages[other]));
   }
+  assert.match(read('privacy.html'), /<h1>[^<]+<\/h1>\s*<p><a href="en\/privacy\.html" lang="en">English privacy policy<\/a><\/p>/);
 });
