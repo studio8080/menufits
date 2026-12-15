@@ -3710,7 +3710,7 @@ stage.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.isContentEdit
       const control=add('input',parent);
       control.type='text'; control.autocomplete='off';
       control.setAttribute('aria-label',label);
-      control.placeholder=label;
+      control.placeholder=path.startsWith('categories.') && ['fr','it'].includes(window.MENUFITS_LANG) ? (path.endsWith('.price') ? T('価格','Price') : T('品名','Item name')) : label;
       control.value=plain(get(path));
       fields.push({control,path,initial:control.value});
     };
