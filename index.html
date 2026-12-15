@@ -956,7 +956,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
    Shared type scale, editable rows and optional photographs
    ============================================================ */
 :is(.d-ember,.d-sorbet,.d-atelier){
-  --muted:color-mix(in srgb,var(--ink) 78%,var(--paper));
+  --muted:color-mix(in srgb,var(--ink) 78%,var(--paper));--row-fs:calc(var(--fs)*var(--row-scale,1));
   --tone:color-mix(in srgb,var(--accent) 67%,var(--ink));
   --rule:color-mix(in srgb,var(--ink) 28%,transparent);
   --f-en:var(--f-en-sans);--cols:2;
@@ -967,23 +967,29 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 :is(.d-ember,.d-sorbet,.d-atelier) .h-en{font:600 calc(9pt*var(--fs))/1.4 var(--f-en);
   text-transform:uppercase;letter-spacing:.2em;color:var(--tone);margin-bottom:2mm}
 :is(.d-ember,.d-sorbet,.d-atelier) .h-ttl{margin:0;font-size:calc(25pt*var(--fs));line-height:1.3;letter-spacing:.06em}
-:is(.d-ember,.d-sorbet,.d-atelier) .h-tag{font-size:calc(9.5pt*var(--fs));line-height:1.65;letter-spacing:.035em;color:var(--muted)}
+:is(.d-ember,.d-sorbet,.d-atelier) .h-tag{text-wrap:balance;font-size:calc(9.5pt*var(--fs));line-height:1.65;letter-spacing:.035em;color:var(--muted)}
 :is(.d-ember,.d-sorbet,.d-atelier) .mbody{column-count:var(--cols);column-gap:11mm}
-:is(.d-ember,.d-sorbet,.d-atelier) .cat{margin-bottom:8mm}
+:is(.d-ember,.d-sorbet,.d-atelier) .cat{margin-bottom:var(--section-gap,8mm)}
 :is(.d-ember,.d-sorbet,.d-atelier) .cat-head{display:flex;align-items:baseline;flex-wrap:wrap;
   gap:.6mm 2.5mm;margin-bottom:4mm}
-:is(.d-ember,.d-sorbet,.d-atelier) .cat-ttl{font-size:calc(13pt*var(--fs));font-weight:700;line-height:1.4;letter-spacing:.06em;margin:0}
-:is(.d-ember,.d-sorbet,.d-atelier) .cat-en{font:500 calc(8.5pt*var(--fs))/1.4 var(--f-en);letter-spacing:.08em}
-:is(.d-ember,.d-sorbet,.d-atelier) .item{display:flow-root;break-inside:avoid;margin-bottom:4mm}
+:is(.d-ember,.d-sorbet,.d-atelier) .cat-ttl{font-size:calc(13pt*var(--row-fs));font-weight:700;line-height:1.4;letter-spacing:.06em;margin:0}
+:is(.d-ember,.d-sorbet,.d-atelier) .cat-en{font:500 calc(8.5pt*var(--row-fs))/1.4 var(--f-en);letter-spacing:.08em}
+:is(.d-ember,.d-sorbet,.d-atelier) .item{display:flow-root;break-inside:avoid;margin-bottom:var(--row-gap,4mm)}
+:is(.d-ember,.d-sorbet,.d-atelier) .item:last-child{margin-bottom:0}
 :is(.d-ember,.d-sorbet,.d-atelier) .it-photo{float:left;width:15mm;height:15mm;margin:.5mm 3mm 0 0;overflow:hidden}
 :is(.d-ember,.d-sorbet,.d-atelier) .it-top{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}
-:is(.d-ember,.d-sorbet,.d-atelier) .it-name{font-size:calc(11pt*var(--fs));font-weight:600;line-height:1.45}
+:is(.d-ember,.d-sorbet,.d-atelier) .it-name{font-size:calc(11pt*var(--row-fs));font-weight:600;line-height:1.45}
 :is(.d-ember,.d-sorbet,.d-atelier) .it-price{flex:none;max-width:47%;text-align:right;
-  font:600 calc(11pt*var(--fs))/1.35 var(--f-en);font-variant-numeric:tabular-nums}
-:is(.d-ember,.d-sorbet,.d-atelier) .it-desc{font-size:calc(8.8pt*var(--fs));line-height:1.65;color:var(--muted);margin-top:.7mm}
-:is(.d-ember,.d-sorbet,.d-atelier) .it-badge{font-size:calc(7.4pt*var(--fs));font-weight:700;
+  font:600 calc(11pt*var(--row-fs))/1.35 var(--f-en);font-variant-numeric:tabular-nums}
+:is(.d-ember,.d-sorbet,.d-atelier) .it-desc{font-size:calc(8.8pt*var(--row-fs));line-height:1.65;color:var(--muted);margin-top:.7mm}
+:is(.d-ember,.d-sorbet,.d-atelier) .it-badge{font-size:calc(7.4pt*var(--row-fs));font-weight:700;
   padding:.2mm 1.3mm;line-height:1.4;border:.7pt solid currentColor;color:var(--tone)}
 :is(.d-ember,.d-sorbet,.d-atelier) .mfoot{font-size:calc(8.5pt*var(--fs));line-height:1.75;color:var(--muted);padding-top:4mm}
+
+/* Small menus: default to one generous column, respecting manual column and font controls. */
+:is(.d-ember,.d-sorbet,.d-atelier):not(:has(.cat:nth-child(3),.item:nth-child(5),.hero-w)){
+  --cols:1;--row-scale:1.33;--row-gap:10mm;--section-gap:16mm;
+}
 
 /* SUMIBI — a skewer seal, ink strips and a divided price list */
 .d-ember{--paper:#fff8e9;--ink:#28201b;--f-jp:var(--f-mincho2)}
@@ -1003,22 +1009,22 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .d-ember .mfoot{border-top:1.8pt solid var(--ink);display:flex;justify-content:space-between;gap:5mm}
 .d-ember .f2{text-align:right}
 
-/* SORBET — cream stock, a three-scoop emblem and fluted dividers */
+/* SORBET — cream stock, a cherry-topped pastry and fluted dividers */
 .d-sorbet{--paper:#fff8ef;--ink:#4b203b;--f-jp:var(--f-maru);--f-en:var(--f-en-serif)}
 .d-sorbet .hero-w{border-radius:24mm 24mm 2mm 2mm}
 .d-sorbet .mhead{text-align:center;position:relative}
 .d-sorbet .mhead::before{content:"";display:block;width:17mm;height:20mm;margin:0 auto 3mm;
-  background:radial-gradient(circle at 29% 45%,var(--accent) 0 3.7mm,transparent 3.8mm),
-    radial-gradient(circle at 71% 45%,var(--ink) 0 3.7mm,transparent 3.8mm),
-    radial-gradient(circle at 50% 21%,color-mix(in srgb,var(--accent) 46%,var(--paper)) 0 3.7mm,transparent 3.8mm),
-    conic-gradient(from -33deg at 50% 100%,var(--tone) 66deg,transparent 66deg) center bottom/100% 10mm no-repeat}
+  background:radial-gradient(circle at 50% 27%,var(--accent) 0 2.6mm,transparent 2.7mm),
+    linear-gradient(125deg,transparent 45%,var(--ink) 46% 53%,transparent 54%) 65% top/5mm 4mm no-repeat,
+    radial-gradient(circle at 50% 100%,var(--ink) 0 2.7mm,transparent 2.8mm) center 7mm/5.6mm 3mm repeat-x,
+    linear-gradient(var(--ink) 18%,transparent 18% 30%,var(--accent) 30% 57%,transparent 57% 70%,var(--ink) 70%) center bottom/100% 10mm no-repeat}
 .d-sorbet .h-en{font-size:calc(12pt*var(--fs));letter-spacing:.17em;text-transform:none;font-style:italic}
 .d-sorbet .h-ttl{font-weight:600;letter-spacing:.1em}
 .d-sorbet .h-tag{margin-top:2.8mm}
 .d-sorbet .cat-head{justify-content:center;color:var(--tone);padding-bottom:2.7mm;
   background:radial-gradient(circle at 50% 0,transparent 1.5mm,var(--accent) 1.6mm 1.8mm,transparent 1.9mm) center bottom/3.6mm 1.9mm repeat-x}
 .d-sorbet .cat-en{font-size:calc(11pt*var(--fs));font-style:italic;letter-spacing:.03em}
-.d-sorbet .it-price{font-size:calc(12pt*var(--fs));color:var(--tone)}
+.d-sorbet .it-price{font-size:calc(12pt*var(--row-fs));font-variant-numeric:lining-nums tabular-nums;color:var(--tone)}
 .d-sorbet .it-badge{border-radius:8mm;background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
 .d-sorbet .it-photo{border-radius:50%}
 .d-sorbet .mfoot{text-align:center;border-top:2.8pt double var(--tone)}
@@ -1035,8 +1041,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .d-atelier .cat-head::before{content:"";display:block;width:11mm;height:1.25mm;background:var(--accent);margin-bottom:2.2mm}
 .d-atelier .cat-en{display:block;margin-top:1mm;text-transform:uppercase;letter-spacing:.12em}
 .d-atelier .items{flex:2 1 104mm;min-width:0}
-.d-atelier .item:not(:last-child){border-bottom:.5pt solid var(--rule);padding-bottom:2.5mm;margin-bottom:2.5mm}
-.d-atelier .item:last-child{margin-bottom:0}
+.d-atelier .item:not(:last-child){border-bottom:.5pt solid var(--rule);padding-bottom:var(--row-gap,2.5mm);margin-bottom:var(--row-gap,2.5mm)}
 .d-atelier .it-price{color:var(--tone)}
 .d-atelier .it-photo{width:18mm;height:13mm}
 .d-atelier .mfoot{border-top:1.4pt solid var(--tone);display:flex;justify-content:space-between;gap:5mm}
@@ -2142,7 +2147,7 @@ const DESIGNS = [
   {id:'split', nm:'SPLIT',     jp:'ビストロノミー', en:'Bistronomy',   sw:'linear-gradient(90deg,#203227 0 34%,#f7f3ea 34%)'},
   {id:'asia',  nm:'SPICE',     jp:'アジアン・エスニック', en:'Asian, spice', sw:'conic-gradient(from -135deg at 50% 88%,#b3552e 90deg,#f6ecd8 90deg) 0 0/22% 32% repeat-x, linear-gradient(#f6ecd8,#f0e2c6)'},
   {id:'ember', nm:'SUMIBI',    jp:'焼き鳥・炭火焼き', en:'Yakitori & grill', sw:'linear-gradient(#28201b,#28201b) center/75% 1px no-repeat,#fff8e9'},
-  {id:'sorbet',nm:'SORBET',    jp:'ジェラート・甘味', en:'Gelato & sweets', sw:'radial-gradient(circle at 50% 0,#dba8b8 0 5px,transparent 5.5px) center top/11px 6px repeat-x,#fff8ef'},
+  {id:'sorbet',nm:'SORBET',    jp:'洋菓子・甘味', en:'Pastries & sweets', sw:'radial-gradient(circle at 50% 0,#dba8b8 0 5px,transparent 5.5px) center top/11px 6px repeat-x,#fff8ef'},
   {id:'atelier',nm:'ATELIER',  jp:'サロン・料金表', en:'Salon & services', sw:'linear-gradient(90deg,#206560 0 6%,#fafbf8 6%)'},
 ];
 const COLORS = ['#c9a227','#b5623c','#c73e2e','#6f7f5c','#8c3b4a','#3f4f75','#e8873c','#1b1b1b','#a3785a','#4a7a72'];
