@@ -46,6 +46,7 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
 .hero h1{font-size:clamp(28px,5vw,40px);line-height:1.3}
 .hero .lead{font-size:16px;line-height:1.85;margin:14px 0 22px}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+#resumeMenu[hidden]{display:none}
 .demo{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 4px;padding:18px 20px;border-radius:12px;background:#fffdf8;border:1px solid #e6dfcf}
 .demo .jp{font-family:"Shippori Mincho",serif;font-size:30px;letter-spacing:.12em}
 .demo .en{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#8b8578}
@@ -124,6 +125,16 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
       vertical Japanese when you want it, and an A4 PDF ready for the printer.
       No sign-up, nothing to install.</p>
     <div class="ctas">
+      <a class="btn big primary" id="resumeMenu" href="../?lang=en#app" hidden>Resume your menu</a>
+      <script>
+      try{
+        const current=JSON.parse(localStorage.getItem('menu-template-v1'));
+        if(current && current.shop && current.foot && Array.isArray(current.categories)){
+          document.getElementById('resumeMenu').hidden=false;
+          document.addEventListener('DOMContentLoaded',()=>document.querySelector('#resumeMenu ~ .primary')?.classList.remove('primary'));
+        }
+      }catch(e){}
+      </script>
       <a class="btn big primary" href="../?lang=en#washoku">Open the sushi sample</a>
       <a class="btn big" href="../?lang=en#blank">Start from a blank page</a>
     </div>
@@ -190,6 +201,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
       <p>Click any text on the page and type. Hover an item or category for add, reorder and delete buttons.
         Put the Japanese in the main line and the English in the subtitle — or the other way round.
         Pick the Japanese and Latin typefaces separately under <b>Fonts</b>, and the currency under <b>Layout</b> ($, £, € and ¥).</p>
+      <p>Choose <b>Back to home</b> to keep this edit, discard it, or stay in the editor. Your saved draft is available under <b>Resume your menu</b>.</p>
     </div>
     <div class="step">
       <div class="n">STEP 3</div>

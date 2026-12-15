@@ -1504,6 +1504,30 @@ body.proofing .latest-update{display:none}
 #quickMenu :focus-visible,#quickOpen:focus-visible{outline:3px solid #32745a;outline-offset:2px}
 @media(max-width:500px){.quickBar{font-size:12px}.quickBar button,#quickMenu button{font-size:13px;padding-inline:9px}#quickMenu header{gap:6px;padding:6px 8px}#quickMenu strong{font-size:15px}}
 .proofing .quickBar{display:none}
+/* Return to the MenuFits home page, distinct from scrolling back to the sheet. */
+#menuExit{width:min(440px,calc(100vw - 28px));margin:auto;padding:clamp(18px,5vw,28px);border:1px solid #dedbd3;
+  max-height:90dvh;border-radius:16px;background:#fffdf8;color:#27251e;box-shadow:0 18px 55px #0003;overflow:auto}
+#menuExit::backdrop{background:#171d1b88}
+#menuExit h2{font-size:19px;line-height:1.5;margin:0 0 10px}
+#menuExit p{font-size:14px;line-height:1.75;color:#554f45;margin:0 0 18px}
+#menuExit .exit-actions{display:grid;gap:10px}
+#menuExit button,#homeMenu,#toTop{min-height:44px}
+#menuExit button,#toTop{font-size:14px}
+#menuExit button{width:100%;justify-content:center}
+#menuExit #exitSave{background:#263d33;color:white}
+#menuExit #exitDiscard{color:#8b311c}
+#menuExit #exitError:not(:empty){color:#8b311c;font-size:14px;line-height:1.7;border-left:3px solid;padding-left:10px;margin-bottom:14px}
+#menuExit button:focus-visible,#toTop:focus-visible,#resumeMenu:focus-visible{outline:3px solid #32745a;outline-offset:2px}
+#menuExit [hidden],#resumeMenu[hidden]{display:none}
+#toTop{width:100%;margin-top:10px}
+@media screen and (max-width:540px){
+  .proofBar :is(.paperInfo svg,#proofToggle svg){display:none}
+  .proofBar .paperInfo{order:3;margin:0;font-size:11px}
+  .proofBar #homeMenu{margin-right:auto}
+  .proofBar button{min-height:44px;padding-inline:8px}
+  .proofBar:has(#menuSave:not(:empty)) #menuSave{width:auto;margin-left:auto}
+}
+@media print{#menuExit{display:none!important}#menuExit::backdrop{background:none}}
 @media print{.quickBar,#quickMenu{display:none!important}}
 </style>
 </head>
@@ -1525,13 +1549,14 @@ body.proofing .latest-update{display:none}
     <h1>飲食メニューも、<br>サービスの<em>料金表</em>も。</h1>
     <p class="lplead">焼き鳥のお品書きから、美容室や修理店の料金表まで。<br class="pcbr">見本の文字をブラウザで打ちかえて、A4 PDFに。登録・インストールは不要です。</p>
     <div class="lpcta">
+      <button type="button" id="resumeMenu" class="lpbtn primary" hidden>前回の続きから編集</button>
       <button class="lpbtn primary lpstart" data-sample="cafe">サンプルから始める</button>
       <button class="lpbtn lpstart" data-sample="blank">白紙から作る</button>
     </div>
-    <section class="latest-update" data-release-id="2026-12-15-industry-templates" aria-label="最新の更新" hidden>
+    <section class="latest-update" data-release-id="2026-12-15-editor-home" aria-label="最新の更新" hidden>
       <details>
-      <summary><span><b>最新の更新</b><time datetime="2026-12-15">2026年12月15日</time></span><strong>飲食メニュー・サービス料金表の見本7種と新デザイン3種を追加</strong></summary>
-      <div class="update-info"><div>焼き鳥・洋菓子・ラーメンのほか、美容室・靴修理・写真館・絵画教室の見本を、そのまま編集できます。</div><div>見本は無料デザインでも編集・A4 PDF出力できます。新デザイン3種はWeb Pro向けです。Android版・料金は変更していません。</div><a href="releases.html#2026-12-15-industry-templates" target="_blank" rel="noopener">更新履歴を見る</a></div>
+      <summary><span><b>最新の更新</b><time datetime="2026-12-15">2026年12月15日</time></span><strong>編集画面からトップへ戻るときに、保存を確認</strong></summary>
+      <div class="update-info"><div>今回の編集を保存して戻る、保存せず戻る、編集を続ける、のいずれかを選べます。</div><div>保存した下書きは、トップの「前回の続きから編集」から開けます。この更新はWeb版です。</div><a href="releases.html#2026-12-15-editor-home" target="_blank" rel="noopener">更新履歴を見る</a></div>
       </details>
       <button type="button" class="update-dismiss">閉じる</button>
     </section>
@@ -1945,8 +1970,8 @@ body.proofing .latest-update{display:none}
       <div class="row" style="margin-top:8px">
         <button class="btn" id="zoomBtn" data-en="View: fit width">表示：幅に合わせる</button>
         <button class="btn" id="helpBtn" data-en="Help">使い方</button>
-        <button class="btn" id="toTop">TOP</button>
       </div>
+      <button type="button" class="btn" id="toTop" aria-haspopup="dialog" aria-controls="menuExit" data-en="Back to home">トップに戻る</button>
     </div>
 
     <div class="hintbox" data-en-html="&lt;b&gt;Click any text on the page&lt;/b&gt; and type over it.&lt;br&gt;&lt;b&gt;Hover&lt;/b&gt; an item or category for add, reorder and delete buttons.&lt;br&gt;Your work saves automatically in this browser.&lt;br&gt;Made a mistake? &lt;b&gt;Ctrl+Z&lt;/b&gt; undoes it.">
@@ -1959,7 +1984,7 @@ body.proofing .latest-update{display:none}
     <!-- アプリ画面の導線。一度でも使った人は次回から直接この画面が開くため、
          LP（＝フッター）を経由しない。有料販売をしている以上、特商法・
          プライバシーポリシーへの導線がこの画面にも必要。 -->
-    <button type="button" class="btn primary" id="returnMenu" data-en="Back to menu ↑">メニューに戻る ↑</button>
+    <button type="button" class="btn primary" id="returnMenu" data-en="Back to sheet ↑">紙面に戻る ↑</button>
     <nav class="sidefoot">
       <a href="guide.html" data-en-href="en/#how" data-en="How it works">使い方ガイド</a>
       <a href="pro.html" data-en-href="en/#pricing" data-en="Pricing">料金・Pro</a>
@@ -1976,6 +2001,7 @@ body.proofing .latest-update{display:none}
 
   <div class="menuCanvas">
     <div class="proofBar">
+      <button id="homeMenu" type="button" aria-haspopup="dialog" aria-controls="menuExit" title="トップに戻る" data-en-title="Back to home" data-en="Home">トップ</button>
       <div class="paperInfo">
         <svg width="17" height="21" viewBox="0 0 17 21" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 1h10l5 5v14H1zM11 1v5h5M4 10h9M4 14h6"/></svg>
         <span id="paperCount"></span>
@@ -2023,6 +2049,17 @@ body.proofing .latest-update{display:none}
   <button id="fieldPro" class="profield" title="この文字を自由に動かす・大きさを変える（MenuFits Pro）" data-en-title="Move and resize this text (MenuFits Pro)" hidden>⠿ A± PRO</button>
 </div>
 
+<dialog id="menuExit" aria-labelledby="exitTitle" aria-describedby="exitHint">
+  <h2 id="exitTitle" data-en="Save before going home?">保存してトップに戻りますか？</h2>
+  <p id="exitHint"></p>
+  <div id="exitError" role="alert"></div>
+  <div class="exit-actions">
+    <button type="button" class="btn" id="exitBackup" data-en="Download a JSON copy" hidden>JSONで控えを保存</button>
+    <button type="button" class="btn primary" id="exitSave" data-en="Save and go home">保存して戻る</button>
+    <button type="button" class="btn" id="exitDiscard" data-en="Go home without saving">保存せず戻る</button>
+    <button type="button" class="btn" id="exitCancel" data-en="Cancel" autofocus>キャンセル</button>
+  </div>
+</dialog>
 <div class="mask" id="mask"><div class="modal" id="modal"></div></div>
 
 <script>
@@ -2721,22 +2758,40 @@ function validMenuData(value){
 }
 let state, zoom='fit', menuRecoveryRaw=null;
 function readMenu(){
-  try{ return localStorage.getItem(KEY); }catch(e){ return null; }
+  // undefined means the browser denied access. Only null is an empty draft.
+  try{ return localStorage.getItem(KEY); }catch(e){ return undefined; }
 }
+// Capture before any template, import or deep link can autosave over the previous draft.
+// Never use an undo slot for this: history is reset when a different sample opens.
 const startupMenuRaw=readMenu();
+let lastMenuRaw=startupMenuRaw, leavingEditor=false;
+const menuConflict=new Error('Draft changed elsewhere');
+function checkMenuVersion(){
+  const current=readMenu();
+  if(leavingEditor || current===undefined || lastMenuRaw===undefined) throw Error('Draft unavailable');
+  if(current!==lastMenuRaw) throw menuConflict;
+}
+function writeMenuRaw(raw){
+  checkMenuVersion();
+  if(raw===null) localStorage.removeItem(KEY);
+  else localStorage.setItem(KEY,raw);
+  if(readMenu()!==raw) throw Error('Draft write not verified');
+  lastMenuRaw=raw;
+}
+// Load the saved draft without altering its original JSON.
 try{
   const parsed=JSON.parse(startupMenuRaw);
   if(!validMenuData(parsed)) throw Error('Invalid saved menu');
   state=migrate(parsed);
 }catch(e){
   state=fresh('cafe');
-  if(startupMenuRaw!==null) menuRecoveryRaw=startupMenuRaw;
+  if(startupMenuRaw!=null) menuRecoveryRaw=startupMenuRaw;
 }
 
 let saveFailed=false, pendingSave=null, latestSave=null;
 function menuStatus(mode,label){
   const el=$('#menuSave');
-  if(el.dataset.mode!==mode){
+  if(el.dataset.mode!==mode || el.textContent!==label){
     el.dataset.mode=mode; el.textContent=label;
     $('#menuBackup').hidden=mode!=='error';
   }
@@ -2745,21 +2800,28 @@ function persistMenu(){
   clearTimeout(pendingSave); clearTimeout(latestSave);
   pendingSave=latestSave=null;
   try{
+    checkMenuVersion();
     if(menuRecoveryRaw!==null){
       localStorage.setItem(KEY+'-recovery',menuRecoveryRaw);
       menuRecoveryRaw=null;
     }
-    localStorage.setItem(KEY,JSON.stringify(state));
+    writeMenuRaw(JSON.stringify(state));
     saveFailed=false;
     menuStatus('saved',T('端末に保存済み','Saved locally'));
+    return {ok:true};
   }catch(e){
-    if(!saveFailed) toast(T('この端末に保存できません。JSONで控えを保存してください。','Local save failed. Download a JSON copy.'));
+    const conflict=e===menuConflict;
+    if(!saveFailed) toast(conflict
+      ? T('別のタブで下書きが変更されました。JSONで控えを保存してください。','The draft changed in another tab. Download a JSON copy.')
+      : T('この端末に保存できません。JSONで控えを保存してください。','Local save failed. Download a JSON copy.'));
     saveFailed=true;
-    menuStatus('error',T('未保存','Unsaved'));
+    menuStatus('error',conflict?T('別タブで更新・未保存','Changed elsewhere · not saved'):T('未保存','Unsaved'));
+    return {ok:false,error:e};
   }
 }
 function flushMenu(){ if(pendingSave!==null) persistMenu(); }
 const save = (defer=false)=>{
+  if(leavingEditor) return;
   // Only coalesce continuous input. Discrete edits remain synchronous.
   if(defer===true){
     if(!saveFailed) menuStatus('pending',T('保存待ち','Pending'));
@@ -4348,11 +4410,11 @@ function refreshPriceBackupControls(){
 }
 function persistPriceRevision(revised, backup){
   let previous;
-  try{ previous=priceBackupStorageFailed?priceBackupFallback:localStorage.getItem(PRICE_BACKUP_KEY); }
+  try{ checkMenuVersion(); previous=priceBackupStorageFailed?priceBackupFallback:localStorage.getItem(PRICE_BACKUP_KEY); }
   catch(e){ return {ok:false}; }
   try{
     localStorage.setItem(PRICE_BACKUP_KEY,JSON.stringify(backup));
-    localStorage.setItem(KEY,JSON.stringify(revised));
+    writeMenuRaw(JSON.stringify(revised));
     priceBackupStorageFailed=false; priceBackupFallback=null;
     return {ok:true};
   }catch(e){
@@ -4384,7 +4446,7 @@ function restorePriceRevision(){
   }
   const restored=JSON.parse(JSON.stringify(state));
   backup.changes.forEach(row=>{ restored.categories.find(c=>c.id===row.categoryId).items.find(item=>item.id===row.itemId).price=row.before; });
-  try{ localStorage.setItem(KEY,JSON.stringify(restored)); }
+  try{ writeMenuRaw(JSON.stringify(restored)); }
   catch(e){ toast(T('保存できないため取消を中止しました。バックアップJSONを保存してください。','Cannot save; undo cancelled. Download the backup JSON.')); return; }
   flushCommit(); state=restored;
   save(); flushCommit(); render();
@@ -4602,6 +4664,7 @@ const SHARE_URL='https://menufits.kokokikaku.com/';
 const SHARE_TXT='MenuFits — 飲食店メニューを、ひらいて、打ちかえて、PDF。登録不要の無料ツール';
 let menuEditorOpened=false;
 function showApp(entry='direct'){
+  if(location.hash==='#home') history.replaceState(null,'','#app');
   document.body.classList.remove('lp-mode'); document.body.classList.add('app-mode'); fit();
   // One opening per page load; never include a menu name, URL or user-entered content.
   if(!menuEditorOpened){
@@ -4660,7 +4723,67 @@ $$('.lpstart').forEach(b=>b.onclick=()=>{
   showApp('landing');
 });
 // 英語UIには日本語のLPを見せない。英語の入口は /en/
-$('#toTop').onclick=()=>{ if(EN) location.href='en/'; else showLP(); };
+// Returning home ends this document, so file callbacks and undo cannot revive discarded edits.
+const menuExit=$('#menuExit');
+let exitOpener=null;
+menuExit.addEventListener('close',()=>{
+  if(!leavingEditor && !menuExit.open) (exitOpener || $('#homeMenu')).focus({preventScroll:true});
+});
+function requestMenuExit(event){
+  if(leavingEditor || !document.body.classList.contains('app-mode') || $('dialog[open]') || $('.mask.on')) return;
+  exitOpener=event?.currentTarget || (document.activeElement===document.body ? $('#homeMenu') : document.activeElement);
+  // Some mobile browsers don't focus a tapped button before opening a modal.
+  exitOpener.focus({preventScroll:true});
+  $('#exitHint').textContent=(startupMenuRaw===null
+    ? T('「保存せず戻る」を選ぶと、今回の自動保存も削除します。','Going home without saving removes this session’s autosaved draft.')
+    : T('「保存せず戻る」を選ぶと、今回の自動保存を取り消し、編集を始める前の状態に戻します。','Going home without saving restores the draft from before you opened the editor, including undoing this session’s autosaves.'))
+    +T('名前付きの保存スロットは変更しません。',' Named save slots stay unchanged.');
+  $('#exitError').textContent='';
+  $('#exitBackup').hidden=true;
+  menuExit.showModal();
+  $('#exitCancel').focus();
+}
+function finishMenuExit(keep){
+  if(!menuExit.open || leavingEditor) return;
+  try{
+    if(keep){
+      const result=persistMenu();
+      if(!result.ok) throw result.error;
+    }else{
+      // Do not let a pending keystroke, focusout, or pagehide undo this restore.
+      writeMenuRaw(startupMenuRaw);
+      clearTimeout(pendingSave); clearTimeout(latestSave);
+      pendingSave=latestSave=null;
+    }
+  }catch(error){
+    $('#exitError').textContent=error===menuConflict
+      ? T('別のタブで下書きが変わったため、上書きせずに止めました。必要な編集はJSONで保存してください。','Another tab changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.')
+      : T('ブラウザの保存先を確認できません。編集画面はそのままです。JSONで控えを保存するか、空き容量や保存の設定をご確認ください。','Could not verify browser storage. Your editor is still open. Download a JSON copy or check storage space and permissions.');
+    $('#exitBackup').hidden=false;
+    return;
+  }
+  leavingEditor=true;
+  clearTimeout(histTimer);
+  menuExit.close();
+  if(typeof window.menuHomeAfterExit==='function') return window.menuHomeAfterExit();
+  if(EN) return location.replace('en/');
+  window.scrollTo(0,0);
+  history.replaceState(null,'','#home');
+  location.reload();
+}
+$('#homeMenu').setAttribute('aria-label',T('トップに戻る','Back to home'));
+$('#toTop').onclick=$('#homeMenu').onclick=requestMenuExit;
+$('#exitCancel').onclick=()=>menuExit.close();
+$('#exitBackup').onclick=()=>$('#expBtn').click();
+$('#exitSave').onclick=()=>finishMenuExit(true);
+$('#exitDiscard').onclick=()=>finishMenuExit(false);
+$('#resumeMenu').hidden=startupMenuRaw==null || menuRecoveryRaw!==null;
+if(!$('#resumeMenu').hidden) $('#resumeMenu + .lpstart').classList.remove('primary');
+$('#resumeMenu').onclick=()=>{
+  // Read the latest version if a second tab edited the menu while the home page was open.
+  history.replaceState(null,'','#app');
+  location.reload();
+};
 $('.skip-link').addEventListener('click', event=>{
   // Keep the current hash so the editor's deep-link handler does not run.
   event.preventDefault();
@@ -4682,6 +4805,11 @@ $$('[data-share]').forEach(b=>b.onclick=async()=>{
 function applyDeepLink(){
 const H=(location.hash||'').replace('#','');
 const HD=H.slice(0,2)==='d-' ? H.slice(2) : '';
+if(H==='home'){
+  if(EN) location.replace('en/');
+  else if(document.body.classList.contains('app-mode')) showLP();
+  return;
+}
 if(Object.hasOwn(SAMPLES,H)){
   // 編集中の内容がある人を、確認なしに巻き戻さない（#d-… の分岐と同じ扱い）。
   let saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
@@ -5106,9 +5234,9 @@ setTimeout(fit,600);
     const summary = landing.querySelector('summary');
     summary.querySelector('b').textContent = 'Latest update';
     summary.querySelector('time').textContent = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(version));
-    summary.querySelector('strong').textContent = 'Seven industry samples and three new Pro designs';
-    landing.querySelector('.update-info div').textContent = 'Start with yakitori, cake shop or ramen menus, or a price list for salon, shoe repair, photo studio or art classes.';
-    landing.querySelector('.update-info div+div').textContent = 'Edit and print any sample with a free design. Three additional designs are available in Web Pro; Android and pricing are unchanged.';
+    summary.querySelector('strong').textContent = 'Choose whether to save before going back home';
+    landing.querySelector('.update-info div').textContent = 'Keep this edit, go back without saving it, or cancel and stay in the editor.';
+    landing.querySelector('.update-info div+div').textContent = 'Open your saved draft using “Resume your menu” on the home page. This update is for the web editor.';
     landing.querySelector('a').textContent = 'Release notes (Japanese)';
     landing.querySelector('.update-dismiss').textContent = 'Dismiss';
   }
