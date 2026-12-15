@@ -10,18 +10,22 @@ for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing p
   const nodes = new Map(), handlers = {}, timers = [];
   let prints = 0, saved = 0;
   const stage = {querySelectorAll: () => [], addEventListener: (name, fn) => { handlers[name] = fn; }};
+  const docBody={}, windowEvents={}, el=()=>({before(){},focus(){},setAttribute(){}});
+  let modalOpen=false;
   const c = {navigator: {doNotTrack: privacy === 'dnt' ? '1' : '0'},
     localStorage: {getItem: () => privacy === 'optout' ? '1' : null},
-    document: {createElement: () => ({}), head: {appendChild() {}}},
-    $: id => id === '#stage' ? stage : (nodes.has(id) ? nodes.get(id) : (nodes.set(id, {}), nodes.get(id))),
+    document: {createElement: el, querySelectorAll: () => [], activeElement: docBody, body: docBody, head: {appendChild() {}}},
+    $: id => id === '#stage' ? stage : (nodes.has(id) ? nodes.get(id) : (nodes.set(id, el()), nodes.get(id))),
     $$: () => [], sanitizeHTML: v => v, set() {}, save() {saved++;},
     clearTimeout() {}, setTimeout(fn) {timers.push(fn);}, checkOverflow() {},
-    mask: {classList: {remove() {}}}, openModal() {}, print() {prints++;}
+    mask: {classList: {remove(){modalOpen=false;},contains:()=>modalOpen}}, modal: el(),
+    openModal(){modalOpen=true;}, addEventListener(k,fn){windowEvents[k]=fn;}, removeEventListener(k){delete windowEvents[k];},
+    print(){prints++;windowEvents.beforeprint?.();windowEvents.afterprint?.();}
   };
   c.window = c; vm.createContext(c);
   vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], c);
   vm.runInContext(html.slice(html.indexOf("const stage=$('#stage');"), html.indexOf("stage.addEventListener('keydown'")), c);
-  vm.runInContext(html.slice(html.indexOf("$('#printBtn').onclick="), html.indexOf("$('#helpBtn').onclick=")), c);
+  vm.runInContext(html.slice(html.indexOf('// Font readiness is limited to the sheet;'), html.indexOf("$('#helpBtn').onclick=")), c);
   const field = {innerHTML: 'private shop name', dataset: {path: 'shop.name'}, closest: () => null};
   handlers.input({target: {closest: () => null}});
   handlers.input({target: {closest: () => field}});
