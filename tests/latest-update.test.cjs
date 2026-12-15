@@ -28,3 +28,43 @@ test('narrow layouts retain separate links to updates, not optional navigation i
   assert.match(english, /<summary id="latest-update">/);
   assert.match(ja, /<\/section>\s*<a class="release-brief" href="releases.html">/);
 });
+
+const historyScript=read('release-history.js');
+const languages=['ja','en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
+
+test('the current three recent releases carry complete and genuine text in every language',()=>{
+  const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
+  assert.deepEqual(Object.keys(rows),languages.slice(1));
+  const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
+  const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  const englishTitle=english.match(/<strong>([^<]+)<\/strong>/)[1];
+  assert.equal(rows.en[12],englishTitle);
+  for(const [i,key] of Object.keys(banners).entries()){
+    assert.equal(rows[key][12],banners[key][8],key);
+    assert.equal(rows[key][12],editor[englishTitle][i],key);
+  }
+  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,3);
+  for(const [_,id] of recent)assert.ok(historyScript.includes("['"+id+"',"),id);
+  for(const [key,words] of Object.entries(rows)){
+    assert.equal(words.length,22,key);
+    assert.ok(words.every(w=>typeof w==='string'&&w.trim()),key);
+    assert.match(words[13],/56/);
+    assert.ok(words[13].includes('Café')&&words[13].includes('Coffee'));
+    assert.equal(words[19].split('|').length,3,key);
+    assert.equal(words[21].split('|').length,5,key);
+  }
+  assert.ok(history.includes('<script src="release-history.js"></script>'));
+  assert.equal((history.match(/<option lang=/g)||[]).length,languages.length);
+  for(const tag of languages)assert.ok(history.includes('lang="'+tag+'" value="'+tag+'"'));
+});
+test('history routes preserve the existing anchor scheme, canonical, and explicit language fallback',()=>{
+  assert.ok(history.includes('rel="canonical" href="https://menufits.kokokikaku.com/releases.html"'));
+  assert.doesNotMatch(read('sitemap.xml'),/releases\.html\?lang=/);
+  assert.match(historyScript,/url\.searchParams\.set\('lang',tag\)/);
+  assert.match(historyScript,/robots\.content=tag==='ja'\?'index,follow':'noindex,follow'/);
+  assert.match(historyScript,/older\.forEach\(section=>section.lang='ja'\)/);
+  assert.match(historyScript,/anchor\.hreflang='ja'/);
+  assert.doesNotMatch(historyScript,/\.innerHTML|document\.write|insertAdjacentHTML/);
+  assert.match(ja,/const releasePath = historyPath \+ '#' \+ releaseId/);
+  assert.match(en,/link\.searchParams\.set\('lang',historyLocale\)/);
+});

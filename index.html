@@ -145,7 +145,7 @@
     "Back to the sheet ↑":["Retour au menu ↑","Torna al foglio ↑","Volver a la página ↑","Zurück zur Seite ↑","Voltar à página ↑","편집 페이지로 ↑","返回编辑页 ↑","回到編輯頁 ↑"],
     "How it works":["Mode d’emploi (anglais)","Come funziona (inglese)","Cómo funciona","So funktioniert’s","Como funciona","사용 방법","使用方法","使用方式"],
     "Pricing":["Tarifs (anglais)","Prezzi (inglese)","Precios","Preise","Preços","요금","价格方案","方案與價格"],
-    "Release notes (Japanese)":["Nouveautés (japonais)","Novità (giapponese)","Notas de la versión (en japonés)","Versionshinweise (Japanisch)","Notas da versão (japonês)","업데이트 내역 (일본어)","更新日志（日文）","更新紀錄（日文）"],
+    "Release notes":["Notes de version","Note di rilascio","Notas de la versión","Versionshinweise","Notas da versão","업데이트 내역","更新日志","更新紀錄"],
     "Privacy":["Confidentialité (anglais)","Privacy (inglese)","Privacidad","Datenschutz","Privacidade","개인정보 처리방침","隐私政策","隱私權政策"],
     "Home":["Accueil","Home","Inicio","Start","Início","홈","首页","首頁"],
     "Save JSON":["Enregistrer le JSON","Salva JSON","Guardar JSON","JSON speichern","Salvar JSON","JSON 저장","保存 JSON","儲存 JSON"],
@@ -2395,7 +2395,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
       <a href="guide.html" data-en-href="en/#how" data-en="How it works">使い方ガイド</a>
       <a href="pro.html" data-en-href="en/#pricing" data-en="Pricing">料金・Pro</a>
       <a href="faq.html" data-en-href="en/#faq" data-en="FAQ">よくある質問</a>
-      <a href="releases.html" data-en="Release notes (Japanese)">更新履歴</a>
+      <a href="releases.html" data-en="Release notes">更新履歴</a>
       <a href="privacy.html" data-en-href="en/privacy.html" data-en="Privacy">プライバシー・免責</a>
       <a href="en/terms.html" hidden data-en-show>Terms &amp; refunds</a>
       <a href="tokushoho.html" data-en-hide>特定商取引法に基づく表記</a>
@@ -5952,16 +5952,6 @@ setTimeout(fit,600);
   landing.querySelector('a').setAttribute('href', 'releases.html#' + releaseId);
   // Keep the home-page link current even after dismissal or when storage is blocked.
   const brief = document.querySelector('#lp .release-brief');
-  if (brief) {
-    brief.setAttribute('href', 'releases.html#' + releaseId);
-    brief.replaceChildren(...Array.from(landing.querySelector('summary').children, child => child.cloneNode(true)));
-  }
-  const key = 'menufits.releaseNotice.' + releaseId;
-  const storageNames = ['localStorage', 'sessionStorage'];
-  for (const name of storageNames) {
-    try { if (window[name].getItem(key) === 'seen') return; } catch {}
-  }
-
   const noticeJa = landing.cloneNode(true);
   function englishNotice(landing) {
     landing.setAttribute('aria-label', 'Latest update');
@@ -5971,7 +5961,7 @@ setTimeout(fit,600);
     summary.querySelector('strong').textContent = 'Free menu wording suggestions';
     landing.querySelector('.update-info div').textContent = 'In the web editor, look up 56 common menu terms across Japanese, English, French, Italian, Spanish and German. Lookups are free and nothing is sent out.';
     landing.querySelector('.update-info div+div').textContent = 'If there is no exact match, type your own wording. The original, existing descriptions and prices stay unchanged. Check the result before printing.';
-    landing.querySelector('a').textContent = 'Release notes (Japanese)';
+    landing.querySelector('a').textContent = 'Release notes';
     landing.querySelector('.update-dismiss').textContent = 'Dismiss';
   }
 
@@ -5979,8 +5969,17 @@ setTimeout(fit,600);
   englishNotice(noticeEn);
   function noticeLanguage() {
     const source = EN ? noticeEn : noticeJa;
+    const code = window.MENUFITS_LANG;
+    const historyPath = 'releases.html' + (code==='ja'?'':'?lang='+encodeURIComponent(code));
+    const releasePath = historyPath + '#' + releaseId;
+    const nav = document.querySelector('#lp .updates-nav');
+    if(nav)nav.setAttribute('href',historyPath);
+    for (const link of document.querySelectorAll('a[data-en="Release notes"]'))link.setAttribute('href',historyPath);
     document.querySelectorAll('.latest-update').forEach(panel=>{
-      panel.setAttribute('aria-label',source.getAttribute('aria-label') || source.querySelector('summary b').textContent);
+      panel.lang = code;
+      const label = source.querySelector('summary b').textContent;
+      panel.setAttribute('aria-label',EN?T(label,label):label);
+      panel.querySelector('a').setAttribute('href',releasePath);
       for(const part of ['summary b','time','strong','.update-info div','.update-info div+div','a','.update-dismiss']){
         const text=source.querySelector(part).textContent;
         panel.querySelector(part).textContent=EN&&part==='time'
@@ -5988,9 +5987,19 @@ setTimeout(fit,600);
           :EN?T(text,text):text;
       }
     });
+    if (brief) {
+      brief.lang=code;
+      brief.setAttribute('href',releasePath);
+      brief.replaceChildren(...Array.from(landing.querySelector('summary').children, child=>child.cloneNode(true)));
+    }
   }
-  if(EN)noticeLanguage();
+  noticeLanguage();
   window.addEventListener('menufitslanguage',noticeLanguage);
+  const key = 'menufits.releaseNotice.' + releaseId;
+  const storageNames = ['localStorage', 'sessionStorage'];
+  for (const name of storageNames) {
+    try { if (window[name].getItem(key) === 'seen') return; } catch {}
+  }
   // Without writable storage, keep the permanent history instead of nagging.
   let remembered = false;
   for (const name of storageNames) {
