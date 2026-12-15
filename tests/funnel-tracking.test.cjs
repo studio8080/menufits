@@ -6,15 +6,16 @@ const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const html = read('index.html');
 
-for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing preserve privacy: ' + privacy, async () => {
+for (const privacy of ['enabled', 'default', 'optout', 'dnt']) test('editing and printing preserve privacy: ' + privacy, async () => {
   const nodes = new Map(), handlers = {}, timers = [];
   let prints = 0, saved = 0;
   const stage = {querySelectorAll: () => [], addEventListener: (name, fn) => { handlers[name] = fn; }};
   const docBody={}, windowEvents={}, el=()=>({before(){},focus(){},setAttribute(){}});
   let modalOpen=false;
-  const c = {navigator: {doNotTrack: privacy === 'dnt' ? '1' : '0'},
-    localStorage: {getItem: () => privacy === 'optout' ? '1' : null},
-    document: {createElement: el, querySelectorAll: () => [], activeElement: docBody, body: docBody, head: {appendChild() {}}},
+  const store=new Map(privacy==='enabled'||privacy==='dnt'?[['menufitsAnalyticsConsentV1','yes']]:privacy==='optout'?[['menufitsAnalyticsOptOut','1']]:[]);
+  const c = {URL,location:{href:'https://menufits.kokokikaku.com/?private=never-send',search:'?private=never-send'},navigator: {doNotTrack: privacy === 'dnt' ? '1' : '0'},
+    localStorage: {getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
+    document: {documentElement:{lang:'ja'},getElementById:()=>null,createElement: el, querySelectorAll: () => [], activeElement: docBody, body: docBody, head: {appendChild() {}}},
     $: id => id === '#stage' ? stage : (nodes.has(id) ? nodes.get(id) : (nodes.set(id, el()), nodes.get(id))),
     $$: () => [], sanitizeHTML: v => v, set() {}, save() {saved++;},
     clearTimeout() {}, setTimeout(fn) {timers.push(fn);}, checkOverflow() {},
@@ -24,6 +25,7 @@ for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing p
   };
   c.window = c; vm.createContext(c);
   vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], c);
+  vm.runInContext(read('analytics.js'), c);
   vm.runInContext(html.slice(html.indexOf("const stage=$('#stage');"), html.indexOf("stage.addEventListener('keydown'")), c);
   vm.runInContext(html.slice(html.indexOf('// Font readiness is limited to the sheet;'), html.indexOf("$('#helpBtn').onclick=")), c);
   const field = {innerHTML: 'private shop name', dataset: {path: 'shop.name'}, closest: () => null};
@@ -35,12 +37,12 @@ for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing p
   await printing;
   timers.forEach(fn => fn());
   assert.equal(saved, 2); assert.equal(prints, 1);
-  const events = (c.dataLayer || []).filter(a => a[0] === 'event');
+  const events = (c.dataLayer || []).filter(a => a[0] === 'event' && a[1] !== 'page_view');
   assert.deepEqual(Array.from(events, a => a[1]), privacy === 'enabled' ? ['menu_edit_start','menu_print_request'] : []);
   assert.ok(!JSON.stringify(events).includes('private shop name'));
 });
 
-function ads({privacy, pro, brokenTracker} = {}) {
+function ads({privacy, pro, brokenTracker, usePausedConfig = false} = {}) {
   const events = [], listeners = {};
   const attrs = {};
   const slot = {appendChild() {}, setAttribute: (name, value) => {attrs[name] = value;}, getAttribute: name => attrs[name]};
@@ -54,9 +56,10 @@ function ads({privacy, pro, brokenTracker} = {}) {
       querySelector: () => ({href:'https://menufits.kokokikaku.com/guide.html'}),
       addEventListener: (name, fn) => {listeners[name] = fn;}},
     location: {href: 'https://menufits.kokokikaku.com/guide.html'},
+    MenuFitsAnalytics:{active:()=>privacy!=='optout'&&privacy!=='dnt'},
     trackEvent: (...args) => {if (brokenTracker) throw Error('blocked'); events.push(args);}
   };
-  c.window = c; vm.runInNewContext(read('ads.js'), c);
+  c.window = c; const adScript = read('ads.js'); vm.runInNewContext(usePausedConfig ? adScript : adScript.replace('var ENABLED = false;', 'var ENABLED = true;'), c);
   vm.runInNewContext(read('revenue-metrics.js'), c);
   return {events, click(href) {link.href = href; listeners.click?.({type:'click',button:0,target:link});}, listeners, attrs};
 }
@@ -74,3 +77,5 @@ for (const options of [{pro: true},{privacy:'optout'},{privacy:'dnt'}]) test('ex
 test('tracking failure does not throw from the affiliate click handler', () => {
   assert.doesNotThrow(() => ads({brokenTracker:true}).click('https://af.moshimo.com/af/c/click'));
 });
+
+test('current paused public config never renders or records an affiliate placement', () => { const p = ads({usePausedConfig:true}); p.click('https://af.moshimo.com/af/c/click'); assert.deepEqual(p.events,[]); assert.equal(p.attrs['data-revenue'],undefined); });

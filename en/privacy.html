@@ -79,17 +79,8 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
       <b>The content of your menu is never sent.</b></p>
 
     <h3>2. Analytics (Google Analytics 4)</h3>
-    <p>We use Google Analytics 4 to see which pages are read and which features are used.
-      IP addresses are anonymised, and <b>your menu text, photos and restaurant name are never sent.</b>
-      We record the interface language (English or Japanese) so we can tell the two versions apart.</p>
-    <p>For visitors in the EEA, the UK and Switzerland, analytics cookies are <b>off by default</b>
-      (Google Consent Mode; your region is determined by Google from your IP address).
-      Nothing is sent at all when:</p>
-    <ul>
-      <li>you switch analytics off below,</li>
-      <li>your browser sends “Do Not Track”, or</li>
-      <li>an extension blocks the analytics script.</li>
-    </ul>
+    <p><b>Analytics is off by default.</b> We load Google Analytics only if you select Allow analytics. You can withdraw permission at any time by selecting Turn analytics off. Your browser’s Do Not Track or Global Privacy Control setting takes priority.</p>
+    <p>To improve the site, we measure page paths, interface language and actions on public controls. Measurement events do not include URL query strings or fragments, menu text, photos, shop names, purchases or license information. Google’s advertising signals and personalization are disabled. Requests carry an IP address; <a href="https://support.google.com/analytics/answer/11598602?hl=en" target="_blank" rel="noopener noreferrer">Google says GA4 does not log or store IP addresses.</a></p>
 
     <h3>3. Payment (Stripe)</h3>
     <p>Only if you buy MenuFits Pro are you taken to a checkout page run by Stripe.
@@ -103,17 +94,20 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
       and <a href="https://link.com/privacy" target="_blank" rel="noopener">Link’s privacy policy</a>.</p>
 
     <h3>4. Advertising</h3>
+    <p>Affiliate advertising is currently paused. While paused, this site does not load affiliate ads or count ad impressions.</p>
     <p>The English pages and the editor show no ads. Some Japanese-language articles on this site carry
       clearly labelled affiliate ads for Japanese print services.</p>
   </section>
 
-  <section class="card">
-    <h2>Opt out of analytics</h2>
-    <p>You can stop analytics from this browser at any time. The setting is stored only in this browser.</p>
-    <div id="optoutBox" style="margin-top:18px">
-      <p id="optoutState" style="font-weight:700;color:#2b2820">Loading…</p>
-      <button class="btn" id="optoutBtn" type="button">Switch</button>
+  <section class="card" id="analytics-settings" aria-labelledby="analytics-settings-title">
+    <h2 id="analytics-settings-title" data-consent-heading>Analytics settings</h2>
+    <p data-consent-intro>Google Analytics stays off until you allow it. You can change this setting at any time in this browser.</p>
+    <p data-consent-state role="status">Analytics is off.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn" type="button" style="min-height:44px;white-space:normal" data-consent-allow hidden>Allow analytics</button>
+      <button class="btn" type="button" style="min-height:44px;white-space:normal" data-consent-deny hidden>Turn analytics off</button>
     </div>
+    <p>Allowing analytics is not consent to advertising. See the separate explanations above for affiliate links and external fonts.</p>
   </section>
 
   <section class="card">
@@ -178,30 +172,6 @@ h1,h2,h3,.head h1{letter-spacing:.005em}
   </div>
 </footer>
 
-<script>
-(function(){
-  var K='menufitsAnalyticsOptOut';
-  var state=document.getElementById('optoutState');
-  var btn=document.getElementById('optoutBtn');
-  function isOut(){ try{ return localStorage.getItem(K)==='1'; }catch(e){ return false; } }
-  function draw(){
-    var out=isOut();
-    state.textContent = out ? 'Now: analytics is off in this browser' : 'Now: analytics is on in this browser';
-    btn.textContent   = out ? 'Turn analytics on' : 'Turn analytics off';
-  }
-  btn.onclick=function(){
-    try{
-      if(isOut()) localStorage.removeItem(K); else localStorage.setItem(K,'1');
-    }catch(e){
-      state.textContent='This browser cannot save the setting (private mode, for example).';
-      return;
-    }
-    draw();
-    state.textContent += ' (takes effect on the next page load)';
-  };
-  try{ draw(); }catch(e){ document.getElementById('optoutBox').style.display='none'; }
-})();
-</script>
 <!-- koko-ask-chatgpt -->
 <script data-product="menufits">
 /* Public-page question handoff. No API, account token, storage or page-body collection. */

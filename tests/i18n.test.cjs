@@ -56,28 +56,14 @@ test('unknown values and blocked storage fall back to Japanese', () => {
   assert.equal(run({ search: '?lang=en', storageThrows: true }).c.MENUFITS_LANG, 'en');
 });
 
-for (const [name, src] of [['index.html inline loader', null], ['analytics.js', read('analytics.js')]]) {
-  test(name + ': consent is denied by default for EEA/UK/CH before config, with ui_lang', () => {
-    let calls;
-    if (src) {
-      const c = { navigator: { doNotTrack: '0' }, localStorage: { getItem: () => null },
-        document: { documentElement: { lang: 'en' }, createElement: () => ({}), head: { appendChild() {} } } };
-      c.window = c; vm.createContext(c); vm.runInContext(src, c);
-      calls = c.dataLayer.map(a => [...a]);
-    } else {
-      calls = run({ search: '?lang=en' }).calls;
-    }
-    const iConsent = calls.findIndex(a => a[0] === 'consent' && a[1] === 'default');
-    const iConfig = calls.findIndex(a => a[0] === 'config');
-    assert.ok(iConsent >= 0 && iConsent < iConfig, 'consent default must come before config');
-    const region = calls[iConsent][2].region;
-    for (const cc of ['DE', 'FR', 'IE', 'GB', 'CH', 'NO']) assert.ok(region.includes(cc), cc);
-    assert.ok(!region.includes('JP') && !region.includes('US'));
-    assert.equal(calls[iConsent][2].analytics_storage, 'denied');
-    const up = calls.find(a => a[0] === 'set' && a[1] === 'user_properties');
-    assert.equal(up[2].ui_lang, 'en');
-  });
-}
+test('standalone language bootstrap performs no analytics', () => {
+  for (const tag of ['ja', 'en', 'fr', 'zh-Hant']) {
+    const {c, calls}=run({search:'?lang='+tag});
+    assert.deepEqual(calls,[]);
+    assert.equal(c.gtag,undefined);
+    assert.equal(typeof c.trackEvent,'function');
+  }
+});
 
 test('English UI never falls back to the yen payment link', () => {
   assert.match(html, /const proPurchaseUrl=\(\)=>EN\?\(internationalCheckoutHeld\(\)\?'':PRO_PURCHASE_URL_EN\):PRO_PURCHASE_URL;/);
