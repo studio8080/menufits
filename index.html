@@ -412,6 +412,11 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
     background:rgba(253,252,249,.92);border:1px dashed rgba(90,85,72,.5);border-radius:7px;padding:2px;
     transition:opacity .35s var(--ease)}
   .page:hover .blk-add{opacity:.85}
+  .asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:14px 0}
+  .asset-grid button{display:grid;grid-template-rows:72px auto;place-items:center;gap:4px;min-height:94px;padding:8px;border:1px solid #c9bcaa;border-radius:8px;background:#faf7f1;color:#25211b;cursor:pointer}
+  .asset-grid img{width:100%;height:64px;object-fit:contain}
+  .asset-grid button:focus-visible{outline:3px solid #4b3b83;outline-offset:2px}
+  .page:focus-within .blk-add{opacity:1}
   .blk-add:hover{opacity:1 !important;background:#fff}
   .blk-add button{border:0;background:transparent;cursor:pointer;font:inherit;font-size:11px;
     line-height:1;padding:4px 7px;border-radius:4px;color:#3a372f}
@@ -2622,6 +2627,70 @@ function makeSheet(cls){
 }
 /* --- free blocks: 自由配置のテキスト／画像ブロック --- */
 const PAGE_W=210, PAGE_H=296.6;
+
+const ASSET_PALETTES={
+  noir:['#212630','#e8ca83',8,'diamond'],kinari:['#f4ebd7','#574431',6,'fan'],
+  edit:['#f6f3ed','#28231e',0,'diamond'],terra:['#f4e3cf','#485640',48,'leaf'],
+  bold:['#27221d','#ffd17b',0,'bolt'],lum:['#fff7e2','#806024',18,'diamond'],
+  shu:['#f9e9d1','#a42a23',24,'fan'],pop:['#ffe4a0','#63334a',80,'bolt'],
+  grid:['#f2ede7','#4d6159',12,'diamond'],split:['#e9eee4','#283f33',32,'leaf'],
+  asia:['#f8e5bc','#883a25',32,'leaf']
+};
+const ASSET_KINDS=[
+  ['label','ボタン風ラベル','Button-style label',48],
+  ['frame','飾りフレーム','Decorative frame',62],
+  ['sticker','ステッカー','Sticker',24]
+];
+function paintDesignAsset(theme,kind){
+  const [paper,ink,round,motif]=ASSET_PALETTES[theme];
+  const c=document.createElement('canvas'), g=c.getContext('2d');
+  c.width=kind==='sticker'?360:900;
+  c.height=kind==='frame'?450:kind==='sticker'?360:280;
+  const w=c.width,h=c.height;
+  g.lineJoin='round'; g.lineCap='round'; g.strokeStyle=ink; g.fillStyle=paper;
+  const box=(m,r)=>{g.beginPath();g.roundRect(m,m,w-2*m,h-2*m,r);};
+  const mark=(x,y,k)=>{
+    const d={diamond:'M0 -42 32 0 0 42 -32 0Z',fan:'M-46 18Q0 -62 46 18L0 30Z M-22 17L0 30 22 17 M0 -14V30',leaf:'M-39 29Q-25 -32 44 -32Q34 34 -39 29Z M-39 36L26 -18',bolt:'M4 -48 -34 6 -4 6 -15 48 37 -10 8 -10Z'};
+    g.save(); g.translate(x,y);g.scale(k,k);g.lineWidth=5;g.stroke(new Path2D(d[motif]));g.restore();
+  };
+  if(kind==='sticker'){
+    g.beginPath();g.arc(w/2,h/2,158,0,Math.PI*2);g.fill();g.lineWidth=7;g.stroke();
+    g.beginPath();g.arc(w/2,h/2,136,0,Math.PI*2);g.lineWidth=3;g.stroke();
+    mark(w/2,h/2,2.15);
+  }else{
+    g.lineWidth=kind==='frame'?7:8;
+    box(15,round);if(kind==='label')g.fill();g.stroke();
+    g.lineWidth=3;box(31,Math.max(round-10,0));g.stroke();
+    if(kind==='frame'){
+      mark(65,65,.55);mark(w-65,65,.55);mark(65,h-65,.55);mark(w-65,h-65,.55);
+    }else{
+      mark(104,h/2,.82);mark(w-104,h/2,.82);
+      g.fillStyle=ink;g.font='600 50px system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';
+      g.fillText(T('おすすめ','RECOMMENDED'),w/2,h/2);
+    }
+  }
+  return c.toDataURL('image/png');
+}
+function showDesignAssets(pg){
+  if(proGate('block')) return;
+  const theme=Object.hasOwn(ASSET_PALETTES,state.design)?state.design:'noir';
+  const name=DESIGNS.find(d=>d.id===theme).nm;
+  const entries=ASSET_KINDS.map(([id,ja,en,w])=>({id,label:T(ja,en),w,src:paintDesignAsset(theme,id)}));
+  openModal(`<h2>${T('デザイン素材','Design assets')} · ${name}</h2>
+    <p>${T('素材を選ぶと、このページに配置します。','Choose an asset to place on this page.')}</p>
+    <div class="asset-grid">${entries.map(a=>`<button type="button" data-menu-asset="${a.id}"><img alt="" src="${a.src}"><span>${a.label}</span></button>`).join('')}</div>
+    <div class="foot"><button class="btn" id="mClose">${T('とじる','Close')}</button></div>`);
+  modal.querySelectorAll('[data-menu-asset]').forEach((button,i)=>button.onclick=()=>{
+    if(proGate('block')) return;
+    const a=entries[i], n=blocksOf(pg).length;
+    const b={id:uid(),pg,type:'image',x:clamp(24+n*6,0,PAGE_W-a.w),y:clamp(40+n*6,0,PAGE_H-36),w:a.w,fs:11,z:0,src:a.src};
+    state.blocks.push(b);save();mask.classList.remove('on');render();selectBlk(b.id);
+    const node=$(`.blk[data-blk="${b.id}"] button`);
+    if(node)node.focus();
+  });
+  modal.querySelector('[data-menu-asset]')?.focus();
+}
+
 function blocksOf(pg){ return state.blocks.filter(b=>String(b.pg)===String(pg)); }
 function buildBlock(b){
   const n=el('div','blk blk-'+b.type);
@@ -2658,6 +2727,8 @@ function attachBlocks(page,pg){
   const add=el('div','blk-add');
   add.innerHTML=`<button data-bact="add-text" data-pg="${pg}" title="${T('テキストブロックを追加','Add a text block')}">${T('＋ テキスト','＋ Text')}</button>`+
                 `<button data-bact="add-image" data-pg="${pg}" title="${T('画像ブロックを追加','Add an image block')}">${T('＋ 画像','＋ Image')}</button>`;
+  const assets=el('button');assets.type='button';assets.dataset.bact='add-assets';assets.dataset.pg=pg;
+  assets.textContent=T('＋ 素材','＋ Assets')+(isPro()?'':' · PRO');add.appendChild(assets);
   page.appendChild(add);
 }
 function buildPage(p){
@@ -2962,6 +3033,7 @@ function selectBlk(id){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-bact]'); if(!t) return;
   const act=t.dataset.bact;
+  if(act==='add-assets'){ showDesignAssets(t.dataset.pg);return; }
   if(act==='add-text'||act==='add-image'){
     if(proGate('block')) return;
     const pg=t.dataset.pg;
