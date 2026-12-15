@@ -32,21 +32,21 @@ test('narrow layouts retain separate links to updates, not optional navigation i
 const historyScript=read('release-history.js');
 const languages=['ja','en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
 
-test('the current five recent releases carry complete and genuine text in every language',()=>{
+test('the current six recent releases carry complete and genuine text in every language',()=>{
   const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
   assert.deepEqual(Object.keys(rows),languages.slice(1));
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   const englishTitle=english.match(/<strong>([^<]+)<\/strong>/)[1];
-  assert.equal(rows.en[26],englishTitle);
+  assert.equal(rows.en[29],englishTitle);
   for(const [i,key] of Object.keys(banners).entries()){
-    assert.equal(rows[key][26],banners[key][8],key);
-    assert.equal(rows[key][26],editor[englishTitle][i],key);
+    assert.equal(rows[key][29],banners[key][8],key);
+    assert.equal(rows[key][29],editor[englishTitle][i],key);
   }
-  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,5);
+  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,6);
   for(const [_,id] of recent)assert.ok(historyScript.includes("['"+id+"',"),id);
   for(const [key,words] of Object.entries(rows)){
-    assert.equal(words.length,29,key);
+    assert.equal(words.length,32,key);
     assert.match(words[23],/10/);
     assert.ok(words.every(w=>typeof w==='string'&&w.trim()),key);
     assert.match(words[13],/56/);
@@ -76,21 +76,23 @@ test('all new headlines and body lines agree across both home routes and history
   const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const bodies=JSON.parse(en.match(/const releaseCopy=(\{[^\n]+\});/)[1]);
-  const firstCard=history.match(/<section class="card" aria-labelledby="2026-12-15-json-menu-import">[\s\S]*?<\/section>/)[0];
+  const firstCard=history.match(/<section class="card" aria-labelledby="2026-12-16-print-available-fonts">[\s\S]*?<\/section>/)[0];
   const jaBody=[...notice.matchAll(/<div>([^<]+)<\/div>/g)].map(x=>x[1]);
   const enBody=[...english.matchAll(/<div>([^<]+)<\/div>/g)].map(x=>x[1]);
   assert.equal(jaBody.length,2);
   assert.deepEqual([...firstCard.matchAll(/<li><span class="tag imp">IMPROVED<\/span><span>([^<]+)<\/span><\/li>/g)].map(x=>x[1]),jaBody);
-  assert.deepEqual(rows.en.slice(27),enBody);
-  assert.match(firstCard,/JSONで保存したメニューの読み込みを改善/);
+  assert.deepEqual(rows.en.slice(30),enBody);
+  assert.match(firstCard,/使える書体で印刷できるように/);
   assert.match(firstCard,/Web版/);
   for(const [i,locale] of Object.keys(banners).entries()){
     for(const [j,part] of ['.latest-update .update-info div','.latest-update .update-info div+div'].entries()){
-      assert.equal(bodies[part][i],rows[locale][27+j],locale);
-      assert.equal(editor[enBody[j]][i],rows[locale][27+j],locale);
+      assert.equal(bodies[part][i],rows[locale][30+j],locale);
+      assert.equal(editor[enBody[j]][i],rows[locale][30+j],locale);
     }
     assert.equal(bodies['.release-home-card .update-dismiss'][i],editor.Dismiss[i],locale);
   }
+  assert.ok(history.includes('id="2026-12-15-json-menu-import"'));
+  assert.equal(rows.en[26], 'Improved JSON menu import');
   assert.ok(history.includes('id="2026-12-15-world-fonts"'));
   assert.ok(history.includes('id="2026-12-15"'));
 });
@@ -98,9 +100,9 @@ test('all new headlines and body lines agree across both home routes and history
 test('English/preview landing shows a dismiss control once per release, without hiding the permanent heading',()=>{
   const vm=require('node:vm');
   const runtime=en.match(/\(function initFirstHomeNotice\(\)\{[\s\S]*?\}\)\(\);/)[0];
-  const release='2026-12-15-json-menu-import';
+  const release='2026-12-16-print-available-fonts';
   const key='menufits.releaseNotice.'+release;
-  const local=new Map([['menufits.releaseNotice.2026-12-15-world-fonts','seen']]);
+  const local=new Map([['menufits.releaseNotice.2026-12-15-json-menu-import','seen']]);
   const session=new Map();
   const harness=(localAvailable,sessionAvailable)=>{
     let focus=0;

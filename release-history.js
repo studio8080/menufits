@@ -1,4 +1,4 @@
-/* Translations are editorial copy for the five newest entries, keyed by stable release ID. */
+/* Translations are editorial copy for the six newest entries, keyed by stable release ID. */
 (() => {
   'use strict';
   const copy={
@@ -31,7 +31,10 @@
     "Some rare characters and variants depend on the fonts available on your device. Check the PDF, including the prices, when mixing scripts. Changing the font does not translate your text.",
     "Improved JSON menu import",
     "When you reopen a menu from a JSON file in the web editor, supported formatting such as bold and underlining is kept.",
-    "If you cancel or the import can’t finish, your current menu and its undo history stay in place."
+    "If you cancel or the import can’t finish, your current menu and its undo history stay in place.",
+    "Print with available fonts",
+    "In the web editor, if fonts are taking a while to load, choose Print with available fonts to continue.",
+    "Substitute fonts can change how your menu looks. Check the characters and line breaks in print preview."
   ],
   "fr": [
     "Notes de version",
@@ -62,7 +65,10 @@
     "Pour certains caractères rares, la police dépend de votre appareil. Vérifiez le PDF, prix compris, si vous combinez plusieurs écritures. Changer de police ne traduit pas votre texte.",
     "Ouverture améliorée des menus JSON",
     "Dans l’éditeur web, les menus rouverts depuis un fichier JSON conservent les mises en forme prises en charge, comme le gras et le soulignement.",
-    "Si vous annulez l’ouverture ou si elle n’aboutit pas, le menu en cours et son historique d’annulation sont conservés."
+    "Si vous annulez l’ouverture ou si elle n’aboutit pas, le menu en cours et son historique d’annulation sont conservés.",
+    "Imprimer avec les polices disponibles",
+    "Dans l’éditeur web, si les polices tardent à se charger, choisissez « Imprimer avec les polices disponibles » pour continuer.",
+    "Les polices de remplacement peuvent changer l’aspect du menu. Vérifiez les caractères et les retours à la ligne dans l’aperçu avant impression."
   ],
   "it": [
     "Note di rilascio",
@@ -93,7 +99,10 @@
     "Alcuni caratteri rari e varianti dipendono dalle risorse del dispositivo. Se usi più scritture, controlla anche i prezzi nel PDF. Cambiare carattere non traduce il testo.",
     "Apertura dei menu JSON migliorata",
     "Nell’editor web, quando riapri un menu da un file JSON, la formattazione supportata, come il grassetto e la sottolineatura, viene conservata.",
-    "Se annulli l’apertura o non va a buon fine, il menu che stai modificando e la cronologia di annullamento restano invariati."
+    "Se annulli l’apertura o non va a buon fine, il menu che stai modificando e la cronologia di annullamento restano invariati.",
+    "Stampa con i caratteri disponibili",
+    "Nell’editor web, se il caricamento dei caratteri impiega troppo tempo, scegli «Stampa con i caratteri disponibili» per continuare.",
+    "I caratteri sostitutivi possono cambiare l’aspetto del menu. Controlla i caratteri e le interruzioni di riga nell’anteprima di stampa."
   ],
   "es": [
     "Notas de la versión",
@@ -124,7 +133,10 @@
     "Algunos caracteres raros dependen de las fuentes de tu dispositivo. Revisa el PDF y los precios si combinas escrituras. Cambiar la fuente no traduce el texto.",
     "Mejoras al abrir menús JSON",
     "En el editor web, los menús que vuelves a abrir desde un archivo JSON conservan los formatos compatibles, como la negrita y el subrayado.",
-    "Si cancelas la apertura o no se completa, se conservan el menú que estás editando y los cambios que puedes deshacer."
+    "Si cancelas la apertura o no se completa, se conservan el menú que estás editando y los cambios que puedes deshacer.",
+    "Imprimir con las fuentes disponibles",
+    "En el editor web, si las fuentes tardan en cargarse, elige «Imprimir con las fuentes disponibles» para continuar.",
+    "Las fuentes de sustitución pueden cambiar el aspecto del menú. Revisa los caracteres y los saltos de línea en la vista previa de impresión."
   ],
   "de": [
     "Versionshinweise",
@@ -155,7 +167,10 @@
     "Seltene Zeichen und Varianten hängen von den verfügbaren Schriften auf deinem Gerät ab. Prüfe bei gemischten Schriftsystemen das PDF einschließlich der Preise. Die Schriftauswahl übersetzt deine Texte nicht.",
     "Verbesserter Import für JSON-Speisekarten",
     "Beim Öffnen einer Speisekarte aus einer JSON-Datei bleiben im Web-Editor unterstützte Formatierungen erhalten, etwa Fettdruck und Unterstreichungen.",
-    "Wenn du den Import abbrichst oder er nicht abgeschlossen wird, bleiben dein aktueller Entwurf und die Schritte zum Rückgängigmachen erhalten."
+    "Wenn du den Import abbrichst oder er nicht abgeschlossen wird, bleiben dein aktueller Entwurf und die Schritte zum Rückgängigmachen erhalten.",
+    "Mit verfügbaren Schriften drucken",
+    "Wenn das Laden der Schriften im Web-Editor länger dauert, wähle „Mit verfügbaren Schriften drucken“, um fortzufahren.",
+    "Ersatzschriften können das Aussehen deiner Speisekarte verändern. Prüfe die Zeichen und Zeilenumbrüche in der Druckvorschau."
   ],
   "pt-BR": [
     "Notas da versão",
@@ -186,7 +201,10 @@
     "Alguns caracteres raros e variantes dependem das fontes disponíveis no seu dispositivo. Se misturar escritas, confira o PDF, incluindo os preços. Trocar a fonte não traduz o texto.",
     "Melhorias ao abrir cardápios em JSON",
     "No editor web, a formatação compatível, como negrito e sublinhado, é mantida ao reabrir um cardápio de um arquivo JSON.",
-    "Se você cancelar a abertura ou se ela não for concluída, o cardápio em edição e o histórico de ações que podem ser desfeitas ficam como estavam."
+    "Se você cancelar a abertura ou se ela não for concluída, o cardápio em edição e o histórico de ações que podem ser desfeitas ficam como estavam.",
+    "Imprimir com as fontes disponíveis",
+    "No editor web, se as fontes demorarem a carregar, escolha “Imprimir com as fontes disponíveis” para continuar.",
+    "As fontes substitutas podem mudar a aparência do cardápio. Confira os caracteres e as quebras de linha na prévia de impressão."
   ],
   "ko": [
     "업데이트 내역",
@@ -217,7 +235,10 @@
     "드문 글자와 이체자는 기기에 설치된 글꼴에 따라 다릅니다. 여러 문자를 섞어 쓸 때는 가격도 함께 PDF에서 확인하세요. 글꼴을 바꿔도 원문은 번역되지 않습니다.",
     "JSON으로 저장한 메뉴판 불러오기 개선",
     "웹 편집기에서 JSON 파일로 저장한 메뉴판을 다시 열어도 굵게, 밑줄 등 지원되는 서식이 유지됩니다.",
-    "불러오기를 취소했거나 완료되지 않은 경우에도 편집 중인 메뉴판과 실행 취소 기록은 그대로 유지됩니다."
+    "불러오기를 취소했거나 완료되지 않은 경우에도 편집 중인 메뉴판과 실행 취소 기록은 그대로 유지됩니다.",
+    "사용 가능한 글꼴로 인쇄",
+    "웹 편집기에서 글꼴을 불러오는 데 시간이 걸리면 ‘사용 가능한 글꼴로 인쇄’를 선택해 계속 진행할 수 있습니다.",
+    "대체 글꼴을 사용하면 메뉴 모양이 달라질 수 있습니다. 인쇄 미리보기에서 글자와 줄바꿈을 확인하세요."
   ],
   "zh-Hans": [
     "更新日志",
@@ -248,7 +269,10 @@
     "部分生僻字与异体字需使用设备上的字体。混排时请检查 PDF，包括价格。更换字体不会翻译文字。",
     "改进 JSON 菜单导入",
     "在网页版编辑器中重新打开 JSON 菜单时，粗体、下划线等受支持的格式会保留。",
-    "如果取消或未能完成导入，正在编辑的菜单和撤销记录会保留。"
+    "如果取消或未能完成导入，正在编辑的菜单和撤销记录会保留。",
+    "使用可用字体打印",
+    "如果网页编辑器加载字体较慢，请选择“使用可用字体打印”继续。",
+    "替换字体可能改变菜单的外观。请在打印预览中检查字符和换行。"
   ],
   "zh-Hant": [
     "更新紀錄",
@@ -279,7 +303,10 @@
     "部分罕用字及異體字須使用裝置上的字型。混排時請檢查 PDF，包含價格。更換字型不會翻譯文字。",
     "改善 JSON 菜單匯入",
     "在網頁版編輯器中重新開啟 JSON 菜單時，粗體、底線等支援的格式會保留。",
-    "若取消匯入或匯入未完成，編輯中的菜單和復原記錄仍會保留。"
+    "若取消匯入或匯入未完成，編輯中的菜單和復原記錄仍會保留。",
+    "使用可用字型列印",
+    "如果網頁編輯器載入字型較慢，請選擇「使用可用字型列印」繼續。",
+    "替代字型可能改變菜單外觀。請在列印預覽中確認字元與換行。"
   ]
 };
   const language=document.getElementById('historyLanguage');
@@ -290,6 +317,7 @@
   const fallback=document.getElementById('older-releases-language');
   // [stable anchor, localized title position, body paragraph count]
   const entries=[
+    ['2026-12-16-print-available-fonts',29,2],
     ['2026-12-15-json-menu-import',26,2],
     ['2026-12-15-world-fonts',22,3],
     ['2026-12-15-menu-wording',12,3],
