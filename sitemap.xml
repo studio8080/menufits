@@ -101,6 +101,14 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://menufits.kokokikaku.com/en/restaurant-menu-prices.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://menufits.kokokikaku.com/en/service-price-list.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://menufits.kokokikaku.com/en/terms.html</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>yearly</changefreq>
