@@ -69,3 +69,14 @@ for (const [file,samples] of Object.entries(guides)) {
     for (const match of html.matchAll(/href="\.\/#([^"]+)"/g)) assert.ok(read('en/index.html').includes('id="'+match[1]+'"'));
   });
 }
+
+test('MenuFits privacy pages have visible links to each language version', () => {
+  const pages = { ja: '/privacy.html', en: '/en/privacy.html' };
+  for (const [lang, route] of Object.entries(pages)) {
+    const html = read(route.slice(1));
+    const other = lang === 'ja' ? 'en' : 'ja';
+    const hrefs = [...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.ok(hrefs.some((m) => m[2].trim().length > 0 && new URL(m[1], origin + route).href === origin + pages[other]));
+  }
+  assert.match(read('privacy.html'), /<h1>[^<]+<\/h1>\s*<p><a href="en\/privacy\.html" lang="en">English privacy policy<\/a><\/p>/);
+});
