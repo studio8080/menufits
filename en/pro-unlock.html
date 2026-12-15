@@ -6,17 +6,13 @@
 <title>Thank you for your purchase | MenuFits Pro</title>
 <meta name="description" content="MenuFits Pro purchase complete. Shows your license key and unlocks Pro on this device.">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://us-central1-misefits.cloudfunctions.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hWafXr4OauqXCI8IhRsuzm4tGrq/nYfS3ygpbRjqaUA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://us-central1-misefits.cloudfunctions.net/menufitsIssueLicense https://us-central1-misefits.cloudfunctions.net/menufitsVerifyLicense; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#26231c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326231c'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Georgia,serif' fill='%23f2ead8' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="manifest" href="/en/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<script src="../analytics.js"></script>
 <style>
   .keybox{text-align:center;padding:10px 0 4px}
   .keyval{
@@ -78,7 +74,7 @@
         <p style="font-size:13.5px">
           Your payment has probably gone through. <b>Keep this page open</b>,
           wait a moment and try again with the button below.<br>
-          If it still fails, use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a>
+          If it still fails, use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener noreferrer">our support form</a>
           with the email address you used at checkout, and we will send your key.
         </p>
         <div class="acts"><button class="btn" id="retryBtn" type="button">Try again</button></div>
@@ -87,7 +83,7 @@
       <div id="expired" hidden>
         <p><b>This page only shows your key for 30 days after purchase.</b></p>
         <p style="font-size:13.5px">We emailed your key when you bought Pro. If you can’t find it,
-          use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> with the email address you used at checkout.</p>
+          use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener noreferrer">our support form</a> with the email address you used at checkout.</p>
       </div>
     </div>
   </section>
@@ -112,7 +108,7 @@
     <a href="terms.html">Terms &amp; refunds</a>
     <a href="privacy.html">Privacy</a>
     <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="../assets/brand/koko-wordmark.webp" alt="Operated by Koko Kikaku (Japan)" width="81" height="33"></a>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">Contact</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener noreferrer">Contact</a>
   </div>
 </footer>
 
@@ -135,22 +131,8 @@ var DEVICE_KEY_STORE  = 'menufitsDeviceId';
 
 var $ = function (id) { return document.getElementById(id); };
 var sessionId = new URLSearchParams(location.search).get('session_id') || '';
-// session_id は購入から30日間、それだけでライセンスキーを取り出せる。解析には生のまま送らない。
-// GA の重複排除に使えればよいので、戻せない短い値にする（FNV-1a を2系統つないだ64bit）。
-// GA の取引と Stripe の注文を突き合わせるときは、session_id に同じ計算をかける。
-// **pro-unlock.html と en/pro-unlock.html で同じ実装にそろえること。**
-function txId(s) {
-  var a = 0x811c9dc5, b = 0x050c5d1f;
-  for (var i = 0; i < s.length; i++) {
-    var c = s.charCodeAt(i);
-    a = Math.imul(a ^ c, 0x01000193) >>> 0;
-    b = Math.imul(b ^ c, 0x5bd1e995) >>> 0;
-  }
-  return 'mf_' + ('0000000' + a.toString(16)).slice(-8) + ('0000000' + b.toString(16)).slice(-8);
-}
 
 var licenseKey = '';
-var purchaseTracked = false;
 
 function deviceId() {
   try {
@@ -169,24 +151,6 @@ function showReady(key) {
   $('pending').hidden = true;
   $('failed').hidden = true;
   $('ready').hidden = false;
-
-  // 保存できない環境でもページ内の重複を防ぎ、計測ラッパーは呼び出す。
-  if (!sessionId || purchaseTracked || typeof window.trackEvent !== 'function') return;
-  var mark = 'menufitsPurchaseTracked:' + sessionId;
-  try {
-    if (localStorage.getItem(mark) === '1') return;
-  } catch (e) {}
-  try {
-    window.trackEvent('purchase', {
-      transaction_id: txId(sessionId),
-      value: 19,
-      currency: 'USD',
-      items: [{ item_id: 'menufits_pro_en', item_name: 'MenuFits Pro (US$)', price: 19, quantity: 1 }]
-    });
-    purchaseTracked = true;
-    // ストレージが使える場合はリロード時の二重計上も防ぐ。
-    try { localStorage.setItem(mark, '1'); } catch (e) {}
-  } catch (e) {}
 }
 
 function showFailed() {
@@ -245,12 +209,10 @@ $('unlockBtn').onclick = function () {
     .then(function (j) {
       if (j && j.valid) {
         try { localStorage.setItem(LICENSE_KEY_STORE, licenseKey); } catch (e) {}
-        if (window.trackEvent) window.trackEvent('license_unlock_success', { location: 'pro_unlock' });
         location.href = '../?lang=en';
         return;
       }
       var reason = (j && j.reason) || 'invalid';
-      if (window.trackEvent) window.trackEvent('license_unlock_fail', { location: 'pro_unlock', reason: reason });
       $('unlockMsg').textContent = reason === 'device_limit'
         ? 'This key is already active on 5 devices. Contact us and we will reset it.'
         : reason === 'revoked'
@@ -259,7 +221,6 @@ $('unlockBtn').onclick = function () {
       btn.disabled = false;
     })
     .catch(function () {
-      if (window.trackEvent) window.trackEvent('license_unlock_fail', { location: 'pro_unlock', reason: 'network' });
       $('unlockMsg').textContent = 'Could not connect. Check your network and try again.';
       btn.disabled = false;
     });

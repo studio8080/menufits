@@ -1,5 +1,4 @@
-// 購入完了ページの session_id は、それだけで購入から30日間ライセンスキーを取り出せる。
-// 解析（GA4）へ生のまま送っていないことを確かめる。
+// Defense in depth: other pages’ shared analytics loader discards this query value.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,7 +6,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 
-const SESSION = 'cs_live_a1SECRETfixture000';
+const SESSION = 'offline-only-placeholder';
 
 function loaderCalls(src, href) {
   const u = new URL(href);
@@ -40,29 +39,5 @@ for (const [name, src] of loaders) {
     const calls = loaderCalls(src, 'https://menufits.kokokikaku.com/?lang=en');
     const config = calls.find(a => a[0] === 'config');
     assert.equal(config[2].page_location, undefined);
-  });
-}
-
-for (const page of ['pro-unlock.html', 'en/pro-unlock.html']) {
-  test(page + ': transaction_id is a one-way value, stable per session', () => {
-    const src = read(page).match(/<script>\s*\/\*[-\s]+Stripe[\s\S]*?<\/script>/)[0].replace(/^<script>|<\/script>$/g, '');
-    const run = session => {
-      const calls = [];
-      const c = {
-        URLSearchParams, location: { search: '?session_id=' + session, href: '' },
-        document: { getElementById() { return {}; } },
-        localStorage: { getItem: () => null, setItem() {} },
-        fetch() { return new Promise(() => {}); }, setTimeout() {},
-        trackEvent: (...a) => calls.push(a),
-      };
-      c.window = c; vm.createContext(c); vm.runInContext(src, c);
-      c.showReady('MNPRO-TEST');
-      return calls[0][1].transaction_id;
-    };
-    const a = run(SESSION), b = run(SESSION), other = run(SESSION + 'x');
-    assert.match(a, /^mf_[0-9a-f]{16}$/);
-    assert.ok(!a.includes('cs_live'));
-    assert.equal(a, b, 'same session → same id (GA dedup still works)');
-    assert.notEqual(a, other);
   });
 }
