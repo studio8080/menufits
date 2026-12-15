@@ -1121,6 +1121,11 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .d-edit .h-ttl{font-size:calc(25pt*var(--fs));font-weight:300;letter-spacing:.03em;margin:0;line-height:1.08}
 .d-edit .h-en{font-family:var(--f-en);font-size:calc(7.5pt*var(--fs));letter-spacing:.4em;text-transform:uppercase;color:var(--accent)}
 .d-edit .h-tag{font-size:calc(8pt*var(--fs));color:var(--muted);letter-spacing:.14em;text-align:right;line-height:1.8;max-width:62mm}
+/* Keep the real editable heading text; give its title column most of the row. */
+.d-edit .mhead{column-gap:4mm}
+.d-edit .h-l{flex:1 1 0%}
+.d-edit .h-tag{flex:0 1 31%;min-width:0;overflow-wrap:anywhere}
+.d-edit .h-ttl{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .d-edit .logo-w{justify-content:flex-start;margin-bottom:3mm}
 .d-edit .mbody{column-count:var(--cols);column-gap:12mm}
 .d-edit .cat{margin-bottom:9mm}
