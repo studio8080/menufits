@@ -115,7 +115,7 @@ test('en/pro-unlock.html records a US$19 purchase once and returns to the Englis
 });
 
 test('preview languages do not translate user text or choose the yen checkout',()=>{
-  for(const [code,preview,cancel] of [['fr','Aperçu','Annuler'],['it','Anteprima','Annulla']]){
+  for(const [code,preview,cancel] of [['fr','Aperçu','Annuler'],['it','Anteprima','Annulla'],['es','Vista previa','Cancelar'],['de','Druckvorschau','Abbrechen']]){
     const {c,store}=run({search:'?lang='+code});
     assert.equal(c.document.documentElement.lang,code);
     assert.equal(store.get('menufitsLang'),code);
@@ -132,7 +132,7 @@ test('UI language controls are separate from bilingual menu samples',()=>{
   const en=read('en/index.html');
   for(const source of [html,en]){
     assert.ok(source.includes('for="homeLanguage"'));
-    for(const locale of ['ja','en','fr','it'])assert.ok(source.includes('value="'+locale+'" lang="'+locale+'"'));
+    for(const locale of ['ja','en','fr','it','es','de'])assert.ok(source.includes('value="'+locale+'" lang="'+locale+'"'));
   }
   assert.ok(html.includes('for="editorLanguage"'));
   assert.ok(html.includes('id="starterLang"'));
@@ -144,13 +144,29 @@ test('UI language controls are separate from bilingual menu samples',()=>{
 test('only preview query URLs are marked noindex; neither preview has a stand-in public locale page',()=>{
   for(const source of [html,read('en/index.html')]){
     const script=source.match(/<script data-language-preview>([\s\S]+?)<\/script>/)[1];
-    for(const query of ['','?lang=ja','?lang=en','?lang=fr','?lang=it','?lang=xx']){
+    for(const query of ['','?lang=ja','?lang=en','?lang=fr','?lang=it','?lang=es','?lang=de','?lang=xx']){
       const robots={dataset:{},content:'index,follow'};
       const document={querySelector:()=>robots,head:{append(){}}};
       vm.runInNewContext(script,{document,location:{search:query},URLSearchParams});
-      assert.equal(robots.content,['?lang=fr','?lang=it'].includes(query)?'noindex,follow':'index,follow');
+      assert.equal(robots.content,['?lang=fr','?lang=it','?lang=es','?lang=de'].includes(query)?'noindex,follow':'index,follow');
     }
-    assert.doesNotMatch(source, /hreflang="(?:fr|it)"|href="\/(?:fr|it)\//);
+    assert.doesNotMatch(source, /hreflang="(?:fr|it|es|de)"|href="\/(?:fr|it|es|de)\//);
   }
-  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:fr|it)\//);
+  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:fr|it|es|de)\//);
+});
+
+test('ES/DE contain real translated UI strings, without changing non-UI values or expanding billing',()=>{
+  const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  for(const [i,locale] of [[2,'es'],[3,'de']]){
+    assert.equal(Object.keys(dictionary).length,279);
+    assert.ok(Object.values(dictionary).every(words=>words.length===4 && words[i].trim()));
+    const {c}=run({search:'?lang='+locale});
+    assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
+    assert.equal(c.T('価格','Price'),locale==='es'?'Precio':'Preis');
+    assert.equal(c.T('自作テキスト','Own café & 7 €'),'Own café & 7 €');
+    assert.match(c.T('保存前に確認','Save before going home?'),locale==='es'?/Guardar/:/speichern/);
+    assert.equal(c.T('¥1,480','US$19'),'US$19');
+    assert.equal(c.T('pro.html','en/#pricing'),'en/#pricing');
+    assert.equal(c.T('メニュー作成日','Unsupported UI sample'),'Unsupported UI sample');
+  }
 });

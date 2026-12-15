@@ -49,7 +49,7 @@
    ============================================================ */
 
 /* ---- 表示言語（英語UI。INTERNATIONAL-PLAN.md §5-1） -------------------
-   ?lang=ja / en / fr / it（fr・it はプレビュー）→ localStorage の menufitsLang → 日本語、の順で決める。
+   ?lang=ja / en / fr / it（fr・it・es・de はプレビュー）→ localStorage の menufitsLang → 日本語、の順で決める。
    ブラウザの言語設定では切り替えない（日本語の利用者の挙動を変えないため）。
    文字列は T('日本語','English') でその場に並べて持つ。**直すときは両方。**
    解析のローダーより先に置いているのは、ui_lang を送るため。
@@ -57,302 +57,302 @@
 (function(){
   var lang='ja';
   try{
-    var q=(location.search.match(/[?&]lang=(en|ja|fr|it)(?:&|$)/)||[])[1];
+    var q=(location.search.match(/[?&]lang=(en|ja|fr|it|es|de)(?:&|$)/)||[])[1];
     if(q){ lang=q; try{ localStorage.setItem('menufitsLang',q); }catch(e){} }
-    else { const saved=localStorage.getItem('menufitsLang'); if(['ja','en','fr','it'].includes(saved))lang=saved; }
+    else { const saved=localStorage.getItem('menufitsLang'); if(['ja','en','fr','it','es','de'].includes(saved))lang=saved; }
   }catch(e){}
   window.MENUFITS_LANG=lang;
   // Preview dictionaries apply to interface strings only. Original texts, input and prices stay local.
   const editorStrings={
-    "Language":["Langue","Lingua"],
-    "Contact":["Contact","Contatti"],
-    "Restaurant menus / A4 · no sign-up · runs in your browser":["Menus et tarifs A4 · sans inscription · dans le navigateur","Menu e listini A4 · senza registrazione · nel browser"],
-    "Restaurant menus / A4 · no sign-up · saved on device":["Menus A4 · sans inscription · enregistrés sur cet appareil","Menu A4 · senza registrazione · salvati sul dispositivo"],
-    "↩ Undo":["↩ Annuler","↩ Annulla"],
-    "Redo ↪":["Rétablir ↪","Ripeti ↪"],
-    "Bilingual menus":["Menus bilingues","Menu bilingui"],
-    "Second language":["Deuxième langue","Seconda lingua"],
-    "Opens an editable sample with prices in yen. Use Undo to go back.":["Exemple modifiable, prix en yens. Cliquez sur « Annuler » pour revenir en arrière.","Esempio modificabile con prezzi in yen. Scegli «Annulla» per tornare indietro."],
-    "Revise prices":["Modifier les prix","Modifica prezzi"],
-    "Undo last price revision":["Annuler la dernière modification des prix","Annulla l’ultima modifica dei prezzi"],
-    "Download last revision backup":["Télécharger la sauvegarde précédente","Scarica il backup precedente"],
-    "01 _ Design":["01 _ Style","01 _ Stile"],
-    "02 _ Colour":["02 _ Couleur","02 _ Colore"],
-    "Pick any accent colour":["Choisir la couleur d’accent","Scegli un colore in risalto"],
-    "Fine-tune (override each colour)":["Personnaliser les couleurs","Personalizza i colori"],
-    "Paper":["Papier","Carta"],
-    "Text":["Texte","Testo"],
-    "Pattern":["Motif","Motivo"],
-    "Frame":["Cadre","Cornice"],
-    "03 _ Fonts (Japanese × Latin)":["03 _ Polices (japonais et latin)","03 _ Caratteri (giapponesi e latini)"],
-    "Japanese: design default":["Japonais : police du modèle","Giapponese: carattere del modello"],
-    "Latin: design default":["Latin : police du modèle","Latino: carattere del modello"],
-    "04 _ Background & frame":["04 _ Fond et cadre","04 _ Sfondo e cornice"],
-    "Strength":["Intensité","Intensità"],
-    "Scale":["Échelle","Scala"],
-    "Offset":["Décalage","Posizione"],
-    "Margin":["Marge","Margine"],
-    "Background image (your own)":["Votre image de fond","La tua immagine di sfondo"],
-    "Choose image":["Choisir une image","Scegli immagine"],
-    "Remove":["Retirer","Rimuovi"],
-    "05 _ Layout":["05 _ Mise en page","05 _ Impaginazione"],
-    "Columns: design default":["Colonnes du modèle","Colonne del modello"],
-    "1 column":["1 colonne","1 colonna"],
-    "2 columns":["2 colonnes","2 colonne"],
-    "Price: ¥1,200":["Prix : ¥1,200","Prezzo: ¥1,200"],
-    "Price: 1,200 円":["Prix : 1,200 円","Prezzo: 1,200 円"],
-    "Price: no symbol (12.50)":["Prix sans symbole (12.50)","Prezzo senza simbolo (12.50)"],
-    "Price: $12.50":["Prix : $12.50","Prezzo: $12.50"],
-    "Price: £12.50":["Prix : £12.50","Prezzo: £12.50"],
-    "Price: €12.50":["Prix : €12.50","Prezzo: €12.50"],
-    "Price: 12,50 €":["Prix : 12,50 €","Prezzo: 12,50 €"],
-    "06 _ Images (optional)":["06 _ Images (facultatif)","06 _ Immagini (facoltative)"],
-    "Choose logo":["Choisir le logo","Scegli logo"],
-    "Header photo":["Photo d’en-tête","Foto di copertina"],
-    "07 _ Front & back cover":["07 _ Couvertures","07 _ Copertine"],
-    "08 _ Save & open":["08 _ Enregistrer et ouvrir","08 _ Salva e apri"],
-    "Save to slot":["Enregistrer une version","Salva una versione"],
-    "Open":["Ouvrir","Apri"],
-    "Slots are saved in this browser only. To move to another computer or keep a safe copy, save a file below.":["Les versions restent dans ce navigateur. Pour sauvegarder le menu ou le transférer, enregistrez un fichier ci-dessous.","Le versioni restano nel browser. Per conservarne una copia o trasferirle, salva un file qui sotto."],
-    "Slots are saved on this device only. To move to another computer or keep a safe copy, save a file below.":["Les versions restent sur cet appareil. Pour sauvegarder le menu ou le transférer, enregistrez un fichier ci-dessous.","Le versioni restano su questo dispositivo. Per conservarne una copia o trasferirle, salva un file qui sotto."],
-    "Save file (.json)":["Enregistrer (.json)","Salva file (.json)"],
-    "Open file":["Ouvrir un fichier","Apri file"],
-    "PDF / Print":["PDF / Imprimer","PDF / Stampa"],
-    "See Pro":["Découvrir Pro","Scopri Pro"],
-    "Unlock":["Activer","Attiva"],
-    "Already bought? Paste your key and press Unlock.":["Déjà acheté ? Collez votre clé et choisissez « Activer ».","Hai già acquistato? Incolla il codice e scegli «Attiva»."],
-    "09 _ My data (shops & items)":["09 _ Mes boutiques et articles","09 _ Negozi e articoli"],
-    "Save current shop info":["Enregistrer la boutique","Salva dati del negozio"],
-    "Apply":["Appliquer","Applica"],
-    "10 _ Start over":["10 _ Recommencer","10 _ Ricomincia"],
-    "Load a sample…":["Charger un exemple…","Carica un esempio…"],
-    "Café":["Café","Caffetteria"],
-    "Sushi (bilingual)":["Sushis (bilingue)","Sushi (bilingue)"],
-    "Izakaya (bilingual)":["Izakaya (bilingue)","Izakaya (bilingue)"],
-    "Ramen (bilingual)":["Ramen (bilingue)","Ramen (bilingue)"],
-    "Patisserie":["Pâtisserie","Pasticceria"],
-    "Ramen & extras":["Ramen et suppléments","Ramen ed extra"],
-    "Hair salon":["Salon de coiffure","Parrucchiere"],
-    "Shoe repair":["Cordonnerie","Calzolaio"],
-    "Photo studio":["Studio photo","Studio fotografico"],
-    "Art classes":["Cours d’art","Corsi d’arte"],
-    "Blank page":["Page vierge","Pagina vuota"],
-    "View: fit width":["Ajuster à la largeur","Adatta alla larghezza"],
-    "View: actual size":["Taille réelle","Dimensioni reali"],
-    "Help":["Aide (anglais)","Guida (inglese)"],
-    "Back to home":["Retour à l’accueil","Torna alla home"],
-    "Back to sheet ↑":["Retour au menu ↑","Torna al foglio ↑"],
-    "Back to the sheet ↑":["Retour au menu ↑","Torna al foglio ↑"],
-    "How it works":["Mode d’emploi (anglais)","Come funziona (inglese)"],
-    "Pricing":["Tarifs (anglais)","Prezzi (inglese)"],
-    "Release notes (Japanese)":["Nouveautés (japonais)","Novità (giapponese)"],
-    "Privacy":["Confidentialité (anglais)","Privacy (inglese)"],
-    "Home":["Accueil","Home"],
-    "Save JSON":["Enregistrer le JSON","Salva JSON"],
-    "Tools":["Outils","Strumenti"],
-    "Preview":["Aperçu","Anteprima"],
-    "Edit":["Modifier","Modifica"],
-    "Edit items & prices":["Articles et prix","Articoli e prezzi"],
-    "You can also tap text on the page.":["Ou touchez le texte sur la page.","Puoi anche toccare il testo sul foglio."],
-    "Items & prices":["Articles et prix","Articoli e prezzi"],
-    "Cancel":["Annuler","Annulla"],
-    "Save before going home?":["Enregistrer avant de revenir à l’accueil ?","Salvare prima di tornare alla home?"],
-    "Download a JSON copy":["Télécharger une copie JSON","Scarica una copia JSON"],
-    "Save and go home":["Enregistrer et revenir à l’accueil","Salva e torna alla home"],
-    "Go home without saving":["Revenir sans enregistrer","Torna senza salvare"],
-    "Undo (Ctrl+Z)":["Annuler (Ctrl+Z)","Annulla (Ctrl+Z)"],
-    "Redo (Ctrl+Shift+Z)":["Rétablir (Ctrl+Maj+Z)","Ripeti (Ctrl+Maiusc+Z)"],
-    "Back to design default":["Rétablir le modèle","Ripristina il modello"],
-    "Back to auto (text colour)":["Auto (couleur du texte)","Auto (colore del testo)"],
-    "Back to auto (accent)":["Auto (couleur d’accent)","Auto (colore in risalto)"],
-    "Bold":["Gras","Grassetto"],
-    "Underline":["Souligner","Sottolinea"],
-    "Highlight":["Surligner","Evidenzia"],
-    "Accent colour":["Couleur d’accent","Colore in risalto"],
-    "Clear formatting":["Effacer le formatage","Rimuovi formattazione"],
-    "Drag to move freely":["Glisser pour déplacer","Trascina per spostare"],
-    "Smaller text":["Réduire le texte","Riduci testo"],
-    "Larger text":["Agrandir le texte","Ingrandisci testo"],
-    "Reset position and size":["Rétablir la position et la taille","Ripristina posizione e dimensioni"],
-    "Move and resize this text (MenuFits Pro)":["Déplacer et redimensionner ce texte (MenuFits Pro)","Sposta e ridimensiona il testo (MenuFits Pro)"],
-    "Mincho (serif)":["Mincho (avec empattements)","Mincho (con grazie)"],
-    "Gothic & rounded (sans)":["Gothiques et arrondies","Gothic e arrotondati"],
-    "Display":["Fantaisie","Decorativi"],
-    "Serif":["Avec empattements","Con grazie"],
-    "Sans serif":["Sans empattements","Senza grazie"],
-    "Script":["Manuscrites","Corsivi"],
-    "Food and drink samples":["Exemples de menus","Esempi di menu"],
-    "Service price-list samples":["Exemples de tarifs","Esempi di listini"],
-    "License key (MNPRO-…)":["Clé de licence (MNPRO-…)","Codice licenza (MNPRO-…)"],
-    "Saved locally":["Enregistré ici","Salvato in locale"],
-    "The draft changed in another tab. Download a JSON copy.":["Le brouillon a changé dans un autre onglet. Téléchargez une copie JSON.","Bozza modificata in un’altra scheda. Scarica una copia JSON."],
-    "Local save failed. Download a JSON copy.":["Échec de l’enregistrement. Téléchargez une copie JSON.","Salvataggio non riuscito. Scarica una copia JSON."],
-    "Changed elsewhere · not saved":["Modifié ailleurs · non enregistré","Modificato altrove · non salvato"],
-    "Unsaved":["Non enregistré","Non salvato"],
-    "Pending":["En attente","In attesa"],
-    "Nothing more to undo":["Rien à annuler","Niente da annullare"],
-    "Undone":["Action annulée","Azione annullata"],
-    "Nothing to redo":["Rien à rétablir","Niente da ripetere"],
-    "Redone":["Action rétablie","Azione ripetuta"],
-    "Move up":["Monter","Sposta su"],
-    "Move down":["Descendre","Sposta giù"],
-    "Duplicate":["Dupliquer","Duplica"],
-    "Add / remove tag":["Ajouter ou retirer une étiquette","Aggiungi o rimuovi etichetta"],
-    "Save to item library":["Ajouter à la bibliothèque","Salva nella raccolta"],
-    "Add / replace photo":["Ajouter ou remplacer la photo","Aggiungi o sostituisci foto"],
-    "Remove photo":["Retirer la photo","Rimuovi foto"],
-    "Add below":["Ajouter en dessous","Aggiungi sotto"],
-    "Delete":["Supprimer","Elimina"],
-    "Item name":["Nom de l’article","Nome dell’articolo"],
-    "Tag":["Étiquette","Etichetta"],
-    "Description (optional)":["Description (facultatif)","Descrizione (facoltativa)"],
-    "Insert from item library":["Insérer depuis la bibliothèque","Inserisci dalla raccolta"],
-    "Move to next page":["Déplacer à la page suivante","Sposta alla pagina successiva"],
-    "Move to previous page":["Déplacer à la page précédente","Sposta alla pagina precedente"],
-    "Add category below":["Ajouter une catégorie en dessous","Aggiungi categoria sotto"],
-    "Category":["Catégorie","Categoria"],
-    "Subtitle":["Sous-titre","Sottotitolo"],
-    "Design assets":["Éléments graphiques","Elementi grafici"],
-    "Choose an asset to place on this page.":["Choisissez un élément pour cette page.","Scegli un elemento per questa pagina."],
-    "Close":["Fermer","Chiudi"],
-    "Drag to move":["Glisser pour déplacer","Trascina per spostare"],
-    "Replace image":["Remplacer l’image","Sostituisci immagine"],
-    "Bring forward":["Avancer","Porta avanti"],
-    "Send backward":["Reculer","Porta indietro"],
-    "Type text":["Saisir du texte","Scrivi testo"],
-    "Add a text block":["Ajouter un bloc de texte","Aggiungi un blocco di testo"],
-    "＋ Text":["＋ Texte","＋ Testo"],
-    "Add an image block":["Ajouter une image","Aggiungi immagine"],
-    "＋ Image":["＋ Image","＋ Immagine"],
-    "＋ Assets":["＋ Éléments","＋ Elementi"],
-    "SUBTITLE":["SOUS-TITRE","SOTTOTITOLO"],
-    "Restaurant name":["Nom de l’établissement","Nome dell’attività"],
-    "Tagline":["Slogan","Slogan"],
-    "＋ Add category":["＋ Ajouter une catégorie","＋ Aggiungi categoria"],
-    "Address, phone":["Adresse, téléphone","Indirizzo, telefono"],
-    "Opening hours, social":["Horaires, réseaux sociaux","Orari, social"],
-    "Thank you for dining with us. We hope to see you again soon.":["Merci de votre visite. À bientôt !","Grazie per la visita. A presto!"],
-    " page":[" page"," pagina"],
-    " pages":[" pages"," pagine"],
-    "Section ":["Section ","Sezione "],
-    "Price":["Prix","Prezzo"],
-    "Edited fields use plain text. Use Undo to restore the original formatting.":["Les champs modifiés passent en texte brut. « Annuler » restaure la mise en forme initiale.","Le modifiche usano testo semplice. Scegli «Annulla» per ripristinare la formattazione."],
-    "New category":["Nouvelle catégorie","Nuova categoria"],
-    "None":["Aucun","Nessuno"],
-    "Dots":["Pois","Pois"],
-    "Grid":["Grille","Griglia"],
-    "Stripe":["Rayures","Righe"],
-    "Check":["Damier","Scacchi"],
-    "Linen":["Lin","Lino"],
-    "Herringbone":["Chevrons","Spina di pesce"],
-    "Wave":["Vagues","Onde"],
-    "Diamond":["Losanges","Rombi"],
-    "Rings":["Anneaux","Anelli"],
-    "Cross":["Croix","Croci"],
-    "Fans":["Éventails","Ventagli"],
-    "Leaf":["Feuilles","Foglie"],
-    "Tile":["Carreaux","Piastrelle"],
-    "Star":["Étoiles","Stelle"],
-    "Bubble":["Bulles","Bolle"],
-    "Triangle":["Triangles","Triangoli"],
-    "Argyle":["Losanges","Rombi"],
-    "Hexagon":["Hexagones","Esagoni"],
-    "Gingham":["Vichy","Quadretti"],
-    "Rain":["Pluie","Pioggia"],
-    "Thin":["Fin","Sottile"],
-    "Double":["Double","Doppia"],
-    "Corners":["Coins","Angoli"],
-    "Ornate":["Orné","Decorata"],
-    "Stitch":["Couture","Cuciture"],
-    "Thick":["Épais","Spessa"],
-    "Ticket":["Billet","Biglietto"],
-    "Floral":["Floral","Floreale"],
-    "Rounded":["Arrondi","Arrotondata"],
-    "Rails":["Filets","Linee"],
-    "Pattern: ":["Motif : ","Motivo: "],
-    "Centred":["Centré","Centrata"],
-    "Full photo":["Pleine page","Foto intera"],
-    "Editorial":["Éditorial","Editoriale"],
-    "Cover style: ":["Couverture : ","Copertina: "],
-    "Frame: ":["Cadre : ","Cornice: "],
-    "Nothing to reset":["Rien à réinitialiser","Niente da ripristinare"],
-    "Position and size reset":["Position et taille rétablies","Posizione e dimensioni ripristinate"],
-    "The library is empty. Save items with the ☆ on each item":["Bibliothèque vide. Ajoutez des articles avec ☆.","Raccolta vuota. Aggiungi gli articoli con ☆."],
-    "(untitled)":["(sans titre)","(senza titolo)"],
-    "Could not save the deletion.":["Suppression non enregistrée.","Impossibile salvare l’eliminazione."],
-    "Name this profile":["Nom du profil","Nome del profilo"],
-    "Shop":["Boutique","Negozio"],
-    "Choose a shop from the list first":["Choisissez d’abord une boutique","Scegli prima un negozio"],
-    "Please enter your key.":["Saisissez votre clé.","Inserisci il codice."],
-    "Checking…":["Vérification…","Verifica…"],
-    "MenuFits Pro unlocked":["MenuFits Pro activé","MenuFits Pro attivo"],
-    "Could not connect. Check your network and try again.":["Connexion impossible. Vérifiez le réseau et réessayez.","Connessione non riuscita. Controlla la rete e riprova."],
-    "This file uses Pro settings. You can still view and print it as is":["Ce fichier utilise des réglages Pro. Vous pouvez le consulter et l’imprimer tel quel.","Il file usa impostazioni Pro. Puoi visualizzarlo e stamparlo così com’è."],
-    "Name this save":["Nom de la version","Nome della versione"],
-    "Menu":["Menu","Menu"],
-    "This save slot could not be opened. Your current menu is unchanged.":["Impossible d’ouvrir cette version. Le menu actuel est inchangé.","Impossibile aprire questa versione. Il menu attuale non è cambiato."],
-    "This file could not be opened.":["Impossible d’ouvrir ce fichier.","Impossibile aprire il file."],
-    "Open this sample in place of your menu? Undo will bring it back.":["Remplacer le menu par cet exemple ? « Annuler » permet de le restaurer.","Sostituire il menu con questo esempio? «Annulla» lo ripristinerà."],
-    "This clears what you are editing now. Continue?":["Le contenu actuel sera effacé. Continuer ?","Il contenuto attuale verrà cancellato. Continuare?"],
-    "Remove front cover":["Retirer la couverture","Rimuovi copertina"],
-    "Add front cover":["Ajouter une couverture","Aggiungi copertina"],
-    "Remove back cover":["Retirer le dos","Rimuovi retro"],
-    "Add back cover":["Ajouter un dos","Aggiungi retro"],
-    "Clear your current menu and start from a blank page?":["Effacer le menu actuel et recommencer sur une page vierge ?","Cancellare il menu attuale e ripartire da una pagina vuota?"],
-    "Start from the sample instead of your current menu? (Cancel keeps your menu)":["Remplacer le menu par l’exemple ? Annulez pour garder le menu actuel.","Sostituire il menu con l’esempio? Annulla per conservare il menu attuale."],
-    "Going home without saving removes this session’s autosaved draft.":["Un retour sans enregistrer supprimera le brouillon sauvegardé automatiquement pendant cette session.","Tornando senza salvare, eliminerai la bozza salvata automaticamente in questa sessione."],
-    "Going home without saving restores the draft from before you opened the editor, including undoing this session’s autosaves.":["Sans enregistrement, le brouillon reviendra à son état initial, même après les sauvegardes automatiques de cette session.","Se torni senza salvare, la bozza tornerà allo stato iniziale, annullando anche i salvataggi automatici di questa sessione."],
-    " Named save slots stay unchanged.":[" Les versions nommées resteront intactes."," Le versioni con nome resteranno invariate."],
-    "Another tab changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.":["Brouillon modifié ailleurs. Rien n’a été écrasé. Téléchargez une copie JSON pour garder vos modifications.","Bozza modificata altrove. Nessun dato sovrascritto. Scarica una copia JSON per conservare le modifiche."],
-    "Could not verify browser storage. Your editor is still open. Download a JSON copy or check storage space and permissions.":["Stockage du navigateur inaccessible. L’éditeur reste ouvert. Téléchargez une copie JSON ou vérifiez l’espace et les autorisations.","Impossibile verificare lo spazio del browser. L’editor resta aperto. Scarica una copia JSON o controlla spazio e autorizzazioni."],
-    "Open the sample instead of your current menu? (Cancel keeps your menu)":["Ouvrir l’exemple à la place du menu actuel ? Annulez pour garder votre menu.","Aprire l’esempio al posto del menu attuale? Annulla per conservare il menu."],
-    "Check previous save":["Vérifier la sauvegarde précédente","Controlla il salvataggio precedente"],
-    "Loading a file. Try again when it finishes.":["Chargement du fichier. Réessayez à la fin.","Caricamento in corso. Riprova al termine."],
-    "Another window changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.":["Brouillon modifié ailleurs. Rien n’a été écrasé. Téléchargez une copie JSON pour garder vos modifications.","Bozza modificata altrove. Nessun dato sovrascritto. Scarica una copia JSON per conservare le modifiche."],
-    "Could not verify device storage. Your editor is still open. Download a JSON copy or check storage space and permissions.":["Stockage de l’appareil inaccessible. L’éditeur reste ouvert. Téléchargez une copie JSON ou vérifiez l’espace et les autorisations.","Impossibile verificare lo spazio sul dispositivo. L’editor resta aperto. Scarica una copia JSON o controlla spazio e autorizzazioni."],
-    "Bistro & bar":["Bistrot et bar","Bistrot e bar"],
-    "Japanese, vertical":["Japonais vertical","Giapponese verticale"],
-    "Minimal café":["Café minimaliste","Caffè minimal"],
-    "Natural, set meals":["Menus du jour","Menu del giorno"],
-    "Izakaya & ramen":["Izakaya et ramen","Izakaya e ramen"],
-    "Fine dining, courses":["Gastronomie","Alta cucina"],
-    "Vermilion, dim sum":["Vermillon, dim sum","Vermiglio, dim sum"],
-    "Retro café, pop":["Café rétro","Caffè rétro"],
-    "Photo menu":["Menu en photos","Menu fotografico"],
-    "Bistronomy":["Bistronomie","Bistronomia"],
-    "Asian, spice":["Saveurs d’Asie","Sapori asiatici"],
-    "Yakitori & grill":["Yakitori et grillades","Yakitori e griglia"],
-    "Pastries & sweets":["Pâtisseries","Dolci"],
-    "Salon & services":["Salon et services","Salone e servizi"],
-    "Latest update":["Nouveautés","Novità"],
-    "Choose whether to save before going back home":["Choisissez d’enregistrer ou non avant de revenir à l’accueil","Scegli se salvare prima di tornare alla home"],
-    "Keep this edit, go back without saving it, or cancel and stay in the editor.":["Enregistrez, revenez sans enregistrer ou annulez pour continuer la modification.","Salva, torna senza salvare o annulla per continuare a modificare."],
-    "Open your saved draft using “Resume your menu” on the home page. This update is for the web editor.":["Sur l’accueil, choisissez « Reprendre mon menu » pour retrouver votre brouillon. Pour l’éditeur web uniquement.","Scegli «Riprendi il menu» nella home per riaprire la bozza. Solo per l’editor web."],
-    "3 new Pro menus, 3 patterns and 2 frames":["3 nouveaux menus Pro, 3 motifs et 2 cadres","3 nuovi menu Pro, 3 motivi e 2 cornici"],
-    "Dismiss":["Fermer","Chiudi"],
-    "Try a menu price change":["Simuler une modification des prix","Simula una modifica dei prezzi"],
-    "Preview a bulk price change":["Simuler une modification des prix","Simula una modifica dei prezzi"],
-    "Try the Pro sample":["Découvrir l’exemple Pro","Prova l’esempio Pro"],
-    "Edit dishes and prices, print on A4.":["Modifier les plats et les prix, imprimer en A4.","Modifica piatti e prezzi, stampa in A4."],
-    "Revise all prices or one category, compare and undo.":["Modifier tous les prix ou une catégorie, comparer et annuler.","Aggiorna tutti i prezzi o una categoria, confronta e annulla."],
-    "Back to editor":["Retour à l’éditeur","Torna all’editor"],
-    "Add dish photos with the <b>📷</b> button that appears on each item.":["Ajoutez une photo en cliquant sur <b>📷</b> à côté de l’article.","Aggiungi le foto con il pulsante <b>📷</b> di ogni articolo."],
-    "The front cover shows your <b>logo, header photo and name</b>; the back cover a <b>message, address and opening hours</b>, each in its own layout.":["À l’avant : <b>logo, photo et nom</b>. Au dos : <b>message, adresse et horaires</b>.","Sul fronte: <b>logo, foto e nome</b>. Sul retro: <b>messaggio, indirizzo e orari</b>."],
-    "Save items you reuse with the <b>☆</b> on each item, then insert them from a category's <b>📋</b>.":["Ajoutez un article aux favoris avec <b>☆</b>. Insérez-le depuis <b>📋</b> dans la catégorie.","Salva gli articoli da riutilizzare con <b>☆</b> e inseriscili dalla categoria con <b>📋</b>."],
-    "Too much content to fit on one page. Use <b>Pg+</b> on a category to move it to page 2, or trim items and descriptions.":["Contenu trop long. Utilisez <b>Pg+</b> pour déplacer une catégorie à la page 2 ou réduisez les descriptions.","Contenuto troppo lungo. Usa <b>Pg+</b> per spostare una categoria a pagina 2 o accorcia le descrizioni."],
-    "Text has been shrunk slightly to fit one page. Moving a category to page 2 with <b>Pg+</b> restores the full size.":["Texte réduit pour tenir sur une page. Déplacez une catégorie à la page 2 avec <b>Pg+</b> pour rétablir la taille.","Il testo è stato ridotto per stare in una pagina. Sposta una categoria a pagina 2 con <b>Pg+</b> per ripristinare le dimensioni."],
-    "<b>Click any text on the page</b> and type over it.<br><b>Hover</b> an item or category for add, reorder and delete buttons.<br>Your work saves automatically in this browser.<br>Made a mistake? <b>Ctrl+Z</b> undoes it.":["<b>Cliquez sur un texte pour le modifier.</b> Survolez un article ou une catégorie pour ajouter, déplacer ou supprimer.<br>Enregistrement automatique dans ce navigateur. Pour annuler : <b>Ctrl+Z</b>.","<b>Fai clic sul testo per modificarlo.</b> Passa su un articolo o una categoria per aggiungere, spostare o eliminare.<br>Salvataggio automatico nel browser. Per annullare: <b>Ctrl+Z</b>."],
-    "<b>Click any text on the page</b> and type over it.<br><b>Hover</b> an item or category for add, reorder and delete buttons.<br>Your work saves automatically on this device.<br>Made a mistake? <b>Ctrl+Z</b> undoes it.":["<b>Touchez le texte pour le modifier.</b> Enregistrement automatique sur cet appareil. Pour annuler : <b>Ctrl+Z</b>.","<b>Tocca il testo per modificarlo.</b> Salvataggio automatico sul dispositivo. Per annullare: <b>Ctrl+Z</b>."]
-  };
+    "Language":["Langue","Lingua","Idioma","Sprache"],
+    "Contact":["Contact","Contatti","Contacto","Kontakt"],
+    "Restaurant menus / A4 · no sign-up · runs in your browser":["Menus et tarifs A4 · sans inscription · dans le navigateur","Menu e listini A4 · senza registrazione · nel browser","Menús y tarifas A4 · sin registro · en tu navegador","Menüs und Preislisten in A4 · ohne Anmeldung · im Browser"],
+    "Restaurant menus / A4 · no sign-up · saved on device":["Menus A4 · sans inscription · enregistrés sur cet appareil","Menu A4 · senza registrazione · salvati sul dispositivo","Menús y tarifas A4 · sin registro · guardado en el dispositivo","Menüs und Preislisten in A4 · ohne Anmeldung · auf dem Gerät gespeichert"],
+    "↩ Undo":["↩ Annuler","↩ Annulla","↩ Deshacer","↩ Rückgängig"],
+    "Redo ↪":["Rétablir ↪","Ripeti ↪","Rehacer ↪","Wiederholen ↪"],
+    "Bilingual menus":["Menus bilingues","Menu bilingui","Menús bilingües","Zweisprachige Menüs"],
+    "Second language":["Deuxième langue","Seconda lingua","Segundo idioma","Zweite Sprache"],
+    "Opens an editable sample with prices in yen. Use Undo to go back.":["Exemple modifiable, prix en yens. Cliquez sur « Annuler » pour revenir en arrière.","Esempio modificabile con prezzi in yen. Scegli «Annulla» per tornare indietro.","Abre un ejemplo editable con precios en yenes. Usa Deshacer para volver.","Öffnet eine bearbeitbare Vorlage mit Preisen in Yen. Mit „Rückgängig“ kehrst du zurück."],
+    "Revise prices":["Modifier les prix","Modifica prezzi","Ajustar precios","Preise anpassen"],
+    "Undo last price revision":["Annuler la dernière modification des prix","Annulla l’ultima modifica dei prezzi","Deshacer último ajuste de precios","Letzte Preisänderung rückgängig machen"],
+    "Download last revision backup":["Télécharger la sauvegarde précédente","Scarica il backup precedente","Descargar la copia del último ajuste","Sicherung der letzten Preisänderung herunterladen"],
+    "01 _ Design":["01 _ Style","01 _ Stile","01 _ Diseño","01 _ Design"],
+    "02 _ Colour":["02 _ Couleur","02 _ Colore","02 _ Colores","02 _ Farben"],
+    "Pick any accent colour":["Choisir la couleur d’accent","Scegli un colore in risalto","Elige un color de acento","Akzentfarbe wählen"],
+    "Fine-tune (override each colour)":["Personnaliser les couleurs","Personalizza i colori","Ajustar cada color por separado","Jede Farbe einzeln anpassen"],
+    "Paper":["Papier","Carta","Papel","Papier"],
+    "Text":["Texte","Testo","Texto","Text"],
+    "Pattern":["Motif","Motivo","Motivo","Muster"],
+    "Frame":["Cadre","Cornice","Marco","Rahmen"],
+    "03 _ Fonts (Japanese × Latin)":["03 _ Polices (japonais et latin)","03 _ Caratteri (giapponesi e latini)","03 _ Tipografías (japonesa × latina)","03 _ Schriften (Japanisch × Lateinisch)"],
+    "Japanese: design default":["Japonais : police du modèle","Giapponese: carattere del modello","Japonés: según el diseño","Japanisch: Designvorgabe"],
+    "Latin: design default":["Latin : police du modèle","Latino: carattere del modello","Latina: según el diseño","Lateinisch: Designvorgabe"],
+    "04 _ Background & frame":["04 _ Fond et cadre","04 _ Sfondo e cornice","04 _ Fondo y marco","04 _ Hintergrund und Rahmen"],
+    "Strength":["Intensité","Intensità","Intensidad","Stärke"],
+    "Scale":["Échelle","Scala","Escala","Skalierung"],
+    "Offset":["Décalage","Posizione","Desplazamiento","Versatz"],
+    "Margin":["Marge","Margine","Margen","Rand"],
+    "Background image (your own)":["Votre image de fond","La tua immagine di sfondo","Imagen de fondo propia","Eigenes Hintergrundbild"],
+    "Choose image":["Choisir une image","Scegli immagine","Elegir imagen","Bild auswählen"],
+    "Remove":["Retirer","Rimuovi","Quitar","Entfernen"],
+    "05 _ Layout":["05 _ Mise en page","05 _ Impaginazione","05 _ Composición","05 _ Layout"],
+    "Columns: design default":["Colonnes du modèle","Colonne del modello","Columnas: según el diseño","Spalten: Designvorgabe"],
+    "1 column":["1 colonne","1 colonna","1 columna","1 Spalte"],
+    "2 columns":["2 colonnes","2 colonne","2 columnas","2 Spalten"],
+    "Price: ¥1,200":["Prix : ¥1,200","Prezzo: ¥1,200","Precio: ¥1,200","Preis: ¥1,200"],
+    "Price: 1,200 円":["Prix : 1,200 円","Prezzo: 1,200 円","Precio: 1,200 円","Preis: 1,200 円"],
+    "Price: no symbol (12.50)":["Prix sans symbole (12.50)","Prezzo senza simbolo (12.50)","Precio: sin símbolo (12.50)","Preis: ohne Symbol (12.50)"],
+    "Price: $12.50":["Prix : $12.50","Prezzo: $12.50","Precio: $12.50","Preis: $12.50"],
+    "Price: £12.50":["Prix : £12.50","Prezzo: £12.50","Precio: £12.50","Preis: £12.50"],
+    "Price: €12.50":["Prix : €12.50","Prezzo: €12.50","Precio: €12.50","Preis: €12.50"],
+    "Price: 12,50 €":["Prix : 12,50 €","Prezzo: 12,50 €","Precio: 12,50 €","Preis: 12,50 €"],
+    "06 _ Images (optional)":["06 _ Images (facultatif)","06 _ Immagini (facoltative)","06 _ Imágenes (opcional)","06 _ Bilder (optional)"],
+    "Choose logo":["Choisir le logo","Scegli logo","Elegir logotipo","Logo auswählen"],
+    "Header photo":["Photo d’en-tête","Foto di copertina","Foto de cabecera","Titelbild"],
+    "07 _ Front & back cover":["07 _ Couvertures","07 _ Copertine","07 _ Portada y contraportada","07 _ Vorder- und Rückseite"],
+    "08 _ Save & open":["08 _ Enregistrer et ouvrir","08 _ Salva e apri","08 _ Guardar y abrir","08 _ Speichern und öffnen"],
+    "Save to slot":["Enregistrer une version","Salva una versione","Guardar versión","Version speichern"],
+    "Open":["Ouvrir","Apri","Abrir","Öffnen"],
+    "Slots are saved in this browser only. To move to another computer or keep a safe copy, save a file below.":["Les versions restent dans ce navigateur. Pour sauvegarder le menu ou le transférer, enregistrez un fichier ci-dessous.","Le versioni restano nel browser. Per conservarne una copia o trasferirle, salva un file qui sotto.","Las versiones solo se guardan en este navegador. Guarda un archivo para pasar a otro equipo o conservar una copia.","Versionen werden nur in diesem Browser gespeichert. Speichere eine Datei für ein anderes Gerät oder als Sicherung."],
+    "Slots are saved on this device only. To move to another computer or keep a safe copy, save a file below.":["Les versions restent sur cet appareil. Pour sauvegarder le menu ou le transférer, enregistrez un fichier ci-dessous.","Le versioni restano su questo dispositivo. Per conservarne una copia o trasferirle, salva un file qui sotto.","Las versiones solo se guardan en este dispositivo. Guarda un archivo para pasar a otro equipo o conservar una copia.","Versionen werden nur auf diesem Gerät gespeichert. Speichere eine Datei für ein anderes Gerät oder als Sicherung."],
+    "Save file (.json)":["Enregistrer (.json)","Salva file (.json)","Guardar archivo (.json)","Datei speichern (.json)"],
+    "Open file":["Ouvrir un fichier","Apri file","Abrir archivo","Datei öffnen"],
+    "PDF / Print":["PDF / Imprimer","PDF / Stampa","PDF / Imprimir","PDF / Drucken"],
+    "See Pro":["Découvrir Pro","Scopri Pro","Ver Pro","Pro ansehen"],
+    "Unlock":["Activer","Attiva","Activar","Freischalten"],
+    "Already bought? Paste your key and press Unlock.":["Déjà acheté ? Collez votre clé et choisissez « Activer ».","Hai già acquistato? Incolla il codice e scegli «Attiva».","¿Ya lo compraste? Pega tu clave y pulsa Activar.","Schon gekauft? Füge deinen Schlüssel ein und wähle „Freischalten“."],
+    "09 _ My data (shops & items)":["09 _ Mes boutiques et articles","09 _ Negozi e articoli","09 _ Mis datos (locales y artículos)","09 _ Meine Daten (Betriebe und Einträge)"],
+    "Save current shop info":["Enregistrer la boutique","Salva dati del negozio","Guardar datos del local","Betriebsdaten speichern"],
+    "Apply":["Appliquer","Applica","Aplicar","Anwenden"],
+    "10 _ Start over":["10 _ Recommencer","10 _ Ricomincia","10 _ Empezar de nuevo","10 _ Neu beginnen"],
+    "Load a sample…":["Charger un exemple…","Carica un esempio…","Cargar un ejemplo…","Vorlage laden …"],
+    "Café":["Café","Caffetteria","Cafetería","Café"],
+    "Sushi (bilingual)":["Sushis (bilingue)","Sushi (bilingue)","Sushi (bilingüe)","Sushi (zweisprachig)"],
+    "Izakaya (bilingual)":["Izakaya (bilingue)","Izakaya (bilingue)","Izakaya (bilingüe)","Izakaya (zweisprachig)"],
+    "Ramen (bilingual)":["Ramen (bilingue)","Ramen (bilingue)","Ramen (bilingüe)","Ramen (zweisprachig)"],
+    "Patisserie":["Pâtisserie","Pasticceria","Pastelería","Konditorei"],
+    "Ramen & extras":["Ramen et suppléments","Ramen ed extra","Ramen y extras","Ramen und Extras"],
+    "Hair salon":["Salon de coiffure","Parrucchiere","Peluquería","Friseursalon"],
+    "Shoe repair":["Cordonnerie","Calzolaio","Reparación de calzado","Schuhreparatur"],
+    "Photo studio":["Studio photo","Studio fotografico","Estudio fotográfico","Fotostudio"],
+    "Art classes":["Cours d’art","Corsi d’arte","Clases de arte","Kunstkurse"],
+    "Blank page":["Page vierge","Pagina vuota","Página en blanco","Leere Seite"],
+    "View: fit width":["Ajuster à la largeur","Adatta alla larghezza","Vista: ajustar al ancho","Ansicht: an Breite anpassen"],
+    "View: actual size":["Taille réelle","Dimensioni reali","Vista: tamaño real","Ansicht: Originalgröße"],
+    "Help":["Aide (anglais)","Guida (inglese)","Ayuda","Hilfe"],
+    "Back to home":["Retour à l’accueil","Torna alla home","Volver al inicio","Zur Startseite"],
+    "Back to sheet ↑":["Retour au menu ↑","Torna al foglio ↑","Volver a la página ↑","Zurück zur Seite ↑"],
+    "Back to the sheet ↑":["Retour au menu ↑","Torna al foglio ↑","Volver a la página ↑","Zurück zur Seite ↑"],
+    "How it works":["Mode d’emploi (anglais)","Come funziona (inglese)","Cómo funciona","So funktioniert’s"],
+    "Pricing":["Tarifs (anglais)","Prezzi (inglese)","Precios","Preise"],
+    "Release notes (Japanese)":["Nouveautés (japonais)","Novità (giapponese)","Notas de la versión (en japonés)","Versionshinweise (Japanisch)"],
+    "Privacy":["Confidentialité (anglais)","Privacy (inglese)","Privacidad","Datenschutz"],
+    "Home":["Accueil","Home","Inicio","Start"],
+    "Save JSON":["Enregistrer le JSON","Salva JSON","Guardar JSON","JSON speichern"],
+    "Tools":["Outils","Strumenti","Herramientas","Werkzeuge"],
+    "Preview":["Aperçu","Anteprima","Vista previa","Druckvorschau"],
+    "Edit":["Modifier","Modifica","Editar","Bearbeiten"],
+    "Edit items & prices":["Articles et prix","Articoli e prezzi","Editar artículos y precios","Einträge und Preise bearbeiten"],
+    "You can also tap text on the page.":["Ou touchez le texte sur la page.","Puoi anche toccare il testo sul foglio.","También puedes tocar el texto en la página.","Du kannst auch direkt auf den Text auf der Seite tippen."],
+    "Items & prices":["Articles et prix","Articoli e prezzi","Artículos y precios","Einträge und Preise"],
+    "Cancel":["Annuler","Annulla","Cancelar","Abbrechen"],
+    "Save before going home?":["Enregistrer avant de revenir à l’accueil ?","Salvare prima di tornare alla home?","¿Guardar antes de volver al inicio?","Vor der Rückkehr zur Startseite speichern?"],
+    "Download a JSON copy":["Télécharger une copie JSON","Scarica una copia JSON","Descargar copia en JSON","JSON-Kopie herunterladen"],
+    "Save and go home":["Enregistrer et revenir à l’accueil","Salva e torna alla home","Guardar y volver al inicio","Speichern und zur Startseite"],
+    "Go home without saving":["Revenir sans enregistrer","Torna senza salvare","Volver sin guardar","Ohne Speichern zur Startseite"],
+    "Undo (Ctrl+Z)":["Annuler (Ctrl+Z)","Annulla (Ctrl+Z)","Deshacer (Ctrl+Z)","Rückgängig (Strg+Z)"],
+    "Redo (Ctrl+Shift+Z)":["Rétablir (Ctrl+Maj+Z)","Ripeti (Ctrl+Maiusc+Z)","Rehacer (Ctrl+Mayús+Z)","Wiederholen (Strg+Umschalt+Z)"],
+    "Back to design default":["Rétablir le modèle","Ripristina il modello","Restablecer el diseño original","Designvorgabe wiederherstellen"],
+    "Back to auto (text colour)":["Auto (couleur du texte)","Auto (colore del testo)","Restablecer color de texto automático","Automatische Textfarbe wiederherstellen"],
+    "Back to auto (accent)":["Auto (couleur d’accent)","Auto (colore in risalto)","Restablecer color de acento automático","Automatische Akzentfarbe wiederherstellen"],
+    "Bold":["Gras","Grassetto","Negrita","Fett"],
+    "Underline":["Souligner","Sottolinea","Subrayado","Unterstreichen"],
+    "Highlight":["Surligner","Evidenzia","Resaltar","Hervorheben"],
+    "Accent colour":["Couleur d’accent","Colore in risalto","Color de acento","Akzentfarbe"],
+    "Clear formatting":["Effacer le formatage","Rimuovi formattazione","Borrar formato","Formatierung entfernen"],
+    "Drag to move freely":["Glisser pour déplacer","Trascina per spostare","Arrastra para mover libremente","Zum freien Verschieben ziehen"],
+    "Smaller text":["Réduire le texte","Riduci testo","Reducir texto","Text verkleinern"],
+    "Larger text":["Agrandir le texte","Ingrandisci testo","Aumentar texto","Text vergrößern"],
+    "Reset position and size":["Rétablir la position et la taille","Ripristina posizione e dimensioni","Restablecer posición y tamaño","Position und Größe zurücksetzen"],
+    "Move and resize this text (MenuFits Pro)":["Déplacer et redimensionner ce texte (MenuFits Pro)","Sposta e ridimensiona il testo (MenuFits Pro)","Mover y cambiar tamaño del texto (MenuFits Pro)","Text verschieben und Größe ändern (MenuFits Pro)"],
+    "Mincho (serif)":["Mincho (avec empattements)","Mincho (con grazie)","Mincho (con serifas)","Minchō (mit Serifen)"],
+    "Gothic & rounded (sans)":["Gothiques et arrondies","Gothic e arrotondati","Gótica y redondeada (sin serifas)","Gothic und abgerundet (serifenlos)"],
+    "Display":["Fantaisie","Decorativi","Decorativa","Dekorschrift"],
+    "Serif":["Avec empattements","Con grazie","Con serifas","Serifenschrift"],
+    "Sans serif":["Sans empattements","Senza grazie","Sin serifas","Serifenlos"],
+    "Script":["Manuscrites","Corsivi","Caligráfica","Schreibschrift"],
+    "Food and drink samples":["Exemples de menus","Esempi di menu","Ejemplos de menús de comida y bebida","Vorlagen für Speise- und Getränkekarten"],
+    "Service price-list samples":["Exemples de tarifs","Esempi di listini","Ejemplos de tarifas de servicios","Vorlagen für Dienstleistungs-Preislisten"],
+    "License key (MNPRO-…)":["Clé de licence (MNPRO-…)","Codice licenza (MNPRO-…)","Clave de licencia (MNPRO-…)","Lizenzschlüssel (MNPRO-…)"],
+    "Saved locally":["Enregistré ici","Salvato in locale","Guardado en este dispositivo","Lokal gespeichert"],
+    "The draft changed in another tab. Download a JSON copy.":["Le brouillon a changé dans un autre onglet. Téléchargez une copie JSON.","Bozza modificata in un’altra scheda. Scarica una copia JSON.","El borrador cambió en otra pestaña. Descarga una copia en JSON.","Der Entwurf wurde in einem anderen Tab geändert. Lade eine JSON-Kopie herunter."],
+    "Local save failed. Download a JSON copy.":["Échec de l’enregistrement. Téléchargez une copie JSON.","Salvataggio non riuscito. Scarica una copia JSON.","No se pudo guardar aquí. Descarga una copia en JSON.","Lokales Speichern fehlgeschlagen. Lade eine JSON-Kopie herunter."],
+    "Changed elsewhere · not saved":["Modifié ailleurs · non enregistré","Modificato altrove · non salvato","Editado en otro lugar · sin guardar","Andernorts geändert · nicht gespeichert"],
+    "Unsaved":["Non enregistré","Non salvato","Sin guardar","Nicht gespeichert"],
+    "Pending":["En attente","In attesa","Pendiente","Ausstehend"],
+    "Nothing more to undo":["Rien à annuler","Niente da annullare","Nada más que deshacer","Keine weitere Aktion zum Rückgängigmachen"],
+    "Undone":["Action annulée","Azione annullata","Cambio deshecho","Rückgängig gemacht"],
+    "Nothing to redo":["Rien à rétablir","Niente da ripetere","Nada que rehacer","Keine Aktion zum Wiederholen"],
+    "Redone":["Action rétablie","Azione ripetuta","Cambio rehecho","Wiederhergestellt"],
+    "Move up":["Monter","Sposta su","Subir","Nach oben"],
+    "Move down":["Descendre","Sposta giù","Bajar","Nach unten"],
+    "Duplicate":["Dupliquer","Duplica","Duplicar","Duplizieren"],
+    "Add / remove tag":["Ajouter ou retirer une étiquette","Aggiungi o rimuovi etichetta","Añadir o quitar etiqueta","Etikett hinzufügen oder entfernen"],
+    "Save to item library":["Ajouter à la bibliothèque","Salva nella raccolta","Guardar en la biblioteca de artículos","In der Eintragsbibliothek speichern"],
+    "Add / replace photo":["Ajouter ou remplacer la photo","Aggiungi o sostituisci foto","Añadir o cambiar foto","Foto hinzufügen oder ersetzen"],
+    "Remove photo":["Retirer la photo","Rimuovi foto","Quitar foto","Foto entfernen"],
+    "Add below":["Ajouter en dessous","Aggiungi sotto","Añadir debajo","Darunter hinzufügen"],
+    "Delete":["Supprimer","Elimina","Eliminar","Löschen"],
+    "Item name":["Nom de l’article","Nome dell’articolo","Nombre del artículo","Name des Eintrags"],
+    "Tag":["Étiquette","Etichetta","Etiqueta","Etikett"],
+    "Description (optional)":["Description (facultatif)","Descrizione (facoltativa)","Descripción (opcional)","Beschreibung (optional)"],
+    "Insert from item library":["Insérer depuis la bibliothèque","Inserisci dalla raccolta","Insertar desde la biblioteca de artículos","Aus der Eintragsbibliothek einfügen"],
+    "Move to next page":["Déplacer à la page suivante","Sposta alla pagina successiva","Mover a la página siguiente","Auf die nächste Seite verschieben"],
+    "Move to previous page":["Déplacer à la page précédente","Sposta alla pagina precedente","Mover a la página anterior","Auf die vorherige Seite verschieben"],
+    "Add category below":["Ajouter une catégorie en dessous","Aggiungi categoria sotto","Añadir categoría debajo","Kategorie darunter hinzufügen"],
+    "Category":["Catégorie","Categoria","Categoría","Kategorie"],
+    "Subtitle":["Sous-titre","Sottotitolo","Subtítulo","Untertitel"],
+    "Design assets":["Éléments graphiques","Elementi grafici","Elementos de diseño","Designelemente"],
+    "Choose an asset to place on this page.":["Choisissez un élément pour cette page.","Scegli un elemento per questa pagina.","Elige un elemento para colocarlo en esta página.","Wähle ein Element für diese Seite."],
+    "Close":["Fermer","Chiudi","Cerrar","Schließen"],
+    "Drag to move":["Glisser pour déplacer","Trascina per spostare","Arrastra para mover","Zum Verschieben ziehen"],
+    "Replace image":["Remplacer l’image","Sostituisci immagine","Cambiar imagen","Bild ersetzen"],
+    "Bring forward":["Avancer","Porta avanti","Traer al frente","Nach vorn"],
+    "Send backward":["Reculer","Porta indietro","Enviar al fondo","Nach hinten"],
+    "Type text":["Saisir du texte","Scrivi testo","Escribe el texto","Text eingeben"],
+    "Add a text block":["Ajouter un bloc de texte","Aggiungi un blocco di testo","Añadir un bloque de texto","Textblock hinzufügen"],
+    "＋ Text":["＋ Texte","＋ Testo","＋ Texto","＋ Text"],
+    "Add an image block":["Ajouter une image","Aggiungi immagine","Añadir un bloque de imagen","Bildblock hinzufügen"],
+    "＋ Image":["＋ Image","＋ Immagine","＋ Imagen","＋ Bild"],
+    "＋ Assets":["＋ Éléments","＋ Elementi","＋ Elementos","＋ Elemente"],
+    "SUBTITLE":["SOUS-TITRE","SOTTOTITOLO","SUBTÍTULO","UNTERTITEL"],
+    "Restaurant name":["Nom de l’établissement","Nome dell’attività","Nombre del local","Name des Betriebs"],
+    "Tagline":["Slogan","Slogan","Eslogan","Slogan"],
+    "＋ Add category":["＋ Ajouter une catégorie","＋ Aggiungi categoria","＋ Añadir categoría","＋ Kategorie hinzufügen"],
+    "Address, phone":["Adresse, téléphone","Indirizzo, telefono","Dirección y teléfono","Adresse und Telefon"],
+    "Opening hours, social":["Horaires, réseaux sociaux","Orari, social","Horario y redes sociales","Öffnungszeiten und soziale Medien"],
+    "Thank you for dining with us. We hope to see you again soon.":["Merci de votre visite. À bientôt !","Grazie per la visita. A presto!","Gracias por visitarnos. ¡Hasta pronto!","Vielen Dank für deinen Besuch. Bis bald!"],
+    " page":[" page"," pagina"," página"," Seite"],
+    " pages":[" pages"," pagine"," páginas"," Seiten"],
+    "Section ":["Section ","Sezione ","Sección ","Abschnitt "],
+    "Price":["Prix","Prezzo","Precio","Preis"],
+    "Edited fields use plain text. Use Undo to restore the original formatting.":["Les champs modifiés passent en texte brut. « Annuler » restaure la mise en forme initiale.","Le modifiche usano testo semplice. Scegli «Annulla» per ripristinare la formattazione.","Los campos editados usan texto sin formato. Usa Deshacer para recuperar el formato original.","Bearbeitete Felder verwenden unformatierten Text. Mit „Rückgängig“ stellst du das ursprüngliche Format wieder her."],
+    "New category":["Nouvelle catégorie","Nuova categoria","Categoría nueva","Neue Kategorie"],
+    "None":["Aucun","Nessuno","Ninguno","Keines"],
+    "Dots":["Pois","Pois","Puntos","Punkte"],
+    "Grid":["Grille","Griglia","Cuadrícula","Raster"],
+    "Stripe":["Rayures","Righe","Rayas","Streifen"],
+    "Check":["Damier","Scacchi","Cuadros","Karos"],
+    "Linen":["Lin","Lino","Lino","Leinen"],
+    "Herringbone":["Chevrons","Spina di pesce","Espiga","Fischgrät"],
+    "Wave":["Vagues","Onde","Ondas","Wellen"],
+    "Diamond":["Losanges","Rombi","Rombos","Rauten"],
+    "Rings":["Anneaux","Anelli","Anillos","Ringe"],
+    "Cross":["Croix","Croci","Cruces","Kreuze"],
+    "Fans":["Éventails","Ventagli","Abanicos","Fächer"],
+    "Leaf":["Feuilles","Foglie","Hojas","Blätter"],
+    "Tile":["Carreaux","Piastrelle","Azulejos","Fliesen"],
+    "Star":["Étoiles","Stelle","Estrellas","Sterne"],
+    "Bubble":["Bulles","Bolle","Burbujas","Blasen"],
+    "Triangle":["Triangles","Triangoli","Triángulos","Dreiecke"],
+    "Argyle":["Losanges","Rombi","Rombos escoceses","Argyle"],
+    "Hexagon":["Hexagones","Esagoni","Hexágonos","Sechsecke"],
+    "Gingham":["Vichy","Quadretti","Vichy","Vichy-Karo"],
+    "Rain":["Pluie","Pioggia","Lluvia","Regen"],
+    "Thin":["Fin","Sottile","Fino","Dünn"],
+    "Double":["Double","Doppia","Doble","Doppelt"],
+    "Corners":["Coins","Angoli","Esquinas","Ecken"],
+    "Ornate":["Orné","Decorata","Ornamental","Verziert"],
+    "Stitch":["Couture","Cuciture","Pespunte","Naht"],
+    "Thick":["Épais","Spessa","Grueso","Dick"],
+    "Ticket":["Billet","Biglietto","Boleto","Ticket"],
+    "Floral":["Floral","Floreale","Floral","Floral"],
+    "Rounded":["Arrondi","Arrotondata","Redondeado","Abgerundet"],
+    "Rails":["Filets","Linee","Listones","Leisten"],
+    "Pattern: ":["Motif : ","Motivo: ","Motivo: ","Muster: "],
+    "Centred":["Centré","Centrata","Centrado","Zentriert"],
+    "Full photo":["Pleine page","Foto intera","Foto a página completa","Ganzseitiges Foto"],
+    "Editorial":["Éditorial","Editoriale","Editorial","Editorial"],
+    "Cover style: ":["Couverture : ","Copertina: ","Estilo de portada: ","Stil der Vorderseite: "],
+    "Frame: ":["Cadre : ","Cornice: ","Marco: ","Rahmen: "],
+    "Nothing to reset":["Rien à réinitialiser","Niente da ripristinare","Nada que restablecer","Nichts zum Zurücksetzen"],
+    "Position and size reset":["Position et taille rétablies","Posizione e dimensioni ripristinate","Posición y tamaño restablecidos","Position und Größe zurückgesetzt"],
+    "The library is empty. Save items with the ☆ on each item":["Bibliothèque vide. Ajoutez des articles avec ☆.","Raccolta vuota. Aggiungi gli articoli con ☆.","La biblioteca está vacía. Guarda artículos con el botón ☆ de cada uno.","Die Bibliothek ist leer. Speichere Einträge über die jeweilige Schaltfläche ☆."],
+    "(untitled)":["(sans titre)","(senza titolo)","(Sin título)","(Ohne Titel)"],
+    "Could not save the deletion.":["Suppression non enregistrée.","Impossibile salvare l’eliminazione.","No se pudo guardar la eliminación.","Löschen konnte nicht gespeichert werden."],
+    "Name this profile":["Nom du profil","Nome del profilo","Pon nombre al perfil","Profil benennen"],
+    "Shop":["Boutique","Negozio","Local","Betrieb"],
+    "Choose a shop from the list first":["Choisissez d’abord une boutique","Scegli prima un negozio","Primero elige un local de la lista.","Wähle zuerst einen Betrieb aus der Liste."],
+    "Please enter your key.":["Saisissez votre clé.","Inserisci il codice.","Introduce tu clave.","Gib deinen Schlüssel ein."],
+    "Checking…":["Vérification…","Verifica…","Comprobando…","Wird geprüft …"],
+    "MenuFits Pro unlocked":["MenuFits Pro activé","MenuFits Pro attivo","MenuFits Pro activado","MenuFits Pro freigeschaltet"],
+    "Could not connect. Check your network and try again.":["Connexion impossible. Vérifiez le réseau et réessayez.","Connessione non riuscita. Controlla la rete e riprova.","No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.","Keine Verbindung. Prüfe dein Netzwerk und versuche es erneut."],
+    "This file uses Pro settings. You can still view and print it as is":["Ce fichier utilise des réglages Pro. Vous pouvez le consulter et l’imprimer tel quel.","Il file usa impostazioni Pro. Puoi visualizzarlo e stamparlo così com’è.","Este archivo usa funciones Pro. Puedes verlo e imprimirlo tal cual.","Diese Datei verwendet Pro-Einstellungen. Du kannst sie unverändert ansehen und drucken."],
+    "Name this save":["Nom de la version","Nome della versione","Pon nombre a esta versión","Version benennen"],
+    "Menu":["Menu","Menu","Menú","Menü"],
+    "This save slot could not be opened. Your current menu is unchanged.":["Impossible d’ouvrir cette version. Le menu actuel est inchangé.","Impossibile aprire questa versione. Il menu attuale non è cambiato.","No se pudo abrir esta versión. Tu menú actual no cambió.","Diese Version konnte nicht geöffnet werden. Dein aktuelles Menü bleibt unverändert."],
+    "This file could not be opened.":["Impossible d’ouvrir ce fichier.","Impossibile aprire il file.","No se pudo abrir este archivo.","Diese Datei konnte nicht geöffnet werden."],
+    "Open this sample in place of your menu? Undo will bring it back.":["Remplacer le menu par cet exemple ? « Annuler » permet de le restaurer.","Sostituire il menu con questo esempio? «Annulla» lo ripristinerà.","¿Abrir este ejemplo en lugar del menú actual? Puedes recuperarlo con Deshacer.","Diese Vorlage statt des aktuellen Menüs öffnen? Mit „Rückgängig“ kannst du zurückkehren."],
+    "This clears what you are editing now. Continue?":["Le contenu actuel sera effacé. Continuer ?","Il contenuto attuale verrà cancellato. Continuare?","Esto borra lo que estás editando. ¿Continuar?","Dadurch wird dein aktueller Entwurf gelöscht. Fortfahren?"],
+    "Remove front cover":["Retirer la couverture","Rimuovi copertina","Quitar portada","Vorderseite entfernen"],
+    "Add front cover":["Ajouter une couverture","Aggiungi copertina","Añadir portada","Vorderseite hinzufügen"],
+    "Remove back cover":["Retirer le dos","Rimuovi retro","Quitar contraportada","Rückseite entfernen"],
+    "Add back cover":["Ajouter un dos","Aggiungi retro","Añadir contraportada","Rückseite hinzufügen"],
+    "Clear your current menu and start from a blank page?":["Effacer le menu actuel et recommencer sur une page vierge ?","Cancellare il menu attuale e ripartire da una pagina vuota?","¿Borrar tu menú actual y empezar con una página en blanco?","Aktuelles Menü löschen und mit einer leeren Seite beginnen?"],
+    "Start from the sample instead of your current menu? (Cancel keeps your menu)":["Remplacer le menu par l’exemple ? Annulez pour garder le menu actuel.","Sostituire il menu con l’esempio? Annulla per conservare il menu attuale.","¿Empezar con el ejemplo en lugar de tu menú? Pulsa Cancelar para conservarlo.","Mit der Vorlage statt mit deinem Menü beginnen? „Abbrechen“ behält dein Menü."],
+    "Going home without saving removes this session’s autosaved draft.":["Un retour sans enregistrer supprimera le brouillon sauvegardé automatiquement pendant cette session.","Tornando senza salvare, eliminerai la bozza salvata automaticamente in questa sessione.","Si vuelves sin guardar, se elimina el borrador guardado automáticamente durante esta sesión.","Wenn du ohne Speichern zur Startseite zurückkehrst, wird der automatisch gespeicherte Entwurf dieser Sitzung gelöscht."],
+    "Going home without saving restores the draft from before you opened the editor, including undoing this session’s autosaves.":["Sans enregistrement, le brouillon reviendra à son état initial, même après les sauvegardes automatiques de cette session.","Se torni senza salvare, la bozza tornerà allo stato iniziale, annullando anche i salvataggi automatici di questa sessione.","Si vuelves sin guardar, se restaura el borrador que había al abrir el editor y se descartan los autoguardados de esta sesión.","Wenn du ohne Speichern zurückkehrst, wird der Entwurf vor dem Öffnen des Editors wiederhergestellt. Automatische Speicherungen dieser Sitzung werden rückgängig gemacht."],
+    " Named save slots stay unchanged.":[" Les versions nommées resteront intactes."," Le versioni con nome resteranno invariate."," Las versiones con nombre no cambian."," Benannte Versionen bleiben unverändert."],
+    "Another tab changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.":["Brouillon modifié ailleurs. Rien n’a été écrasé. Téléchargez une copie JSON pour garder vos modifications.","Bozza modificata altrove. Nessun dato sovrascritto. Scarica una copia JSON per conservare le modifiche.","Otra pestaña modificó el borrador. No se sobrescribió nada. Descarga una copia en JSON para conservar tus cambios.","Ein anderer Tab hat den Entwurf geändert. Nichts wurde überschrieben. Lade eine JSON-Kopie herunter, um deine Änderungen zu sichern."],
+    "Could not verify browser storage. Your editor is still open. Download a JSON copy or check storage space and permissions.":["Stockage du navigateur inaccessible. L’éditeur reste ouvert. Téléchargez une copie JSON ou vérifiez l’espace et les autorisations.","Impossibile verificare lo spazio del browser. L’editor resta aperto. Scarica una copia JSON o controlla spazio e autorizzazioni.","No se pudo comprobar el almacenamiento del navegador. El editor sigue abierto. Descarga una copia en JSON o revisa el espacio y los permisos.","Der Browserspeicher konnte nicht geprüft werden. Der Editor bleibt offen. Lade eine JSON-Kopie herunter oder prüfe Speicherplatz und Berechtigungen."],
+    "Open the sample instead of your current menu? (Cancel keeps your menu)":["Ouvrir l’exemple à la place du menu actuel ? Annulez pour garder votre menu.","Aprire l’esempio al posto del menu attuale? Annulla per conservare il menu.","¿Abrir el ejemplo en lugar de tu menú? Pulsa Cancelar para conservarlo.","Die Vorlage statt deines Menüs öffnen? „Abbrechen“ behält dein Menü."],
+    "Check previous save":["Vérifier la sauvegarde précédente","Controlla il salvataggio precedente","Revisar guardado anterior","Vorherige Speicherung prüfen"],
+    "Loading a file. Try again when it finishes.":["Chargement du fichier. Réessayez à la fin.","Caricamento in corso. Riprova al termine.","Se está abriendo un archivo. Vuelve a intentarlo cuando termine.","Eine Datei wird geladen. Versuche es erneut, sobald der Vorgang abgeschlossen ist."],
+    "Another window changed this draft. Nothing was overwritten. Download a JSON copy to keep your edits.":["Brouillon modifié ailleurs. Rien n’a été écrasé. Téléchargez une copie JSON pour garder vos modifications.","Bozza modificata altrove. Nessun dato sovrascritto. Scarica una copia JSON per conservare le modifiche.","Otra ventana modificó el borrador. No se sobrescribió nada. Descarga una copia en JSON para conservar tus cambios.","Ein anderes Fenster hat den Entwurf geändert. Nichts wurde überschrieben. Lade eine JSON-Kopie herunter, um deine Änderungen zu sichern."],
+    "Could not verify device storage. Your editor is still open. Download a JSON copy or check storage space and permissions.":["Stockage de l’appareil inaccessible. L’éditeur reste ouvert. Téléchargez une copie JSON ou vérifiez l’espace et les autorisations.","Impossibile verificare lo spazio sul dispositivo. L’editor resta aperto. Scarica una copia JSON o controlla spazio e autorizzazioni.","No se pudo comprobar el almacenamiento del dispositivo. El editor sigue abierto. Descarga una copia en JSON o revisa el espacio y los permisos.","Der Gerätespeicher konnte nicht geprüft werden. Der Editor bleibt offen. Lade eine JSON-Kopie herunter oder prüfe Speicherplatz und Berechtigungen."],
+    "Bistro & bar":["Bistrot et bar","Bistrot e bar","Bistró y bar","Bistro und Bar"],
+    "Japanese, vertical":["Japonais vertical","Giapponese verticale","Japonés en vertical","Japanisch, vertikal"],
+    "Minimal café":["Café minimaliste","Caffè minimal","Café minimalista","Minimalistisches Café"],
+    "Natural, set meals":["Menus du jour","Menu del giorno","Natural, menús del día","Natürlich, Menüs"],
+    "Izakaya & ramen":["Izakaya et ramen","Izakaya e ramen","Izakaya y ramen","Izakaya und Ramen"],
+    "Fine dining, courses":["Gastronomie","Alta cucina","Alta cocina, por platos","Feine Küche, Menüfolgen"],
+    "Vermilion, dim sum":["Vermillon, dim sum","Vermiglio, dim sum","Bermellón, dim sum","Zinnoberrot, Dim Sum"],
+    "Retro café, pop":["Café rétro","Caffè rétro","Café retro, pop","Retro-Café, Pop"],
+    "Photo menu":["Menu en photos","Menu fotografico","Menú con fotos","Fotomenü"],
+    "Bistronomy":["Bistronomie","Bistronomia","Cocina de bistró","Bistroküche"],
+    "Asian, spice":["Saveurs d’Asie","Sapori asiatici","Asiático, especias","Asiatisch, würzig"],
+    "Yakitori & grill":["Yakitori et grillades","Yakitori e griglia","Yakitori y parrilla","Yakitori und Grill"],
+    "Pastries & sweets":["Pâtisseries","Dolci","Repostería y dulces","Gebäck und Süßes"],
+    "Salon & services":["Salon et services","Salone e servizi","Salón y servicios","Salon und Dienstleistungen"],
+    "Latest update":["Nouveautés","Novità","Última novedad","Neues Update"],
+    "Choose whether to save before going back home":["Choisissez d’enregistrer ou non avant de revenir à l’accueil","Scegli se salvare prima di tornare alla home","Elige si quieres guardar antes de volver al inicio","Vor der Rückkehr zur Startseite: speichern oder verwerfen"],
+    "Keep this edit, go back without saving it, or cancel and stay in the editor.":["Enregistrez, revenez sans enregistrer ou annulez pour continuer la modification.","Salva, torna senza salvare o annulla per continuare a modificare.","Conserva los cambios, vuelve sin guardar o cancela para seguir editando.","Änderungen speichern, ohne Speichern zurückkehren oder abbrechen und weiterarbeiten."],
+    "Open your saved draft using “Resume your menu” on the home page. This update is for the web editor.":["Sur l’accueil, choisissez « Reprendre mon menu » pour retrouver votre brouillon. Pour l’éditeur web uniquement.","Scegli «Riprendi il menu» nella home per riaprire la bozza. Solo per l’editor web.","En el inicio, elige «Retomar mi menú» para abrir tu borrador. Solo en el editor web.","Wähle auf der Startseite „Menü fortsetzen“, um deinen Entwurf zu öffnen. Nur im Web-Editor."],
+    "3 new Pro menus, 3 patterns and 2 frames":["3 nouveaux menus Pro, 3 motifs et 2 cadres","3 nuovi menu Pro, 3 motivi e 2 cornici","3 nuevos menús Pro, 3 motivos y 2 marcos","3 neue Pro-Menüs, 3 Muster und 2 Rahmen"],
+    "Dismiss":["Fermer","Chiudi","Ocultar","Ausblenden"],
+    "Try a menu price change":["Simuler une modification des prix","Simula una modifica dei prezzi","Prueba un ajuste de precio","Preisänderung ausprobieren"],
+    "Preview a bulk price change":["Simuler une modification des prix","Simula una modifica dei prezzi","Vista previa del cambio de varios precios","Vorschau für mehrere Preisänderungen"],
+    "Try the Pro sample":["Découvrir l’exemple Pro","Prova l’esempio Pro","Prueba el ejemplo Pro","Pro-Beispiel ausprobieren"],
+    "Edit dishes and prices, print on A4.":["Modifier les plats et les prix, imprimer en A4.","Modifica piatti e prezzi, stampa in A4.","Edita los platos y sus precios e imprime en A4.","Gerichte und Preise bearbeiten und in A4 drucken."],
+    "Revise all prices or one category, compare and undo.":["Modifier tous les prix ou une catégorie, comparer et annuler.","Aggiorna tutti i prezzi o una categoria, confronta e annulla.","Ajusta todos los precios o los de una categoría. Compara y deshaz los cambios.","Alle Preise oder nur eine Kategorie anpassen, vergleichen und rückgängig machen."],
+    "Back to editor":["Retour à l’éditeur","Torna all’editor","Volver al editor","Zurück zum Editor"],
+    "Add dish photos with the <b>📷</b> button that appears on each item.":["Ajoutez une photo en cliquant sur <b>📷</b> à côté de l’article.","Aggiungi le foto con il pulsante <b>📷</b> di ogni articolo.","Añade fotos de los platos con el botón <b>📷</b> de cada artículo.","Füge Fotos über die Schaltfläche <b>📷</b> am jeweiligen Eintrag hinzu."],
+    "The front cover shows your <b>logo, header photo and name</b>; the back cover a <b>message, address and opening hours</b>, each in its own layout.":["À l’avant : <b>logo, photo et nom</b>. Au dos : <b>message, adresse et horaires</b>.","Sul fronte: <b>logo, foto e nome</b>. Sul retro: <b>messaggio, indirizzo e orari</b>.","La portada muestra <b>el logotipo, la foto de cabecera y el nombre</b>. La contraportada muestra <b>un mensaje, la dirección y el horario</b>. Cada una tiene su propio diseño.","Die Vorderseite zeigt <b>Logo, Titelbild und Namen</b>. Die Rückseite zeigt <b>Hinweis, Adresse und Öffnungszeiten</b>. Beide haben ein eigenes Layout."],
+    "Save items you reuse with the <b>☆</b> on each item, then insert them from a category's <b>📋</b>.":["Ajoutez un article aux favoris avec <b>☆</b>. Insérez-le depuis <b>📋</b> dans la catégorie.","Salva gli articoli da riutilizzare con <b>☆</b> e inseriscili dalla categoria con <b>📋</b>.","Guarda artículos con el botón <b>☆</b> de cada uno e insértalos con <b>📋</b> en una categoría.","Speichere Einträge über <b>☆</b> am Eintrag und füge sie mit <b>📋</b> in einer Kategorie ein."],
+    "Too much content to fit on one page. Use <b>Pg+</b> on a category to move it to page 2, or trim items and descriptions.":["Contenu trop long. Utilisez <b>Pg+</b> pour déplacer une catégorie à la page 2 ou réduisez les descriptions.","Contenuto troppo lungo. Usa <b>Pg+</b> per spostare una categoria a pagina 2 o accorcia le descrizioni.","Hay demasiado contenido para una página. Pulsa <b>Pg+</b> en una categoría para pasarla a la página 2 o recorta los artículos y sus descripciones.","Der Inhalt passt nicht auf eine Seite. Verschiebe eine Kategorie mit <b>Pg+</b> auf Seite 2 oder kürze Einträge und Beschreibungen."],
+    "Text has been shrunk slightly to fit one page. Moving a category to page 2 with <b>Pg+</b> restores the full size.":["Texte réduit pour tenir sur une page. Déplacez une catégorie à la page 2 avec <b>Pg+</b> pour rétablir la taille.","Il testo è stato ridotto per stare in una pagina. Sposta una categoria a pagina 2 con <b>Pg+</b> per ripristinare le dimensioni.","Se ha reducido un poco el texto para que quepa en una página. Pasa una categoría a la página 2 con <b>Pg+</b> para restaurar el tamaño original.","Der Text wurde leicht verkleinert, damit er auf eine Seite passt. Verschiebe eine Kategorie mit <b>Pg+</b> auf Seite 2, um die ursprüngliche Größe wiederherzustellen."],
+    "<b>Click any text on the page</b> and type over it.<br><b>Hover</b> an item or category for add, reorder and delete buttons.<br>Your work saves automatically in this browser.<br>Made a mistake? <b>Ctrl+Z</b> undoes it.":["<b>Cliquez sur un texte pour le modifier.</b> Survolez un article ou une catégorie pour ajouter, déplacer ou supprimer.<br>Enregistrement automatique dans ce navigateur. Pour annuler : <b>Ctrl+Z</b>.","<b>Fai clic sul testo per modificarlo.</b> Passa su un articolo o una categoria per aggiungere, spostare o eliminare.<br>Salvataggio automatico nel browser. Per annullare: <b>Ctrl+Z</b>.","<b>Pulsa cualquier texto de la página</b> para editarlo.<br><b>Pasa el puntero</b> por un artículo o categoría para añadir, mover o borrar.<br>Tu trabajo se guarda automáticamente en este navegador.<br>¿Un error? Usa <b>Ctrl+Z</b>.","<b>Klicke auf den Text auf der Seite</b>, um ihn zu bearbeiten.<br><b>Bewege den Zeiger</b> über einen Eintrag oder eine Kategorie zum Hinzufügen, Verschieben oder Löschen.<br>Dein Entwurf wird automatisch in diesem Browser gespeichert.<br>Mit <b>Strg+Z</b> machst du Änderungen rückgängig."],
+    "<b>Click any text on the page</b> and type over it.<br><b>Hover</b> an item or category for add, reorder and delete buttons.<br>Your work saves automatically on this device.<br>Made a mistake? <b>Ctrl+Z</b> undoes it.":["<b>Touchez le texte pour le modifier.</b> Enregistrement automatique sur cet appareil. Pour annuler : <b>Ctrl+Z</b>.","<b>Tocca il testo per modificarlo.</b> Salvataggio automatico sul dispositivo. Per annullare: <b>Ctrl+Z</b>.","<b>Pulsa cualquier texto de la página</b> para editarlo.<br><b>Pasa el puntero</b> por un artículo o categoría para añadir, mover o borrar.<br>Tu trabajo se guarda automáticamente en este dispositivo.<br>¿Un error? Usa <b>Ctrl+Z</b>.","<b>Klicke auf den Text auf der Seite</b>, um ihn zu bearbeiten.<br><b>Bewege den Zeiger</b> über einen Eintrag oder eine Kategorie zum Hinzufügen, Verschieben oder Löschen.<br>Dein Entwurf wird automatisch auf diesem Gerät gespeichert.<br>Mit <b>Strg+Z</b> machst du Änderungen rückgängig."]
+};
   window.T=function(ja,en){
     const locale=window.MENUFITS_LANG;
     if(locale==='ja')return ja;
-    if(locale!=='fr' && locale!=='it')return en;
-    const i=locale==='fr'?0:1;
+    if(!['fr','it','es','de'].includes(locale))return en;
+    const i=['fr','it','es','de'].indexOf(locale);
     if(Object.hasOwn(editorStrings,en))return editorStrings[en][i];
     if(typeof en==='string'){
       const count=/^(Shop profiles|Save slots)… \((\d+)\)$/.exec(en);
-      if(count)return (count[1]==='Shop profiles'?['Boutiques','Negozi']:['Versions','Versioni'])[i]+' ('+count[2]+')';
+      if(count)return (count[1]==='Shop profiles'?['Boutiques','Negozi','Locales','Betriebe']:['Versions','Versioni','Versiones','Versionen'])[i]+' ('+count[2]+')';
     }
     return en;
   };
@@ -1866,19 +1866,24 @@ body.proofing .latest-update{display:none}
 #localePreview{padding:6px 12px;font:12px/1.45 system-ui,sans-serif;color:#504634;background:#fff9eb;border-bottom:1px solid #dfd8c9}
 #localePreview[hidden],.ttool[hidden]{display:none}
 @media print{#localePreview{display:none!important}}
-:is(html[lang="fr"],html[lang="it"]) :is(.side .btn,.quickBar button,#quickMenu button,#menuExit button){white-space:normal;overflow-wrap:anywhere;line-height:1.4}
-:is(html[lang="fr"],html[lang="it"]) #quickMenu header{flex-wrap:wrap}
-:is(html[lang="fr"],html[lang="it"]) #quickMenu header strong{margin-right:auto}
-:is(html[lang="fr"],html[lang="it"]) .quickBar button{flex:0 1 auto}
-@media(max-width:400px){:is(html[lang="fr"],html[lang="it"]) .quickBar span{display:none}}
-@media(max-width:365px){.mfLanguage{gap:4px;font-size:12px}}
+:is(html[lang="fr"],html[lang="it"],html[lang="es"],html[lang="de"]) :is(.side .btn,.quickBar button,#quickMenu button,#menuExit button){white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+:is(html[lang="fr"],html[lang="it"],html[lang="es"],html[lang="de"]) #quickMenu header{flex-wrap:wrap}
+:is(html[lang="fr"],html[lang="it"],html[lang="es"],html[lang="de"]) #quickMenu header strong{margin-right:auto}
+:is(html[lang="fr"],html[lang="it"],html[lang="es"],html[lang="de"]) .quickBar button{flex:0 1 auto}
+@media(max-width:400px){:is(html[lang="fr"],html[lang="it"],html[lang="es"],html[lang="de"]) .quickBar span{display:none}}
+@media(max-width:365px){
+  .mfLanguage{gap:4px;font-size:12px}
+  :is(html[lang="es"],html[lang="de"]) #quickMenu header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  :is(html[lang="es"],html[lang="de"]) #quickMenu header strong{margin:0}
+  :is(html[lang="es"],html[lang="de"]) #quickMenu header button{padding-inline:8px}
+}
 
 @media(max-width:600px){.proofBar .mfLanguage{gap:4px;font-size:12px}.proofBar .mfLanguage select{padding-inline:5px}}
 @media(max-width:360px){.proofBar .mfLanguage svg{display:none}}
 </style>
 <script data-language-preview>
 /* Keep language previews off search results; the JA/EN canonical pages stay indexable. */
-if (['fr','it'].includes(new URLSearchParams(location.search).get('lang'))) {
+if (['fr','it','es','de'].includes(new URLSearchParams(location.search).get('lang'))) {
   const robots=document.querySelector('meta[name="robots"]')||document.createElement('meta');
   robots.name='robots';
   robots.content='noindex,follow';
@@ -1898,7 +1903,7 @@ if (['fr','it'].includes(new URLSearchParams(location.search).get('lang'))) {
       <a href="articles.html">読みもの</a>
       <a class="opt" href="templates.html">テンプレート</a>
       <a class="opt" href="pro.html">料金</a>
-      <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option></select></label>
+      <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option><option value="es" lang="es">Español · β</option><option value="de" lang="de">Deutsch · β</option></select></label>
     </nav>
   </header>
   <main id="lp-content" tabindex="-1">
@@ -2361,7 +2366,7 @@ if (['fr','it'].includes(new URLSearchParams(location.search).get('lang'))) {
   <div class="menuCanvas">
     <div class="proofBar">
       <button id="homeMenu" type="button" aria-haspopup="dialog" aria-controls="menuExit" title="トップに戻る" data-en-title="Back to home" data-en="Home">トップ</button>
-      <label class="mfLanguage" for="editorLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="editorLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option></select></label>
+      <label class="mfLanguage" for="editorLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="editorLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français · β</option><option value="it" lang="it">Italiano · β</option><option value="es" lang="es">Español · β</option><option value="de" lang="de">Deutsch · β</option></select></label>
       <div class="paperInfo">
         <svg width="17" height="21" viewBox="0 0 17 21" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 1h10l5 5v14H1zM11 1v5h5M4 10h9M4 14h6"/></svg>
         <span id="paperCount"></span>
@@ -2478,10 +2483,10 @@ function applyStaticLang(){
     select.previousElementSibling.textContent=T('言語','Language');
   }
   const hint=$('#localePreview');
-  hint.textContent=({"fr":"Aperçu en français · Certaines rubriques restent en anglais. Le contenu du menu ne sera pas traduit.","it":"Anteprima italiana · Alcune sezioni restano in inglese. Il contenuto del menu non viene tradotto."})[window.MENUFITS_LANG] || '';
+  hint.textContent=({"fr":"Aperçu en français · Certaines rubriques restent en anglais. Le contenu du menu ne sera pas traduit.","it":"Anteprima italiana · Alcune sezioni restano in inglese. Il contenuto del menu non viene tradotto.","es":"Vista previa en español · Algunas secciones siguen en inglés. Tus textos no se traducen.","de":"Deutsche Vorschau · Einige Bereiche bleiben auf Englisch. Deine Texte werden nicht übersetzt."})[window.MENUFITS_LANG] || '';
   hint.hidden=!hint.textContent;
   if(!EN){document.title=japaneseTitle;return;}
-  document.title=({fr:'MenuFits — Éditeur de menus et de tarifs',it:'MenuFits — Editor di menu e listini'})[window.MENUFITS_LANG] || 'MenuFits — Japanese & bilingual menu maker | Koko Kikaku';
+  document.title=({fr:'MenuFits — Éditeur de menus et de tarifs',it:'MenuFits — Editor di menu e listini',"es":"MenuFits · Editor de menús y tarifas","de":"MenuFits · Editor für Menüs und Preislisten"})[window.MENUFITS_LANG] || 'MenuFits — Japanese & bilingual menu maker | Koko Kikaku';
   const metaEn = 'MenuFits by Koko Kikaku is a menu maker for sushi bars, ramen shops and izakayas. Create one menu and an A4 PDF for free, with Japanese typefaces and English. No sign-up; menu data stays in your browser.';
   ['description','twitter:description'].forEach(name=>{ const m=document.querySelector('meta[name="'+name+'"]'); if(m) m.content=metaEn; });
   ['og:title','og:description'].forEach(name=>{ const m=document.querySelector('meta[property="'+name+'"]'); if(m) m.content=name==='og:title'?document.title:metaEn; });
@@ -3710,7 +3715,7 @@ stage.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.isContentEdit
       const control=add('input',parent);
       control.type='text'; control.autocomplete='off';
       control.setAttribute('aria-label',label);
-      control.placeholder=path.startsWith('categories.') && ['fr','it'].includes(window.MENUFITS_LANG) ? (path.endsWith('.price') ? T('価格','Price') : T('品名','Item name')) : label;
+      control.placeholder=path.startsWith('categories.') && ['fr','it','es','de'].includes(window.MENUFITS_LANG) ? (path.endsWith('.price') ? T('価格','Price') : T('品名','Item name')) : label;
       control.value=plain(get(path));
       fields.push({control,path,initial:control.value});
     };
@@ -5051,7 +5056,7 @@ function showApp(entry='direct'){
   if(!menuEditorOpened){
     menuEditorOpened=true;
     const source=['landing','design','sample_link','design_link','app_link','english_entry','saved_menu'].includes(entry)?entry:'direct';
-    try{ trackEvent('menu_editor_open',{entry:source,ui_lang:EN?(['fr','it'].includes(window.MENUFITS_LANG)?window.MENUFITS_LANG:'en'):'ja'}); }catch(e){}
+    try{ trackEvent('menu_editor_open',{entry:source,ui_lang:EN?(['fr','it','es','de'].includes(window.MENUFITS_LANG)?window.MENUFITS_LANG:'en'):'ja'}); }catch(e){}
   }
 }
 function showLP(){
@@ -5147,7 +5152,7 @@ function finishMenuExit(keep){
   clearTimeout(histTimer);
   menuExit.close();
   if(typeof window.menuHomeAfterExit==='function') return window.menuHomeAfterExit();
-  if(EN) return location.replace(['fr','it'].includes(window.MENUFITS_LANG)?'en/?lang='+window.MENUFITS_LANG:'en/');
+  if(EN) return location.replace(['fr','it','es','de'].includes(window.MENUFITS_LANG)?'en/?lang='+window.MENUFITS_LANG:'en/');
   window.scrollTo(0,0);
   history.replaceState(null,'','#home');
   location.reload();
@@ -5187,7 +5192,7 @@ function applyDeepLink(){
 const H=(location.hash||'').replace('#','');
 const HD=H.slice(0,2)==='d-' ? H.slice(2) : '';
 if(H==='home'){
-  if(EN) location.replace(['fr','it'].includes(window.MENUFITS_LANG)?'en/?lang='+window.MENUFITS_LANG:'en/');
+  if(EN) location.replace(['fr','it','es','de'].includes(window.MENUFITS_LANG)?'en/?lang='+window.MENUFITS_LANG:'en/');
   else if(document.body.classList.contains('app-mode')) showLP();
   return;
 }
@@ -5239,7 +5244,7 @@ undoStack.length=0; redoStack.length=0; histBase=JSON.stringify(state); syncHist
 const languageInput=$('#editorLanguage');
 languageInput.onchange=()=>{
   const value=languageInput.value;
-  if(!['ja','en','fr','it'].includes(value) || value===window.MENUFITS_LANG) return;
+  if(!['ja','en','fr','it','es','de'].includes(value) || value===window.MENUFITS_LANG) return;
   const status=$('#menuSave');
   const priorStatus=[['端末に保存済み','Saved locally'],['保存待ち','Pending'],['未保存','Unsaved'],['以前の保存を確認','Check previous save'],['別タブで更新・未保存','Changed elsewhere · not saved']].find(pair=>status.textContent===T(...pair));
   hideTT(); hideFieldTool(); selectBlk(null);
@@ -5281,7 +5286,7 @@ $('#homeLanguage').onchange=event=>{
     try{localStorage.setItem('menufitsLang','en');}catch{}
     location.assign('en/');
   }
-  else if(value==='fr'||value==='it')location.assign('en/?lang='+value);
+  else if(['fr','it','es','de'].includes(value))location.assign('en/?lang='+value);
 };
 setTimeout(fit,600);
 </script>
