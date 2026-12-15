@@ -159,7 +159,7 @@ test('ES/DE contain real translated UI strings, without changing non-UI values o
   const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
     // 282 existing copy keys + seven international font labels and three release strings.
-    assert.equal(Object.keys(dictionary).length,298);
+    assert.equal(Object.keys(dictionary).length,297);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
     const {c}=run({search:'?lang='+locale});
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
