@@ -1344,10 +1344,15 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 }
 @media print{a.koko-brand{display:none!important}}
 .latest-update{--news:#81451c;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
+.latest-update[hidden]{display:none}
+.latest-update{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.latest-update details{min-width:0}
+.latest-update .update-dismiss{margin:4px 6px 4px 0;min-width:44px;min-height:44px;padding:0 8px;border:1px solid #81451c55;border-radius:5px;background:#fff;color:#733d18;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.latest-update .update-dismiss:focus-visible{outline:3px solid var(--news);outline-offset:2px}
 .latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
 .latest-update summary::-webkit-details-marker{display:none}
 .latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
-.latest-update[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
+.latest-update details[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
 .latest-update summary:focus-visible{outline:3px solid var(--news);outline-offset:2px}
 .latest-update summary span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#505663}
 .latest-update summary b{background:var(--news);color:white;font-size:12px;padding:2px 7px;border-radius:4px}
@@ -1424,10 +1429,13 @@ body.proofing .latest-update{display:none}
       <button class="lpbtn primary lpstart" data-sample="cafe">サンプルから始める</button>
       <button class="lpbtn lpstart" data-sample="blank">白紙から作る</button>
     </div>
-    <details class="latest-update">
+    <section class="latest-update" aria-label="最新の更新" hidden>
+      <details>
       <summary><span><b>最新の更新</b><time datetime="2026-12-15">2026年12月15日</time></span><strong>Web版のProに11テーマ×3種のデザイン素材を追加</strong></summary>
       <div class="update-info"><div>各ページの「＋ 素材」から、ボタン風ラベル・フレーム・ステッカーをメニューに配置できます。</div><div>配置した素材はメニューと一緒に保存でき、印刷やPDFにも反映されます。Android版と料金に変更はありません。</div><a href="releases.html#2026-12-15" target="_blank" rel="noopener">更新履歴を見る</a></div>
-    </details>
+      </details>
+      <button type="button" class="update-dismiss">閉じる</button>
+    </section>
         <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
   </section>
   <section class="lpsec">
@@ -1828,7 +1836,7 @@ body.proofing .latest-update{display:none}
       <a href="guide.html" data-en-href="en/#how" data-en="How it works">使い方ガイド</a>
       <a href="pro.html" data-en-href="en/#pricing" data-en="Pricing">料金・Pro</a>
       <a href="faq.html" data-en-href="en/#faq" data-en="FAQ">よくある質問</a>
-      <a href="releases.html" data-en-hide>更新履歴</a>
+      <a href="releases.html" data-en="Release notes (Japanese)">更新履歴</a>
       <a href="privacy.html" data-en-href="en/privacy.html" data-en="Privacy">プライバシー・免責</a>
       <a href="en/terms.html" hidden data-en-show>Terms &amp; refunds</a>
       <a href="tokushoho.html" data-en-hide>特定商取引法に基づく表記</a>
@@ -4723,28 +4731,63 @@ setTimeout(fit,600);
 })();
 </script>
 <script>
-{
-  const update=document.querySelector('.latest-update');
-  const copy=update.cloneNode(true);
-  if(document.documentElement.lang==='en'){
-    const summary=copy.querySelector('summary');
-    summary.querySelector('b').textContent='Latest update';
-    summary.querySelector('time').textContent='15 Dec 2026';
-    summary.querySelector('strong').textContent='Web Pro: 3 design assets for each of 11 themes';
-    copy.querySelector('.update-info div').textContent='Use the design asset button on any page to add a button-style label, frame or sticker to your menu.';
-    copy.querySelector('.update-info div+div').textContent='Design assets are saved with your menu and appear in print and PDF. No change to the Android app or pricing.';
-    copy.querySelector('a')?.remove();
-    update.replaceWith(copy.cloneNode(true));
+(function initReleaseNotice(){
+  const landing = document.querySelector('.latest-update');
+  const outlet = document.getElementById('editorUpdate');
+  if (!landing || !outlet) return;
+
+  // The dated announcement in the landing markup is the single version source.
+  const version = landing.querySelector('time').dateTime;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(version)) return;
+  landing.querySelector('a').setAttribute('href', 'releases.html#' + version);
+  const key = 'menufits.releaseNotice.' + version;
+  const storageNames = ['localStorage', 'sessionStorage'];
+  for (const name of storageNames) {
+    try { if (window[name].getItem(key) === 'seen') return; } catch {}
   }
-  document.getElementById('editorUpdate').replaceWith(copy);
-  document.querySelectorAll('.latest-update').forEach(panel=>{
-    panel.addEventListener('keydown',event=>{
-      if(event.key==='Escape' && panel.open){
-        event.stopPropagation(); panel.open=false; panel.querySelector('summary').focus();
-      }
+
+  const english = document.documentElement.lang === 'en';
+  if (english) {
+    landing.setAttribute('aria-label', 'Latest update');
+    const summary = landing.querySelector('summary');
+    summary.querySelector('b').textContent = 'Latest update';
+    summary.querySelector('time').textContent = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(version));
+    summary.querySelector('strong').textContent = 'Web Pro: 3 design assets for each of 11 themes';
+    landing.querySelector('.update-info div').textContent = 'Use “＋ Assets” on any page to add a button-style label, frame or sticker to your menu.';
+    landing.querySelector('.update-info div+div').textContent = 'Design assets are saved with your menu and appear in print and PDF. No change to the Android app or pricing.';
+    landing.querySelector('a').textContent = 'Release notes (Japanese)';
+    landing.querySelector('.update-dismiss').textContent = 'Dismiss';
+  }
+
+  // Without writable storage, keep the permanent history instead of nagging.
+  let remembered = false;
+  for (const name of storageNames) {
+    try {
+      window[name].setItem(key, 'seen');
+      if (window[name].getItem(key) === 'seen') { remembered = true; break; }
+    } catch {}
+  }
+  if (!remembered) return;
+
+  const editor = landing.cloneNode(true);
+  outlet.replaceWith(editor);
+  function dismiss(panel) {
+    const hadFocus = panel.contains(document.activeElement);
+    landing.hidden = editor.hidden = true;
+    if (hadFocus) document.querySelector(panel === editor ? '#quickOpen' : '.lpstart').focus();
+  }
+
+  [landing, editor].forEach(panel => {
+    panel.querySelector('.update-dismiss').addEventListener('click', () => dismiss(panel));
+    panel.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.stopPropagation();
+      dismiss(panel);
     });
+    panel.hidden = false;
   });
-}
+
+})();
 </script>
 </body>
 </html>
