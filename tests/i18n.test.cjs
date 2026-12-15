@@ -158,8 +158,8 @@ test('only preview query URLs are marked noindex; neither preview has a stand-in
 test('ES/DE contain real translated UI strings, without changing non-UI values or expanding billing',()=>{
   const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
-    // 279 existing copy keys + 3 new keys for the December 15 wording announcement.
-    assert.equal(Object.keys(dictionary).length,282);
+    // 282 existing copy keys + seven international font labels and three release strings.
+    assert.equal(Object.keys(dictionary).length,292);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
     const {c}=run({search:'?lang='+locale});
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');

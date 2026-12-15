@@ -32,21 +32,22 @@ test('narrow layouts retain separate links to updates, not optional navigation i
 const historyScript=read('release-history.js');
 const languages=['ja','en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
 
-test('the current three recent releases carry complete and genuine text in every language',()=>{
+test('the current four recent releases carry complete and genuine text in every language',()=>{
   const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
   assert.deepEqual(Object.keys(rows),languages.slice(1));
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   const englishTitle=english.match(/<strong>([^<]+)<\/strong>/)[1];
-  assert.equal(rows.en[12],englishTitle);
+  assert.equal(rows.en[22],englishTitle);
   for(const [i,key] of Object.keys(banners).entries()){
-    assert.equal(rows[key][12],banners[key][8],key);
-    assert.equal(rows[key][12],editor[englishTitle][i],key);
+    assert.equal(rows[key][22],banners[key][8],key);
+    assert.equal(rows[key][22],editor[englishTitle][i],key);
   }
-  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,3);
+  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,4);
   for(const [_,id] of recent)assert.ok(historyScript.includes("['"+id+"',"),id);
   for(const [key,words] of Object.entries(rows)){
-    assert.equal(words.length,22,key);
+    assert.equal(words.length,26,key);
+    assert.match(words[23],/10/);
     assert.ok(words.every(w=>typeof w==='string'&&w.trim()),key);
     assert.match(words[13],/56/);
     assert.ok(words[13].includes('Café')&&words[13].includes('Coffee'));
