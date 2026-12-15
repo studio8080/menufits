@@ -3485,7 +3485,13 @@ function set(p,v){ const ks=p.split('.'), last=ks.pop(); ks.reduce((o,k)=>o[k],s
 
 /* ---------------- dom helpers ---------------- */
 function el(tag,cls,txt){ const n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n; }
-function plain(html){ const d=document.createElement('div'); d.innerHTML=html||''; return d.textContent; }
+// Parse imported/stored rich text only inside inert template content.
+function parseMenuRichText(value){
+  const template=document.createElement('template');
+  template.innerHTML=typeof value==='string'?value:'';
+  return template;
+}
+function plain(html){ return parseMenuRichText(html).content.textContent; }
 // plain() の戻り値は「タグを剥がしたテキスト」だが、元が &lt;img&gt; のように
 // エスケープされていると `<img ...>` という**文字列**になる。これをそのまま
 // HTML文字列に連結すると、もう一度タグとして解釈されてしまう（二重デコード）。
@@ -3495,39 +3501,35 @@ function escHTML(s){
     c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function sanitizeHTML(html){
-  const d=document.createElement('div'); d.innerHTML=html||'';
-  (function walk(node){
-    [...node.childNodes].forEach(ch=>{
-      if(ch.nodeType===3) return;
-      if(ch.nodeType!==1){ ch.remove(); return; }
-      walk(ch);
-      const tag=ch.tagName;
-      if(tag==='BR'){ ch.replaceWith(document.createTextNode(' ')); return; }
-      if(tag==='B'||tag==='STRONG'){
-        const b=document.createElement('b'); while(ch.firstChild) b.appendChild(ch.firstChild); ch.replaceWith(b); return;
+  const input=parseMenuRichText(html);
+  const output=document.createElement('template');
+  const htmlNs='http://www.w3.org/1999/xhtml';
+  function copy(source,target){
+    for(const node of source.childNodes){
+      if(node.nodeType===3){ target.appendChild(document.createTextNode(node.data)); continue; }
+      if(node.nodeType!==1 || node.namespaceURI!==htmlNs) continue;
+      const tag=node.localName;
+      if(tag==='br'){ target.appendChild(document.createTextNode(' ')); continue; }
+      if(['script','style','template','noscript','iframe','object','embed'].includes(tag)) continue;
+      let child=target;
+      if(tag==='b'||tag==='strong'||tag==='u'){
+        child=document.createElement(tag==='u'?'u':'b');
+      }else if(tag==='span'||tag==='font'){
+        const st=node.getAttribute('style')||'';
+        const color=(st.match(/(?:^|;)\s*color:\s*([^;]+)/i)||[])[1]||(tag==='font'?node.getAttribute('color'):'');
+        const background=(st.match(/(?:^|;)\s*background(?:-color)?:\s*([^;]+)/i)||[])[1];
+        const span=document.createElement('span');
+        if(color && CSS.supports('color',color.trim())) span.style.setProperty('color',color.trim());
+        if(background && !/^\s*transparent\s*$/i.test(background) && CSS.supports('color',background.trim()))
+          span.style.setProperty('background-color',background.trim());
+        if(span.style.length) child=span;
       }
-      if(tag==='U'){
-        const u=document.createElement('u'); while(ch.firstChild) u.appendChild(ch.firstChild); ch.replaceWith(u); return;
-      }
-      if(tag==='SPAN'||tag==='FONT'){
-        const st=ch.getAttribute('style')||'';
-        let col=(st.match(/(?:^|;)\s*color:\s*([^;]+)/i)||[])[1];
-        if(!col && tag==='FONT') col=ch.getAttribute('color');
-        let bg=(st.match(/background(?:-color)?:\s*([^;]+)/i)||[])[1];
-        if(bg && /^transparent$/i.test(bg.trim())) bg='';
-        let css='';
-        if(col) css+='color:'+col.trim()+';';
-        if(bg) css+='background-color:'+bg.trim()+';';
-        if(css){ const sp=document.createElement('span'); sp.setAttribute('style',css);
-          while(ch.firstChild) sp.appendChild(ch.firstChild); ch.replaceWith(sp); }
-        else { ch.replaceWith(...ch.childNodes); }
-        return;
-      }
-      ch.replaceWith(...ch.childNodes);
-    });
-  })(d);
-  d.querySelectorAll('b,u,span').forEach(e2=>{ if(!e2.textContent.trim()) e2.remove(); });
-  return d.innerHTML.replace(/\u00a0/g,' ').replace(/^\s+|\s+$/g,'');
+      copy(node,child);
+      if(child!==target && child.textContent.trim()) target.appendChild(child);
+    }
+  }
+  copy(input.content,output.content);
+  return output.innerHTML.replace(/\u00a0/g,' ').trim();
 }
 function ed(path,cls,ph,tag,ovKey){
   const n=el(tag||'div',cls);
