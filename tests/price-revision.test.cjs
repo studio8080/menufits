@@ -55,6 +55,7 @@ function transactionFixture({stored,failWrite,failRead=false,failRemove=false}={
       setItem(key,value){writes++;if(failWrite?.(key,value,writes))throw Error('Quota blocked');store.set(key,String(value));},
       removeItem(key){if(failRemove)throw Error('Remove blocked');store.delete(key);}
     }});
+  vm.runInContext(html.slice(html.indexOf('function readMenu()'),html.indexOf('// Load the saved draft')),runtime);
   vm.runInContext(html.slice(html.indexOf('const PRICE_BACKUP_KEY='),html.indexOf("$('#priceRevisionBtn').onclick=")),runtime);
   return {runtime,store,backupKey,previous,messages,node,apply(){vm.runInContext('openPriceRevision()',runtime);node('#revisionApply').onclick();},
     run:source=>vm.runInContext(source,runtime),setFailure(fn){failWrite=fn;}};
