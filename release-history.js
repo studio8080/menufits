@@ -1,4 +1,4 @@
-/* Translations are editorial copy for the three newest entries, keyed by stable release ID. */
+/* Translations are editorial copy for the four newest entries, keyed by stable release ID. */
 (() => {
   'use strict';
   const copy={
@@ -24,7 +24,11 @@
     "New menu and price-list samples",
     "|Seven industry samples|: yakitori, pastries and ramen menus, plus price lists for hair salons, shoe repair, photo studios and art classes. You can edit them in free designs and export to A4 PDF.",
     "SUMIBI, SORBET and ATELIER were added to MenuFits Pro on the web. The samples open in Japanese and English. The Android app and prices did not change.",
-    "Added |How to show prices on a food menu (Japanese)| and |How to create a service price list (Japanese)| to the guides."
+    "Added |How to show prices on a food menu (Japanese)| and |How to create a service price list (Japanese)| to the guides.",
+    "10 new international typefaces",
+    "In the web editor, choose from 10 free international typefaces for the main text and second line.",
+    "Use Latin Extended, Greek, Cyrillic, Japanese, Korean, Simplified or Traditional Chinese, Arabic, Devanagari and Thai. Check Preview before printing.",
+    "Some rare characters and variants depend on the fonts available on your device. Check the PDF, including the prices, when mixing scripts. Changing the font does not translate your text."
   ],
   "fr": [
     "Notes de version",
@@ -48,7 +52,11 @@
     "Nouveaux modèles de menus et de tarifs",
     "|Sept modèles par activité| : menus de yakitori, pâtisserie et ramen, et tarifs pour salon de coiffure, cordonnerie, studio photo et cours d’art. Vous pouvez les modifier avec les styles gratuits, puis les exporter en PDF A4.",
     "SUMIBI, SORBET et ATELIER ont été ajoutés à MenuFits Pro sur le web. Les modèles s’ouvrent en japonais et en anglais. L’application Android et les prix n’ont pas changé.",
-    "Deux guides ont été ajoutés : |Afficher les prix sur un menu (japonais)| et |Créer une liste de tarifs pour des services (japonais)|."
+    "Deux guides ont été ajoutés : |Afficher les prix sur un menu (japonais)| et |Créer une liste de tarifs pour des services (japonais)|.",
+    "10 nouvelles polices internationales",
+    "Dans l’éditeur web, choisissez parmi 10 polices internationales gratuites pour le texte principal et la deuxième ligne.",
+    "Polices pour le latin étendu, le grec, le cyrillique, le japonais, le coréen, le chinois simplifié et traditionnel, l’arabe, le devanagari et le thaï. Vérifiez l’aperçu avant d’imprimer.",
+    "Pour certains caractères rares, la police dépend de votre appareil. Vérifiez le PDF, prix compris, si vous combinez plusieurs écritures. Changer de police ne traduit pas votre texte."
   ],
   "it": [
     "Note di rilascio",
@@ -72,7 +80,11 @@
     "Nuovi modelli di menu e listini",
     "|Sette modelli per attività|: menu per yakitori, pasticceria e ramen, e listini per parrucchieri, calzolai, studi fotografici e corsi d’arte. Puoi modificarli con gli stili gratuiti ed esportarli in PDF A4.",
     "SUMIBI, SORBET e ATELIER sono stati aggiunti a MenuFits Pro sul web. I modelli si aprono in giapponese e in inglese. L’app Android e i prezzi non sono cambiati.",
-    "Nuove guide: |Come indicare i prezzi di un menu (giapponese)| e |Come creare un listino per servizi (giapponese)|."
+    "Nuove guide: |Come indicare i prezzi di un menu (giapponese)| e |Come creare un listino per servizi (giapponese)|.",
+    "10 nuovi caratteri internazionali",
+    "Nell’editor web puoi scegliere 10 caratteri internazionali gratuiti per il testo principale e la seconda riga.",
+    "Latino esteso, greco, cirillico, giapponese, coreano, cinese semplificato e tradizionale, arabo, devanagari e thailandese. Controlla l’anteprima prima di stampare.",
+    "Alcuni caratteri rari e varianti dipendono dalle risorse del dispositivo. Se usi più scritture, controlla anche i prezzi nel PDF. Cambiare carattere non traduce il testo."
   ],
   "es": [
     "Notas de la versión",
@@ -96,7 +108,11 @@
     "Nuevos modelos de menús y tarifas",
     "|Siete modelos por sector|: menús de yakitori, pastelería y ramen, y tarifas para peluquerías, reparación de calzado, estudios fotográficos y clases de arte. Puedes editarlos con diseños gratuitos y exportarlos en PDF A4.",
     "SUMIBI, SORBET y ATELIER se añadieron a MenuFits Pro en la web. Los modelos se abren en japonés e inglés. La aplicación Android y los precios no cambiaron.",
-    "Añadimos dos guías: |Cómo mostrar precios en un menú (japonés)| y |Cómo crear una lista de tarifas de servicios (japonés)|."
+    "Añadimos dos guías: |Cómo mostrar precios en un menú (japonés)| y |Cómo crear una lista de tarifas de servicios (japonés)|.",
+    "10 nuevas fuentes internacionales",
+    "En el editor web puedes elegir 10 fuentes internacionales gratis para el texto principal y la segunda línea.",
+    "Fuentes para latín extendido, griego, cirílico, japonés, coreano, chino simplificado y tradicional, árabe, devanagari y tailandés. Revisa la vista previa antes de imprimir.",
+    "Algunos caracteres raros dependen de las fuentes de tu dispositivo. Revisa el PDF y los precios si combinas escrituras. Cambiar la fuente no traduce el texto."
   ],
   "de": [
     "Versionshinweise",
@@ -120,7 +136,11 @@
     "Neue Vorlagen für Menüs und Preislisten",
     "|Sieben Branchenvorlagen|: Menüs für Yakitori, Konditoreien und Ramen sowie Preislisten für Friseursalons, Schuhreparaturen, Fotostudios und Kunstkurse. Du kannst sie mit kostenlosen Designs bearbeiten und als A4-PDF ausgeben.",
     "SUMIBI, SORBET und ATELIER wurden zu MenuFits Pro im Web hinzugefügt. Die Vorlagen lassen sich auf Japanisch und Englisch öffnen. Die Android-App und die Preise blieben unverändert.",
-    "Zwei neue Anleitungen: |Preise auf einer Speisekarte angeben (Japanisch)| und |Eine Preisliste für Dienstleistungen erstellen (Japanisch)|."
+    "Zwei neue Anleitungen: |Preise auf einer Speisekarte angeben (Japanisch)| und |Eine Preisliste für Dienstleistungen erstellen (Japanisch)|.",
+    "10 neue internationale Schriften",
+    "Im Web-Editor stehen 10 kostenlose internationale Schriften für Haupttext und zweite Zeile zur Wahl.",
+    "Für erweitertes Latein, Griechisch, Kyrillisch, Japanisch, Koreanisch, vereinfachtes und traditionelles Chinesisch, Arabisch, Devanagari und Thai. Prüfe vor dem Drucken die Vorschau.",
+    "Seltene Zeichen und Varianten hängen von den verfügbaren Schriften auf deinem Gerät ab. Prüfe bei gemischten Schriftsystemen das PDF einschließlich der Preise. Die Schriftauswahl übersetzt deine Texte nicht."
   ],
   "pt-BR": [
     "Notas da versão",
@@ -144,7 +164,11 @@
     "Novos modelos de cardápios e tabelas de preços",
     "|Sete modelos por atividade|: cardápios de yakitori, confeitaria e lámen, além de tabelas de preços para salões de cabeleireiro, sapatarias, estúdios de fotografia e cursos de arte. Você pode editar com estilos gratuitos e exportar em PDF A4.",
     "SUMIBI, SORBET e ATELIER foram adicionados ao MenuFits Pro na web. Os modelos abrem em japonês e inglês. O aplicativo Android e os preços não mudaram.",
-    "Novos guias: |Como exibir preços no cardápio (em japonês)| e |Como criar uma tabela de preços de serviços (em japonês)|."
+    "Novos guias: |Como exibir preços no cardápio (em japonês)| e |Como criar uma tabela de preços de serviços (em japonês)|.",
+    "10 novas fontes internacionais",
+    "No editor web, escolha entre 10 fontes internacionais gratuitas para o texto principal e a segunda linha.",
+    "Para latim estendido, grego, cirílico, japonês, coreano, chinês simplificado e tradicional, árabe, devanágari e tailandês. Confira a prévia antes de imprimir.",
+    "Alguns caracteres raros e variantes dependem das fontes disponíveis no seu dispositivo. Se misturar escritas, confira o PDF, incluindo os preços. Trocar a fonte não traduz o texto."
   ],
   "ko": [
     "업데이트 내역",
@@ -168,7 +192,11 @@
     "메뉴판과 요금표 예시 추가",
     "|업종별 예시 7종|을 추가했습니다. 야키토리·디저트·라멘 메뉴판과 미용실·신발 수선점·사진관·미술 교실 요금표입니다. 무료 디자인으로도 편집한 뒤 A4 PDF로 내보낼 수 있습니다.",
     "웹의 MenuFits Pro에 SUMIBI·SORBET·ATELIER를 추가했습니다. 예시는 일본어와 영어로 열 수 있습니다. Android 앱과 가격은 그대로입니다.",
-    "|음식 메뉴에 가격을 표기하는 법 (일본어)|과 |서비스 요금표 만드는 법 (일본어)|을 읽을거리에 추가했습니다."
+    "|음식 메뉴에 가격을 표기하는 법 (일본어)|과 |서비스 요금표 만드는 법 (일본어)|을 읽을거리에 추가했습니다.",
+    "다국어 글꼴 10종 추가",
+    "웹 편집기에서 본문과 보조 줄에 쓸 다국어 글꼴 10종을 무료로 선택할 수 있습니다.",
+    "확장 라틴 문자, 그리스 문자, 키릴 문자, 일본어, 한국어, 중국어 간체·번체, 아랍 문자, 데바나가리 문자, 태국 문자를 지원합니다. 인쇄 전에 미리 보기를 확인하세요.",
+    "드문 글자와 이체자는 기기에 설치된 글꼴에 따라 다릅니다. 여러 문자를 섞어 쓸 때는 가격도 함께 PDF에서 확인하세요. 글꼴을 바꿔도 원문은 번역되지 않습니다."
   ],
   "zh-Hans": [
     "更新日志",
@@ -192,7 +220,11 @@
     "新增菜单和价目表模板",
     "新增|七种行业模板|：日式烤鸡串、甜点和拉面菜单，以及美发店、鞋履修理、摄影工作室和美术课程价目表。可使用免费设计编辑，并导出 A4 PDF。",
     "网页版 MenuFits Pro 新增 SUMIBI、SORBET 和 ATELIER，模板可用日语或英语打开。Android 应用和价格没有变化。",
-    "新增两篇指南：|如何在菜单上标价（日文）|、|如何制作服务价目表（日文）|。"
+    "新增两篇指南：|如何在菜单上标价（日文）|、|如何制作服务价目表（日文）|。",
+    "新增 10 款国际字体",
+    "在网页版编辑器中，正文和第二行均可免费选择 10 款国际字体。",
+    "支持扩展拉丁字母、希腊字母、西里尔字母、日文、韩文、简繁中文、阿拉伯文、天城文和泰文。打印前请先预览。",
+    "部分生僻字与异体字需使用设备上的字体。混排时请检查 PDF，包括价格。更换字体不会翻译文字。"
   ],
   "zh-Hant": [
     "更新紀錄",
@@ -216,7 +248,11 @@
     "新增菜單與價目表範本",
     "新增|七種產業範本|：日式烤雞串、甜點和拉麵菜單，以及美髮店、修鞋店、攝影工作室和美術教室價目表。可用免費設計編輯並匯出 A4 PDF。",
     "網頁版 MenuFits Pro 新增 SUMIBI、SORBET、ATELIER，範本可用日文或英文開啟。Android 應用程式與價格不變。",
-    "新增兩篇指南：|如何在菜單上標價（日文）|、|如何製作服務價目表（日文）|。"
+    "新增兩篇指南：|如何在菜單上標價（日文）|、|如何製作服務價目表（日文）|。",
+    "新增 10 款國際字型",
+    "在網頁版編輯器中，正文與第二行皆可免費選擇 10 款國際字型。",
+    "支援擴充拉丁字母、希臘字母、西里爾字母、日文、韓文、簡繁中文、阿拉伯文、天城文與泰文。列印前請先預覽。",
+    "部分罕用字及異體字須使用裝置上的字型。混排時請檢查 PDF，包含價格。更換字型不會翻譯文字。"
   ]
 };
   const language=document.getElementById('historyLanguage');
@@ -227,6 +263,7 @@
   const fallback=document.getElementById('older-releases-language');
   // [stable anchor, localized title position, body paragraph count]
   const entries=[
+    ['2026-12-15-world-fonts',22,3],
     ['2026-12-15-menu-wording',12,3],
     ['2026-12-15-editor-home',16,1],
     ['2026-12-15-industry-templates',18,3]
