@@ -5360,7 +5360,16 @@ $('#printBtn').onclick=()=>{
     const bounded=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),6500);});
     return Promise.race([(ready||Promise.resolve()).then(()=>true,()=>false),bounded]).then(ok=>{
       clearTimeout(timer);
-      if(!ok || (document.fonts && Array.from(document.fonts).some(f=>f.status==='error' && /^"?MF /.test(f.family)))){
+      const unquote=family=>family.trim().replace(/^["']|["']$/g,'');
+      // A failed font request remains in document.fonts even after choosing a different face.
+      // Only guard local faces currently requested as the first choice by visible menu text.
+      const activeFaces=new Set(Array.from(stage.querySelectorAll('[data-path]'))
+        .filter(node=>node.textContent.trim() && node.getClientRects().length)
+        .map(node=>unquote(getComputedStyle(node).fontFamily.split(',')[0])));
+      if(!ok || (document.fonts && Array.from(document.fonts).some(f=>{
+        const family=unquote(f.family);
+        return f.status==='error' && family.startsWith('MF ') && activeFaces.has(family);
+      }))){
         toast(T('書体の準備ができていません。もう一度試すか、別の書体を選んでください。','The fonts are not ready. Try again or choose another font.'));
         return;
       }

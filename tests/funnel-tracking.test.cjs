@@ -9,7 +9,7 @@ const html = read('index.html');
 for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing preserve privacy: ' + privacy, async () => {
   const nodes = new Map(), handlers = {}, timers = [];
   let prints = 0, saved = 0;
-  const stage = {addEventListener: (name, fn) => { handlers[name] = fn; }};
+  const stage = {querySelectorAll: () => [], addEventListener: (name, fn) => { handlers[name] = fn; }};
   const c = {navigator: {doNotTrack: privacy === 'dnt' ? '1' : '0'},
     localStorage: {getItem: () => privacy === 'optout' ? '1' : null},
     document: {createElement: () => ({}), head: {appendChild() {}}},
