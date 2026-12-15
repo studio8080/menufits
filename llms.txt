@@ -37,7 +37,7 @@
 - 姉妹ツール: [MiseFits — 店舗レイアウトシミュレーター](https://misefits.kokokikaku.com/)
 
 ## English version
-- [MenuFits in English](https://menufits.kokokikaku.com/en/): a browser editor for restaurant menus and service price lists, with Japanese and English type, editable samples and A4 PDF export. No account or watermark; menu drafts stay in the current browser. Save a JSON file to move a draft between browsers. Free to use; MenuFits Pro is a one-time US$19 (tax included) upgrade with a 14-day full refund — sold through Stripe with Link, LLC as merchant of record. First markets: Australia, Singapore, New Zealand
+- [MenuFits in English](https://menufits.kokokikaku.com/en/): a browser editor for restaurant menus and service price lists, with editable samples, A4 PDF export and 10 optional international typefaces for the main menu text and second line. No account or watermark; menu drafts stay in the current browser. Save a JSON file to move a draft between browsers. Free to use; MenuFits Pro is a one-time US$19 (tax included) upgrade with a 14-day full refund — sold through Stripe with Link, LLC as merchant of record. First markets: Australia, Singapore, New Zealand
 - [Restaurant menu prices](https://menufits.kokokikaku.com/en/restaurant-menu-prices.html): skewer counts, box sizes and toppings, with example order totals.
 - [Service price lists](https://menufits.kokokikaku.com/en/service-price-list.html): appointment times, per-pair repairs, group sessions and course fees.
 - [Terms of Use & Refund Policy (English)](https://menufits.kokokikaku.com/en/terms.html): one-time license, 5 devices, full refund within 14 days; not yet offered in the EU/EEA, UK, Switzerland or UAE

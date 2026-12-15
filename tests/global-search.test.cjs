@@ -80,3 +80,19 @@ test('MenuFits privacy pages have visible links to each language version', () =>
   }
   assert.match(read('privacy.html'), /<h1>[^<]+<\/h1>\s*<p><a href="en\/privacy\.html" lang="en">English privacy policy<\/a><\/p>/);
 });
+
+test('the English search copy reflects the published international typefaces', () => {
+  const page = read('en/index.html');
+  const description = page.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.match(description, /international typefaces/);
+  assert.match(description, /A4 PDF/);
+  assert.equal(page.match(/<meta property="og:description" content="([^"]+)">/)[1], description);
+  assert.equal(page.match(/<meta name="twitter:description" content="([^"]+)">/)[1], description);
+  assert.equal(markup(page).find(node => node['@type'] === 'WebApplication').description, description);
+  assert.match(page, /data-release-id="2026-12-15-world-fonts"/);
+  assert.match(page, /10 new international typefaces/);
+
+  const llms = read('llms.txt').split('## English version')[1];
+  assert.match(llms, /10 optional international typefaces for the main menu text and second line/);
+  assert.doesNotMatch(llms, /with Japanese and English type\b/);
+});
