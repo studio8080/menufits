@@ -115,7 +115,7 @@ test('en/pro-unlock.html records a US$19 purchase once and returns to the Englis
 });
 
 test('preview languages do not translate user text or choose the yen checkout',()=>{
-  for(const [code,preview,cancel] of [['fr','Aperçu','Annuler'],['it','Anteprima','Annulla'],['es','Vista previa','Cancelar'],['de','Druckvorschau','Abbrechen']]){
+  for(const [code,preview,cancel] of [['fr','Aperçu','Annuler'],['it','Anteprima','Annulla'],['es','Vista previa','Cancelar'],['de','Druckvorschau','Abbrechen'],["pt-BR","Prévia","Cancelar"],["ko","미리 보기","취소"],["zh-Hans","预览","取消"],["zh-Hant","預覽","取消"]]){
     const {c,store}=run({search:'?lang='+code});
     assert.equal(c.document.documentElement.lang,code);
     assert.equal(store.get('menufitsLang'),code);
@@ -132,7 +132,7 @@ test('UI language controls are separate from bilingual menu samples',()=>{
   const en=read('en/index.html');
   for(const source of [html,en]){
     assert.ok(source.includes('for="homeLanguage"'));
-    for(const locale of ['ja','en','fr','it','es','de'])assert.ok(source.includes('value="'+locale+'" lang="'+locale+'"'));
+    for(const locale of ['ja','en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'])assert.ok(source.includes('value="'+locale+'" lang="'+locale+'"'));
   }
   assert.ok(html.includes('for="editorLanguage"'));
   assert.ok(html.includes('id="starterLang"'));
@@ -144,22 +144,22 @@ test('UI language controls are separate from bilingual menu samples',()=>{
 test('only preview query URLs are marked noindex; neither preview has a stand-in public locale page',()=>{
   for(const source of [html,read('en/index.html')]){
     const script=source.match(/<script data-language-preview>([\s\S]+?)<\/script>/)[1];
-    for(const query of ['','?lang=ja','?lang=en','?lang=fr','?lang=it','?lang=es','?lang=de','?lang=xx']){
+    for(const query of ['','?lang=ja','?lang=en','?lang=fr','?lang=it','?lang=es','?lang=de','?lang=pt-BR','?lang=ko','?lang=zh-Hans','?lang=zh-Hant','?lang=xx']){
       const robots={dataset:{},content:'index,follow'};
       const document={querySelector:()=>robots,head:{append(){}}};
       vm.runInNewContext(script,{document,location:{search:query},URLSearchParams});
-      assert.equal(robots.content,['?lang=fr','?lang=it','?lang=es','?lang=de'].includes(query)?'noindex,follow':'index,follow');
+      assert.equal(robots.content,['?lang=fr','?lang=it','?lang=es','?lang=de','?lang=pt-BR','?lang=ko','?lang=zh-Hans','?lang=zh-Hant'].includes(query)?'noindex,follow':'index,follow');
     }
-    assert.doesNotMatch(source, /hreflang="(?:fr|it|es|de)"|href="\/(?:fr|it|es|de)\//);
+    assert.doesNotMatch(source, /hreflang="(?:fr|it|es|de|pt-BR|ko|zh-Hans|zh-Hant)"|href="\/(?:fr|it|es|de|pt-BR|ko|zh-Hans|zh-Hant)\//);
   }
-  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:fr|it|es|de)\//);
+  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:fr|it|es|de|pt-BR|ko|zh-Hans|zh-Hant)\//);
 });
 
 test('ES/DE contain real translated UI strings, without changing non-UI values or expanding billing',()=>{
   const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
     assert.equal(Object.keys(dictionary).length,279);
-    assert.ok(Object.values(dictionary).every(words=>words.length===4 && words[i].trim()));
+    assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
     const {c}=run({search:'?lang='+locale});
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
     assert.equal(c.T('価格','Price'),locale==='es'?'Precio':'Preis');
@@ -168,5 +168,20 @@ test('ES/DE contain real translated UI strings, without changing non-UI values o
     assert.equal(c.T('¥1,480','US$19'),'US$19');
     assert.equal(c.T('pro.html','en/#pricing'),'en/#pricing');
     assert.equal(c.T('メニュー作成日','Unsupported UI sample'),'Unsupported UI sample');
+  }
+});
+
+test('PT-BR, Korean and both Chinese variants translate print controls, not edited menu text',()=>{
+  const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  for(const [i,t] of ["pt-BR","ko","zh-Hans","zh-Hant"].entries()){
+    const {c}=run({search:'?lang='+t});
+    assert.equal(c.MENUFITS_LANG,t);
+    assert.equal(c.T('印刷','PDF / Print'),dictionary['PDF / Print'][4+i]);
+    assert.equal(c.T('仕上がり確認','Preview'),dictionary.Preview[4+i]);
+    assert.equal(c.T('価格','Price'),dictionary.Price[4+i]);
+    assert.equal(c.T('作品原稿','お店 · 空白页 · $14.90'),'お店 · 空白页 · $14.90');
+    assert.equal(c.T('¥1,480','US$19'),'US$19');
+    assert.equal(c.T('pro.html','en/#pricing'),'en/#pricing');
+    assert.ok(Object.values(dictionary).every(a=>a.length===8&&a[4+i].trim()));
   }
 });
