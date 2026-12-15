@@ -159,7 +159,7 @@ test('ES/DE contain real translated UI strings, without changing non-UI values o
   const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
     // 282 existing copy keys + seven international font labels and three release strings.
-    assert.equal(Object.keys(dictionary).length,292);
+    assert.equal(Object.keys(dictionary).length,298);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
     const {c}=run({search:'?lang='+locale});
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
@@ -185,4 +185,35 @@ test('PT-BR, Korean and both Chinese variants translate print controls, not edit
     assert.equal(c.T('pro.html','en/#pricing'),'en/#pricing');
     assert.ok(Object.values(dictionary).every(a=>a.length===8&&a[4+i].trim()));
   }
+});
+
+test('all eight print fallback preview locales translate the six live interface strings in order', () => {
+  const buttons = {
+    fr: ['Imprimer avec les polices disponibles', 'Vérifier à nouveau les polices'],
+    it: ['Stampa con i caratteri disponibili', 'Verifica di nuovo i caratteri'],
+    es: ['Imprimir con las fuentes disponibles', 'Volver a comprobar las fuentes'],
+    de: ['Mit verfügbaren Schriften drucken', 'Schriften erneut prüfen'],
+    'pt-BR': ['Imprimir com as fontes disponíveis', 'Verificar as fontes novamente'],
+    ko: ['사용 가능한 글꼴로 인쇄', '글꼴 다시 확인'],
+    'zh-Hans': ['使用可用字体打印', '重新检查字体'],
+    'zh-Hant': ['使用可用字型列印', '重新檢查字型'],
+  };
+  const statuses = [
+    'Print and PDF',
+    'Checking the fonts. You can continue with available fonts without waiting.',
+    'Some fonts aren’t ready. Continue with loaded built-in fonts and fonts on your device. In print preview, check the characters and line breaks.',
+    'If the print dialog doesn’t open, try Print from your browser menu.',
+  ];
+  for (const [locale, [choose, retry]] of Object.entries(buttons)) {
+    const {c} = run({search: '?lang=' + locale});
+    assert.equal(c.MENUFITS_LANG, locale);
+    assert.equal(c.T('', 'Print with available fonts'), choose, locale);
+    assert.equal(c.T('', 'Check fonts again'), retry, locale);
+    for (const s of statuses) {
+      assert.notEqual(c.T(s, s), s, locale + ': ' + s);
+      assert.doesNotMatch(c.T('', s), /[<>]|\uFFFD/, locale);
+    }
+  }
+  assert.equal(run().c.T('使える書体で印刷', 'Print with available fonts'), '使える書体で印刷');
+  assert.equal(run({search: '?lang=en'}).c.T('使える書体で印刷', 'Print with available fonts'), 'Print with available fonts');
 });
