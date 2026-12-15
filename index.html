@@ -62,7 +62,7 @@
     else if(localStorage.getItem('menufitsLang')==='en') lang='en';
   }catch(e){}
   window.MENUFITS_LANG=lang;
-  window.T=function(ja,en){ return lang==='en' ? en : ja; };
+  window.T=function(ja,en){ return window.MENUFITS_LANG==='ja' ? ja : en; };
   if(lang==='en'){ try{
     document.documentElement.lang='en';
     // ホーム画面に追加したときの名前と起動先を英語にする（日本語の manifest だと日本語LPで起動する）
@@ -1556,6 +1556,23 @@ body.proofing .latest-update{display:none}
 @media print{#menuExit{display:none!important}#menuExit::backdrop{background:none}}
 @media print{.quickBar,#quickMenu{display:none!important}}
 </style>
+<style>
+.mfLanguage{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.35 system-ui,sans-serif;color:#39362e;letter-spacing:normal;text-transform:none;white-space:nowrap;max-width:100%}
+.mfLanguage select{box-sizing:border-box;width:auto;max-width:100%;min-height:44px;padding:5px 7px;font:inherit;color:inherit;background:#fff;border:1px solid #aaa599;border-radius:8px;cursor:pointer;letter-spacing:normal}
+.mfLanguage select:focus-visible{outline:3px solid #296746;outline-offset:2px}
+@media print{.mfLanguage{display:none!important}}
+
+.lph,.lphnav,.proofBar{flex-wrap:wrap}
+.lphnav{row-gap:6px}
+@media(max-width:875px){.lph .lpkana{display:none}}
+@media(max-width:680px){.lph{gap:4px 10px}.lphnav{margin-left:0;flex:1 1 100%;justify-content:flex-start}.lphnav .mfLanguage{margin-left:auto}}
+@media(max-width:420px){.lphnav{gap:6px}.lphnav .mfLanguage{font-size:12px;gap:4px}}
+
+.proofBar{flex-wrap:wrap}
+.proofBar .mfLanguage{flex:0 0 auto}
+@media(max-width:600px){.proofBar .mfLanguage{gap:4px;font-size:12px}.proofBar .mfLanguage select{padding-inline:5px}}
+@media(max-width:360px){.proofBar .mfLanguage svg{display:none}}
+</style>
 </head>
 <body class="lp-mode">
 <div id="lp" tabindex="-1">
@@ -1567,7 +1584,7 @@ body.proofing .latest-update{display:none}
       <a href="articles.html">読みもの</a>
       <a class="opt" href="templates.html">テンプレート</a>
       <a class="opt" href="pro.html">料金</a>
-      <a class="opt" href="en/" hreflang="en" lang="en">English</a>
+      <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option></select></label>
     </nav>
   </header>
   <main id="lp-content" tabindex="-1">
@@ -2023,13 +2040,14 @@ body.proofing .latest-update{display:none}
       <a href="tokushoho.html" data-en-hide>特定商取引法に基づく表記</a>
       <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener" data-en="Contact">お問い合わせ</a>
-      <a href="./?lang=ja" data-lang-switch data-en="日本語" hidden>English</a>
+
     </nav>
   </aside>
 
   <div class="menuCanvas">
     <div class="proofBar">
       <button id="homeMenu" type="button" aria-haspopup="dialog" aria-controls="menuExit" title="トップに戻る" data-en-title="Back to home" data-en="Home">トップ</button>
+      <label class="mfLanguage" for="editorLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>言語</span><select id="editorLanguage" translate="no"><option value="ja" lang="ja" selected>日本語</option><option value="en" lang="en">English</option></select></label>
       <div class="paperInfo">
         <svg width="17" height="21" viewBox="0 0 17 21" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 1h10l5 5v14H1zM11 1v5h5M4 10h9M4 14h6"/></svg>
         <span id="paperCount"></span>
@@ -2104,7 +2122,7 @@ const KEY = 'menu-template-v1';
    静的なHTMLは data-en（テキスト）/ data-en-html / data-en-title / data-en-ph /
    data-en-label / data-en-href / data-en-hide で英語を持たせ、ここで一度だけ差し替える。
    ------------------------------------------------------------------------ */
-const EN = window.MENUFITS_LANG==='en';
+let EN = window.MENUFITS_LANG!=='ja';
 // 書体の説明（和文の説明は option の中にそのまま書いてある）
 const FONT_LABEL_EN={
   shippori:'Shippori Mincho (refined)', zenold:'Zen Old Mincho (classical)', serifjp:'Noto Serif JP (solid)',
@@ -2121,27 +2139,37 @@ const FONT_LABEL_EN={
   oswald:'Oswald (condensed)', poiret:'Poiret One (art deco)', syne:'Syne (art)', brico:'Bricolage (grotesque)',
   vibes:'Great Vibes (formal script)',
 };
-(function applyStaticLang(){
-  const sw=$('[data-lang-switch]');
-  // 切替先の言語で読み上げさせる（英語UIの「日本語」を英語発音で読まれないように）
-  if(sw){ sw.hidden=false; sw.href=EN?'./?lang=ja':'./?lang=en'; sw.textContent=EN?'日本語':'English';
-    sw.lang=EN?'ja':'en'; sw.hreflang=EN?'ja':'en'; }
-  if(!EN) return;
+// Snapshot only the fixed interface *before* the editor creates user content.
+// Keep original DOM controls (including listeners and last input) across language changes.
+const langParts=[];
+const localFields=[['data-en','textContent'],['data-en-html','innerHTML'],['data-en-title','title'],['data-en-ph','placeholder'],['data-en-label','label'],['data-en-href','href']];
+for(const [attr,prop] of localFields) $$('['+attr+']').forEach(node=>{
+  langParts.push([node,prop,prop==='href'?node.getAttribute('href'):node[prop],node.getAttribute(attr)]);
+});
+$$('#fontJp option,#fontEn option').forEach(node=>{
+  if(FONT_LABEL_EN[node.value])langParts.push([node,'textContent',node.textContent,FONT_LABEL_EN[node.value]]);
+});
+const japaneseTitle=document.title;
+function applyStaticLang(){
+  for(const [node,prop,ja,en] of langParts){
+    const value=prop==='href'?(EN?en:ja):T(ja,en);
+    if(prop==='href')node.setAttribute('href',value);
+    else node[prop]=value;
+  }
+  $$('[data-en-hide]').forEach(n=>n.hidden=EN);
+  $$('[data-en-show]').forEach(n=>n.hidden=!EN);
+  for(const select of $$('.mfLanguage select')){
+    select.value=window.MENUFITS_LANG;
+    select.previousElementSibling.textContent=T('言語','Language');
+  }
+  if(!EN){document.title=japaneseTitle;return;}
   document.title='MenuFits — Japanese & bilingual menu maker | Koko Kikaku';
   const metaEn = 'MenuFits by Koko Kikaku is a menu maker for sushi bars, ramen shops and izakayas. Create one menu and an A4 PDF for free, with Japanese typefaces and English. No sign-up; menu data stays in your browser.';
   ['description','twitter:description'].forEach(name=>{ const m=document.querySelector('meta[name="'+name+'"]'); if(m) m.content=metaEn; });
   ['og:title','og:description'].forEach(name=>{ const m=document.querySelector('meta[property="'+name+'"]'); if(m) m.content=name==='og:title'?document.title:metaEn; });
   document.querySelector('meta[name="twitter:title"]').content=document.title;
-  $$('[data-en]').forEach(e=>{ e.textContent=e.dataset.en; });
-  $$('[data-en-html]').forEach(e=>{ e.innerHTML=e.dataset.enHtml; });
-  $$('[data-en-title]').forEach(e=>{ e.title=e.dataset.enTitle; });
-  $$('[data-en-ph]').forEach(e=>{ e.placeholder=e.dataset.enPh; });
-  $$('[data-en-label]').forEach(e=>{ e.label=e.dataset.enLabel; });
-  $$('[data-en-href]').forEach(e=>{ e.setAttribute('href',e.dataset.enHref); });
-  $$('[data-en-hide]').forEach(e=>{ e.hidden=true; });
-  $$('[data-en-show]').forEach(e=>{ e.hidden=false; });
-  $$('#fontJp option,#fontEn option').forEach(o=>{ if(FONT_LABEL_EN[o.value]) o.textContent=FONT_LABEL_EN[o.value]; });
-})();
+}
+applyStaticLang();
 
 /* ============================================================
    MenuFits Pro — ライセンスと、無料／Pro の切り分け
@@ -2163,7 +2191,7 @@ const PRO_PURCHASE_URL='https://buy.stripe.com/bJecMY2tI5nC0f1dSz9R601';
 // 空のあいだは英語UIでは「準備中」と案内する。
 const PRO_PURCHASE_URL_EN='https://buy.stripe.com/4gM28kc4i8zO7HtbKr9R607'; // 2026-09-25 作成（MenuFits Pro (English)・US$19・MP 有効）
 const proPurchaseUrl=()=>EN?PRO_PURCHASE_URL_EN:PRO_PURCHASE_URL;
-const PRO_PRICE=T('¥1,480','US$19');
+let PRO_PRICE=T('¥1,480','US$19');
 
 // 無料で使える範囲。増減させたら pro.html の比較表も直すこと。
 const FREE_DESIGNS=['edit','kinari','noir','shu','grid'];
@@ -3554,6 +3582,7 @@ $('#stage').addEventListener('pointerdown',e=>{
 /* ---------------- Pro: 購入前モーダルとロック ---------------- */
 // ロック地点から必ずこれを呼ぶ。決済ページへ直行させず、触った機能の名前と
 // 値段・買い切りである点・解放される内容を見せてから送り出す。
+function proInterface(){
 const PRO_FEATURE_LABELS={
   bilingual:T('Proの併記テンプレート','Pro bilingual templates'),
   price_revision:T('一括価格改定','Bulk price revision'),
@@ -3573,6 +3602,9 @@ const PRO_ITEMS=[
   ['layout',  T('自由配置ブロックと、テンプレート文字のその場ドラッグ・拡大縮小','Free-placement text and image blocks; drag and resize any template text')],
   ['reuse',   T('スロット保存が無制限に。品目ライブラリと店舗プロフィールも','Unlimited save slots, an item library and shop profiles')],
 ];
+return [PRO_FEATURE_LABELS,PRO_ITEMS];
+}
+let [PRO_FEATURE_LABELS,PRO_ITEMS]=proInterface();
 const PRO_GROUP={
   bilingual:'design',
   price_revision:'price_revision',
@@ -3683,15 +3715,17 @@ function wireFontSelect(sel,freeList,feature,key){
 }
 wireFontSelect($('#fontJp'),FREE_JP,'font_jp','fontJp');
 wireFontSelect($('#fontEn'),FREE_EN,'font_en','fontEn');
-const PATTERNS=[['',T('なし','None')],['washi',T('和紙','Washi')],['seigaiha',T('青海波','Seigaiha')],['dots',T('水玉','Dots')],
+function patternNames(){return [['',T('なし','None')],['washi',T('和紙','Washi')],['seigaiha',T('青海波','Seigaiha')],['dots',T('水玉','Dots')],
   ['grid',T('方眼','Grid')],['stripe',T('斜線','Stripe')],['check',T('市松','Check')],['linen',T('リネン','Linen')],
   ['herr',T('杉綾','Herringbone')],['wave',T('波','Wave')],['diam',T('ダイヤ','Diamond')],['zig',T('山道','Zigzag')],['rings',T('輪','Rings')],['cross',T('十字','Cross')],
   ['terrazzo',T('テラゾー','Terrazzo')],['fans',T('扇','Fans')],['leafp',T('リーフ','Leaf')],['tilem',T('タイル','Tile')],
   ['sashiko',T('刺し子','Sashiko')],['star',T('星','Star')],['bubble',T('泡','Bubble')],['tri',T('三角','Triangle')],['argyle',T('アーガイル','Argyle')],['hex',T('六角','Hexagon')],
-  ['gingham',T('ギンガム','Gingham')],['rain',T('時雨','Rain')],['confetti',T('紙吹雪','Confetti')]];
-const DECOS=[['',T('なし','None')],['frame',T('細枠','Thin')],['double',T('二重','Double')],['corner',T('角','Corners')],['ornfr',T('飾り','Ornate')],
+  ['gingham',T('ギンガム','Gingham')],['rain',T('時雨','Rain')],['confetti',T('紙吹雪','Confetti')]];}
+const PATTERNS=patternNames();
+function decoNames(){return [['',T('なし','None')],['frame',T('細枠','Thin')],['double',T('二重','Double')],['corner',T('角','Corners')],['ornfr',T('飾り','Ornate')],
   ['stitch',T('点線','Stitch')],['deco2',T('太枠','Thick')],['ticket',T('チケット','Ticket')],['flor',T('花角','Floral')],
-  ['roundline',T('角丸','Rounded')],['rails',T('上下線','Rails')]];
+  ['roundline',T('角丸','Rounded')],['rails',T('上下線','Rails')]];}
+const DECOS=decoNames();
 const patWrap=$('#patChips');
 PATTERNS.forEach(([id,nm])=>{
   const locked=FREE_PAT.indexOf(id)<0;
@@ -3705,7 +3739,7 @@ PATTERNS.forEach(([id,nm])=>{
   };
   patWrap.appendChild(b);
 });
-const COVER_STYLES=[
+function coverNames(){return [
   ['center',T('中央','Centred'),
     'linear-gradient(90deg,transparent 30%,#221c14 30% 70%,transparent 70%) 0 58%/100% 3px no-repeat,'+
     'linear-gradient(90deg,transparent 38%,#c9a227 38% 62%,transparent 62%) 0 70%/100% 2px no-repeat,'+
@@ -3722,7 +3756,8 @@ const COVER_STYLES=[
     'linear-gradient(90deg,#221c14 0 46%,transparent 46%) 0 60%/100% 5px no-repeat,'+
     'linear-gradient(90deg,#c9a227 0 22%,transparent 22%) 0 74%/100% 2px no-repeat,'+
     'linear-gradient(160deg,#faf8f3,#eee6d3)'],
-];
+];}
+const COVER_STYLES=coverNames();
 const coverStyleWrap=$('#coverStyleChips');
 COVER_STYLES.forEach(([id,nm,sw])=>{
   const b=el('button','chip'); b.dataset.v=id; b.title=T('表紙スタイル：','Cover style: ')+nm;
@@ -4880,11 +4915,60 @@ syncUI(); render();
 // user actually sees so the first Ctrl+Z can't rewind to a document they never had.
 clearTimeout(histTimer); histTimer=null;
 undoStack.length=0; redoStack.length=0; histBase=JSON.stringify(state); syncHistoryUI();
+
+// Update only editor chrome. No navigation, autosave, slot writes, sample replacement,
+// history reset or before/after checkpoint changes are needed for a UI preference.
+const languageInput=$('#editorLanguage');
+languageInput.onchange=()=>{
+  const value=languageInput.value;
+  if(!['ja','en'].includes(value) || value===window.MENUFITS_LANG) return;
+  const status=$('#menuSave');
+  const priorStatus=[['端末に保存済み','Saved locally'],['保存待ち','Pending'],['未保存','Unsaved'],['以前の保存を確認','Check previous save'],['別タブで更新・未保存','Changed elsewhere · not saved']].find(pair=>status.textContent===T(...pair));
+  hideTT(); hideFieldTool(); selectBlk(null);
+  window.MENUFITS_LANG=value;
+  document.documentElement.lang=value;
+  EN=value!=='ja';
+  PRO_PRICE=T('¥1,480','US$19');
+  if(priorStatus)status.textContent=T(...priorStatus);
+  try{localStorage.setItem('menufitsLang',value);}catch{}
+  // Replace, never append to, the state URL. Don't preserve one-shot samples or private parameters.
+  try{history.replaceState(null,'','?lang='+value+'#app');}catch{}
+  const manifest=document.querySelector('link[rel="manifest"]');
+  if(manifest)manifest.setAttribute('href',EN?'/en/manifest.webmanifest':'/manifest.webmanifest');
+  applyStaticLang();
+  [PRO_FEATURE_LABELS,PRO_ITEMS]=proInterface();
+  $('#homeMenu').setAttribute('aria-label',T('トップに戻る','Back to home'));
+  $('#proofToggle span').textContent=stage.inert?T('編集に戻る','Edit'):T('仕上がり確認','Preview');
+  $('#zoomBtn').textContent=zoom==='fit'?T('表示：幅に合わせる','View: fit width'):T('表示：原寸 100%','View: actual size');
+  $$('#designs .dbtn small').forEach((n,i)=>n.textContent=T(DESIGNS[i].jp,DESIGNS[i].en));
+  const chips=(wrap,values,label)=>{
+    [...wrap.children].forEach((b,i)=>{
+      const name=values[i][1];
+      b.querySelector('b').textContent=name;
+      b.title=(b.dataset.pro==='1' && PRO_LAUNCHED?'【PRO】':'')+label+name;
+    });
+  };
+  chips(patWrap,patternNames(),T('背景：','Pattern: '));
+  chips(decoWrap,decoNames(),T('飾り枠：','Frame: '));
+  chips(coverStyleWrap,coverNames(),T('表紙スタイル：','Cover style: '));
+  refreshShopLib($('#shopSel').value);
+  refreshSlots($('#slotSel').value);
+  showBilingualChoices();
+  syncProUI();syncUI();render();
+  window.dispatchEvent(new Event('menufitslanguage'));
+};
+$('#homeLanguage').onchange=event=>{
+  if(event.target.value==='en')location.assign('en/');
+};
 setTimeout(fit,600);
 </script>
 <script>
 /* A read-only example. No editor objects, storage keys or user prices enter the demo. */
-(()=>{
+(function installDemo(){
+  window.addEventListener('menufitslanguage',()=>{
+    dialog.remove();
+    installDemo();
+  },{once:true});
   const play=document.documentElement.hasAttribute('data-fits-play');
   const en=document.documentElement.lang==='en';
   const L=(ja,eng)=>en?eng:ja;
@@ -5262,8 +5346,8 @@ setTimeout(fit,600);
     try { if (window[name].getItem(key) === 'seen') return; } catch {}
   }
 
-  const english = document.documentElement.lang === 'en';
-  if (english) {
+  const noticeJa = landing.cloneNode(true);
+  function englishNotice(landing) {
     landing.setAttribute('aria-label', 'Latest update');
     const summary = landing.querySelector('summary');
     summary.querySelector('b').textContent = 'Latest update';
@@ -5275,6 +5359,19 @@ setTimeout(fit,600);
     landing.querySelector('.update-dismiss').textContent = 'Dismiss';
   }
 
+  const noticeEn = noticeJa.cloneNode(true);
+  englishNotice(noticeEn);
+  function noticeLanguage() {
+    const source = EN ? noticeEn : noticeJa;
+    document.querySelectorAll('.latest-update').forEach(panel=>{
+      panel.setAttribute('aria-label',source.getAttribute('aria-label') || source.querySelector('summary b').textContent);
+      for(const part of ['summary b','time','strong','.update-info div','.update-info div+div','a','.update-dismiss']){
+        panel.querySelector(part).textContent=source.querySelector(part).textContent;
+      }
+    });
+  }
+  if(EN)noticeLanguage();
+  window.addEventListener('menufitslanguage',noticeLanguage);
   // Without writable storage, keep the permanent history instead of nagging.
   let remembered = false;
   for (const name of storageNames) {

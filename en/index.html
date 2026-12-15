@@ -112,6 +112,15 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
  {"@type":"Question","name":"Can I use the menus commercially?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print and use them in your restaurant freely. Please do not resell or redistribute the tool itself."}}
 ]}
 </script>
+<style>
+.mfLanguage{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.35 system-ui,sans-serif;color:#39362e;letter-spacing:normal;text-transform:none;white-space:nowrap;max-width:100%}
+.mfLanguage select{box-sizing:border-box;width:auto;max-width:100%;min-height:44px;padding:5px 7px;font:inherit;color:inherit;background:#fff;border:1px solid #aaa599;border-radius:8px;cursor:pointer;letter-spacing:normal}
+.mfLanguage select:focus-visible{outline:3px solid #296746;outline-offset:2px}
+@media print{.mfLanguage{display:none!important}}
+
+.ph,.phnav{flex-wrap:wrap}
+@media(max-width:780px){header.ph{gap:8px;justify-content:space-between}header.ph .phnav{display:flex;order:3;flex:1 0 100%;gap:8px;justify-content:flex-start}header.ph .mfLanguage{margin-left:auto}header.ph>.btn.mini{flex-basis:auto;padding-inline:11px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -127,7 +136,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
     <a class="opt" href="#how">How it works</a>
     <a class="opt" href="#pricing">Pricing</a>
     <a class="opt" href="#faq">FAQ</a>
-    <a class="langsw" href="../?lang=ja" hreflang="ja" lang="ja">日本語</a>
+    <label class="mfLanguage" for="homeLanguage"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>Language</span><select id="homeLanguage" translate="no"><option value="ja" lang="ja">日本語</option><option value="en" lang="en" selected>English</option></select></label>
   </nav>
   <a class="btn mini" href="../?lang=en#washoku">Open editor</a>
 </header>
@@ -558,6 +567,11 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
 })();
+</script>
+<script>
+document.getElementById('homeLanguage').onchange=event=>{
+  if(event.target.value==='ja')location.assign('../?lang=ja#home');
+};
 </script>
 </body>
 </html>
