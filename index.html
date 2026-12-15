@@ -1847,6 +1847,42 @@ body.proofing .latest-update{display:none}
   .proofBar:has(#menuSave:not(:empty)) #menuSave{width:auto;margin-left:auto}
 }
 @media print{#menuExit{display:none!important}#menuExit::backdrop{background:none}}
+/* Local menu-language helper. The controls do not print. */
+.quickBar{flex-wrap:wrap}
+#menuLanguageOpen{white-space:normal;text-align:left}
+#menuLanguageDialog{width:min(520px,calc(100vw - 24px));max-height:88dvh;margin:auto;
+  padding:clamp(14px,4vw,24px);border:1px solid #dedbd3;border-radius:14px;
+  color:#262620;background:#fffdf8;font:14px/1.55 system-ui,sans-serif;overflow:auto}
+#menuLanguageDialog::backdrop{background:#171d1b88}
+#menuLanguageDialog h2{margin:0 0 6px;font-size:20px;line-height:1.4}
+#menuLanguageDialog p{margin:8px 0;color:#514b43}
+#menuLanguageDialog label{display:grid;min-width:0;gap:3px;margin:12px 0;font-weight:600}
+#menuLanguageDialog select,#menuLanguageDialog textarea{width:100%;min-width:0;min-height:44px;
+  padding:7px 8px;border:1px solid #b2ac9f;border-radius:6px;background:white;color:inherit;
+  font:16px/1.4 system-ui,sans-serif}
+#menuLanguageDialog textarea{resize:vertical;min-height:66px}
+#menuLanguageDialog :is(button,select,textarea):focus-visible,#menuLanguageOpen:focus-visible{
+  outline:3px solid #32745a;outline-offset:2px}
+#menuLanguageDialog button{white-space:normal;min-height:44px}
+#menuLanguageDialog button:disabled{opacity:.55;cursor:not-allowed}
+#menuLanguageDialog #menuLanguageApply{color:white;background:#263d33}
+#menuLanguageDialog #menuLanguageApply:disabled{background:#454944}
+#menuLanguageDialog [hidden]{display:none}
+#menuLanguageDialog [role=status]{min-height:1.5em}
+#menuLanguageDialog .local-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px;align-items:end}
+#menuLanguageDialog .local-row label{margin-bottom:0}
+#menuLanguageDialog .local-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#menuLanguageDialog .local-original{padding:8px;background:#f0eee7;border-radius:6px;overflow-wrap:anywhere}
+#menuLanguageDialog label,#menuLanguageDialog p{overflow-wrap:anywhere}
+/* Do not lose new content when a design aligns section title and subtitle tightly. */
+.page :is(.cat-en,.h-en)[dir=auto]{white-space:normal;overflow-wrap:anywhere}
+.page .it-desc[dir=auto]{overflow-wrap:anywhere}
+@media(max-width:460px){
+  #menuLanguageDialog .local-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #menuLanguageSuggest{grid-column:1/-1}
+}
+@media print{#menuLanguageDialog,#menuLanguageOpen{display:none!important}}
+
 @media print{.quickBar,#quickMenu{display:none!important}}
 </style>
 <style>
@@ -2382,6 +2418,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
       <button type="button" id="proofPrint" data-en="PDF / Print">PDF・印刷</button>
     </div>
   <div class="quickBar"><button id="quickOpen" type="button" aria-haspopup="dialog" aria-controls="quickMenu" data-en="Edit items &amp; prices">品名・価格を編集</button>
+    <button id="menuLanguageOpen" type="button" aria-haspopup="dialog" aria-controls="menuLanguageDialog" data-en="Menu wording &amp; translation">メニューの対訳</button>
     <span data-en="You can also tap text on the page.">紙面の文字も直接編集できます</span></div>
   <dialog id="quickMenu" aria-labelledby="quickTitle">
     <header><strong id="quickTitle" data-en="Items &amp; prices">品名と価格</strong>
@@ -2389,6 +2426,31 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
       <button type="button" id="quickApply" data-en="Apply">紙面に反映</button>
     </header>
     <div id="quickRows"></div>
+  </dialog>
+  <dialog id="menuLanguageDialog" aria-labelledby="menuLanguageTitle">
+    <h2 id="menuLanguageTitle" data-en="Menu wording in another language">メニューの対訳</h2>
+    <p data-en="Add a second line to one field at a time. To make a menu in just one language, type in the main fields instead. Your editor language, currency and purchase do not change.">選んだ欄に別言語の1行を追加します。1言語だけのメニューは、紙面の店名・品名などをその言語で直接入力してください。操作画面の言語・通貨・購入設定は変わりません。</p>
+    <label for="menuLanguageField"><span data-en="Field to edit">追加する欄</span><select id="menuLanguageField" autofocus></select></label>
+    <p id="menuLanguageOriginal" class="local-original" dir="auto"></p>
+    <div class="local-row">
+      <label for="menuLanguageSource"><span data-en="Language of the original">元の言語</span>
+        <select id="menuLanguageSource"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option></select>
+      </label>
+
+      <label for="menuLanguageTarget"><span data-en="Target language for suggestions">候補の言語</span>
+        <select id="menuLanguageTarget"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="manual" data-en="Other (type your own)">その他（手入力）</option></select>
+      </label>
+      <button class="btn" id="menuLanguageSuggest" type="button" data-en="Find a suggestion">候補を探す</button>
+    </div>
+    <p id="menuLanguageScope" data-en="Suggestions cover only exact matches in the built-in menu glossary. Nothing is sent anywhere. Review before printing. Ingredients and allergens are not translated.">候補は辞書に登録された品名・見出しのみです。外部送信はしません。印刷前に内容をご確認ください。原材料やアレルギー表記の翻訳には使えません。</p>
+    <label for="menuLanguageText"><span data-en="Second line (type or edit)">対訳・別言語の欄（手入力・修正可）</span>
+      <textarea id="menuLanguageText" rows="2" maxlength="160" spellcheck="false" autocomplete="off" dir="auto" aria-describedby="menuLanguageScope"></textarea>
+    </label>
+    <p id="menuLanguageStatus" role="status" aria-live="polite"></p>
+    <div class="local-actions">
+      <button class="btn" id="menuLanguageCancel" type="button" data-en="Cancel">キャンセル</button>
+      <button class="btn" id="menuLanguageApply" type="button" data-en="Add to menu" disabled>紙面に追加</button>
+    </div>
   </dialog>
   <div id="localePreview" role="status" hidden></div>
   <div id="editorUpdate"></div>
@@ -3327,6 +3389,7 @@ function ed(path,cls,ph,tag,ovKey){
   const n=el(tag||'div',cls);
   n.contentEditable='true'; n.spellcheck=false;
   n.dataset.path=path; n.dataset.ph=ph;
+  if(/(?:^shop\.nameEn$|\.(?:titleEn|desc)$)/.test(path)) n.dir='auto';
   n.innerHTML=sanitizeHTML(get(path)||'');
   if(ovKey){
     n.dataset.ovkey=ovKey;
@@ -3389,7 +3452,7 @@ function buildCat(c,ci){
   ]));
   const h=el('div','cat-head');
   h.appendChild(ed(`categories.${ci}.title`,'cat-ttl',T('カテゴリー名','Category'),'h2','cat::'+c.id+'::title'));
-  h.appendChild(ed(`categories.${ci}.titleEn`,'cat-en',T('English','Subtitle'),'span','cat::'+c.id+'::titleEn'));
+  h.appendChild(ed(`categories.${ci}.titleEn`,'cat-en',T('補足・対訳','Subtitle or translation'),'span','cat::'+c.id+'::titleEn'));
   s.appendChild(h);
   const ul=el('ul','items');
   c.items.forEach((it,ii)=>ul.appendChild(buildItem(ci,ii,it)));
@@ -3541,7 +3604,7 @@ function buildPage(p){
   }
   const hd=el('header','mhead');
   const hl=el('div','h-l');
-  hl.appendChild(ed('shop.nameEn','h-en',T('ENGLISH NAME','SUBTITLE'),'div',p+'::shop.nameEn'));
+  hl.appendChild(ed('shop.nameEn','h-en',T('店名の補足・対訳','Shop subtitle or translation'),'div',p+'::shop.nameEn'));
   hl.appendChild(ed('shop.name','h-ttl',T('店名を入力','Restaurant name'),'h1',p+'::shop.name'));
   hd.appendChild(hl);
   hd.appendChild(ed('shop.tagline','h-tag',T('ひとことキャッチコピー','Tagline'),'div',p+'::shop.tagline'));
@@ -3573,7 +3636,7 @@ function buildCoverFront(){
   if(state.hero){
     const hw=el('div','cov-img'); const im=document.createElement('img'); im.src=state.hero; hw.appendChild(im); inn.appendChild(hw);
   }
-  inn.appendChild(ed('shop.nameEn','cov-en',T('ENGLISH NAME','SUBTITLE'),'div','front::shop.nameEn'));
+  inn.appendChild(ed('shop.nameEn','cov-en',T('店名の補足・対訳','Shop subtitle or translation'),'div','front::shop.nameEn'));
   inn.appendChild(ed('shop.name','cov-title',T('店名を入力','Restaurant name'),'h1','front::shop.name'));
   inn.appendChild(ed('shop.tagline','cov-tag',T('ひとことキャッチコピー','Tagline'),'div','front::shop.tagline'));
   page.appendChild(inn);
@@ -3750,6 +3813,194 @@ stage.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.isContentEdit
       save(); flushCommit(); render();
       if(!menuEditStarted){ menuEditStarted=true; trackEvent('menu_edit_start'); }
     }
+    dialog.close();
+  };
+}
+
+/* -------- Free local menu-word suggestions (no network or plan gate) -------- */
+const MENU_WORD_LANGS=Object.freeze(['ja','en','fr','it','es','de']);
+const LOCAL_MENU_WORDS={
+  "前菜": ["Appetizers","Entrées","Antipasti","Entrantes","Vorspeisen"],
+  "スープ": ["Soup","Soupes","Zuppe","Sopas","Suppen"],
+  "サラダ": ["Salad","Salades","Insalate","Ensaladas","Salate"],
+  "一品料理": ["À la carte","À la carte","Piatti à la carte","Platos a la carta","À la carte"],
+  "メイン": ["Main dishes","Plats principaux","Piatti principali","Platos principales","Hauptgerichte"],
+  "メイン料理": ["Main dishes","Plats principaux","Piatti principali","Platos principales","Hauptgerichte"],
+  "デザート": ["Desserts","Desserts","Dolci","Postres","Desserts"],
+  "甘味": ["Sweets","Douceurs","Dolci","Dulces","Süßspeisen"],
+  "ドリンク": ["Drinks","Boissons","Bevande","Bebidas","Getränke"],
+  "飲み物": ["Drinks","Boissons","Bevande","Bebidas","Getränke"],
+  "お飲み物": ["Drinks","Boissons","Bevande","Bebidas","Getränke"],
+  "ソフトドリンク": ["Soft drinks","Boissons sans alcool","Bibite analcoliche","Refrescos","Alkoholfreie Getränke"],
+  "ランチ": ["Lunch","Déjeuner","Pranzo","Almuerzo","Mittagessen"],
+  "ディナー": ["Dinner","Dîner","Cena","Cena","Abendessen"],
+  "朝食": ["Breakfast","Petit-déjeuner","Colazione","Desayuno","Frühstück"],
+  "季節のおすすめ": ["Seasonal specials","Suggestions de saison","Specialità di stagione","Sugerencias de temporada","Saisonale Empfehlungen"],
+  "お子様メニュー": ["Kids' menu","Menu enfant","Menu per bambini","Menú infantil","Kindermenü"],
+  "コーヒー": ["Coffee","Café","Caffè","Café","Kaffee"],
+  "ホットコーヒー": ["Hot coffee","Café chaud","Caffè caldo","Café caliente","Heißer Kaffee"],
+  "アイスコーヒー": ["Iced coffee","Café glacé","Caffè freddo","Café con hielo","Kaffee auf Eis"],
+  "エスプレッソ": ["Espresso","Expresso","Espresso","Espresso","Espresso"],
+  "カプチーノ": ["Cappuccino","Cappuccino","Cappuccino","Capuchino","Cappuccino"],
+  "カフェラテ": ["Caffè latte","Caffè latte","Caffellatte","Café latte","Caffè Latte"],
+  "紅茶": ["Black tea","Thé noir","Tè nero","Té negro","Schwarzer Tee"],
+  "アイスティー": ["Iced tea","Thé glacé","Tè freddo","Té helado","Eistee"],
+  "緑茶": ["Green tea","Thé vert","Tè verde","Té verde","Grüner Tee"],
+  "抹茶": ["Matcha","Matcha","Matcha","Matcha","Matcha"],
+  "烏龍茶": ["Oolong tea","Thé oolong","Tè oolong","Té oolong","Oolong-Tee"],
+  "オレンジジュース": ["Orange juice","Jus d'orange","Succo d'arancia","Zumo de naranja","Orangensaft"],
+  "りんごジュース": ["Apple juice","Jus de pomme","Succo di mela","Zumo de manzana","Apfelsaft"],
+  "炭酸水": ["Sparkling water","Eau gazeuse","Acqua frizzante","Agua con gas","Sprudelwasser"],
+  "水": ["Water","Eau","Acqua","Agua","Wasser"],
+  "枝豆": ["Edamame","Edamame","Edamame","Edamame","Edamame"],
+  "白ごはん": ["Steamed white rice","Riz blanc nature","Riso bianco al vapore","Arroz blanco al vapor","Gedämpfter weißer Reis"],
+  "白ご飯": ["Steamed white rice","Riz blanc nature","Riso bianco al vapore","Arroz blanco al vapor","Gedämpfter weißer Reis"],
+  "味噌汁": ["Miso soup","Soupe miso","Zuppa di miso","Sopa de miso","Misosuppe"],
+  "みそ汁": ["Miso soup","Soupe miso","Zuppa di miso","Sopa de miso","Misosuppe"],
+  "焼き鳥": ["Yakitori","Yakitori","Yakitori","Yakitori","Yakitori"],
+  "寿司": ["Sushi","Sushi","Sushi","Sushi","Sushi"],
+  "刺身": ["Sashimi","Sashimi","Sashimi","Sashimi","Sashimi"],
+  "ラーメン": ["Ramen","Ramen","Ramen","Ramen","Ramen"],
+  "うどん": ["Udon","Udon","Udon","Udon","Udon"],
+  "そば": ["Soba","Soba","Soba","Soba","Soba"],
+  "天ぷら": ["Tempura","Tempura","Tempura","Tempura","Tempura"],
+  "餃子": ["Gyoza","Gyoza","Gyoza","Gyoza","Gyoza"],
+  "チャーハン": ["Fried rice","Riz sauté","Riso saltato","Arroz frito","Gebratener Reis"],
+  "卵焼き": ["Tamagoyaki","Tamagoyaki","Tamagoyaki","Tamagoyaki","Tamagoyaki"],
+  "とうふ": ["Tofu","Tofu","Tofu","Tofu","Tofu"],
+  "豆腐": ["Tofu","Tofu","Tofu","Tofu","Tofu"],
+  "トースト": ["Toast","Pain grillé","Pane tostato","Tostada","Toast"],
+  "アイスクリーム": ["Ice cream","Glace","Gelato","Helado","Speiseeis"],
+  "バニラアイス": ["Vanilla ice cream","Glace à la vanille","Gelato alla vaniglia","Helado de vainilla","Vanilleeis"],
+  "チョコレートケーキ": ["Chocolate cake","Gâteau au chocolat","Torta al cioccolato","Tarta de chocolate","Schokoladenkuchen"],
+  "チーズケーキ": ["Cheesecake","Cheesecake","Cheesecake","Tarta de queso","Käsekuchen"],
+  "シフォンケーキ": ["Chiffon cake","Gâteau chiffon","Chiffon cake","Pastel chiffon","Chiffon-Kuchen"],
+  "抹茶プリン": ["Matcha pudding","Pudding au matcha","Budino al matcha","Pudin de matcha","Matcha-Pudding"]
+};
+function menuWordKey(value,locale){return value.normalize('NFC').trim().toLocaleLowerCase(locale);}
+function menuWordSuggestion(source,sourceLocale,targetLocale){
+  const from=MENU_WORD_LANGS.indexOf(sourceLocale), to=MENU_WORD_LANGS.indexOf(targetLocale);
+  if(from<0 || to<0 || from===to || typeof source!=='string' || source.length>80) return '';
+  const term=menuWordKey(source,sourceLocale);
+  if(!term)return '';
+  let result='';
+  for(const [ja,translations] of Object.entries(LOCAL_MENU_WORDS)){
+    const row=[ja,...translations];
+    if(menuWordKey(row[from],sourceLocale)!==term) continue;
+    // Multiple exact labels are fine only when they map to the same target text.
+    if(result && result!==row[to]) return '';
+    result=row[to];
+  }
+  return result;
+}
+function localMenuText(html){
+  if(typeof html!=='string') return '';
+  const t=document.createElement('template');
+  t.innerHTML=html;
+  return t.content.textContent;
+}
+function localSecondLine(value){
+  return String(value).replace(/[\r\n\t]+/g,' ').trim();
+}
+{
+  const dialog=$('#menuLanguageDialog'), trigger=$('#menuLanguageOpen'), field=$('#menuLanguageField');
+  const source=$('#menuLanguageSource'), target=$('#menuLanguageTarget'), text=$('#menuLanguageText'), suggest=$('#menuLanguageSuggest');
+  const apply=$('#menuLanguageApply'), message=$('#menuLanguageStatus'), original=$('#menuLanguageOriginal');
+  let fields=[], snapshot=null, selected=null;
+  const dirty=()=>selected && selected.targetText==='' && localSecondLine(text.value)!=='';
+  const refresh=()=>{apply.disabled=!dirty();};
+  const refreshSuggest=()=>{
+    suggest.disabled=text.readOnly || !selected?.canSuggest || !selected.sourceText ||
+      target.value==='manual' || source.value===target.value;
+  };
+  function details(){
+    selected=fields[Number(field.value)] || null;
+    original.textContent=selected ? selected.sourceText : '';
+    original.hidden=!original.textContent;
+    text.value=selected ? selected.targetText : '';
+    text.readOnly=!selected || selected.targetText!=='';
+    refreshSuggest();
+    message.textContent=!selected?'':text.readOnly
+      ?T('この欄にはすでに内容があります。変更する場合は紙面で直接編集してください。','This field already contains text. To change it, edit it directly on the page.')
+      :(!selected.canSuggest?T('店名は手入力してください。','Type the other name yourself.'):'');
+    refresh();
+  }
+  trigger.onclick=()=>{
+    if(stage.inert || dialog.open || $('dialog[open]') || $('.mask.on')) return;
+    snapshot=state;
+    fields=[]; field.replaceChildren();
+    const add=(parent,label,record,sourceKey,destinationKey,canSuggest=true)=>{
+      const sourceText=localMenuText(record[sourceKey]), targetText=localMenuText(record[destinationKey]);
+      // Stored formatting or non-string legacy values also take precedence. Never overwrite silently.
+      const occupied=record[destinationKey]!=null && record[destinationKey]!=='';
+      const option=document.createElement('option');
+      option.value=String(fields.length);
+      option.textContent=label+(sourceText.trim()?'：'+Array.from(sourceText.trim()).slice(0,92).join(''):'');
+      parent.append(option);
+      fields.push({record,sourceKey,destinationKey,sourceText,
+        sourceRaw:record[sourceKey], targetRaw:record[destinationKey],
+        targetText:occupied?(targetText||'…'):'', canSuggest});
+    };
+    add(field,T('店名の補足','Shop subtitle'),state.shop,'name','nameEn',false);
+    state.categories.forEach((cat,c)=>{
+      add(field,T('見出し','Section')+' '+(c+1),cat,'title','titleEn');
+      const group=document.createElement('optgroup');
+      group.label=T('品名','Items')+' '+(c+1);
+      cat.items.forEach((item,i)=>add(group,(c+1)+'-'+(i+1),item,'name','desc'));
+      if(group.childElementCount) field.append(group);
+    });
+    field.value=String(Math.max(0,fields.findIndex(f=>!f.targetText&&f.canSuggest&&f.sourceText)));
+    source.value='ja'; target.value='en';
+    details();
+    dialog.lang=window.MENUFITS_LANG==='ja'?'ja':'en';
+    dialog.showModal();
+    dialog.scrollTop=0;
+  };
+  field.onchange=details;
+  source.onchange=target.onchange=()=>{
+    refreshSuggest();
+    if(!text.readOnly) message.textContent='';
+  };
+  text.oninput=refresh;
+  suggest.onclick=()=>{
+    if(suggest.disabled||text.readOnly) return;
+    if(text.value.trim()){
+      message.textContent=T('入力欄を空にすると候補を表示できます。','Clear the text box to show a suggestion.');
+      return;
+    }
+    const proposal=menuWordSuggestion(selected.sourceText,source.value,target.value);
+    if(proposal){text.value=proposal;text.focus();refresh();}
+    message.textContent=proposal
+      ?T('候補を確認し、必要なら直してから追加してください。','Review or edit the suggestion before adding it.')
+      :T('一致する候補がありません。対訳欄に手入力できます。','No exact match. You can type your own second line.');
+  };
+  $('#menuLanguageCancel').onclick=()=>dialog.close();
+  dialog.addEventListener('keydown',e=>e.stopPropagation());
+  dialog.addEventListener('close',()=>{
+    if(dialog.open) return; // A close event is queued; a quick reopen already reset the controls.
+    snapshot=null; selected=null; fields=[]; field.replaceChildren(); text.value=''; original.textContent='';
+    trigger.focus({preventScroll:true});
+  });
+  apply.onclick=()=>{
+    if(!dirty()) return;
+    if(snapshot!==state || selected.record[selected.sourceKey]!==selected.sourceRaw ||
+        selected.record[selected.destinationKey]!==selected.targetRaw ||
+        ![state.shop,...state.categories,...state.categories.flatMap(cat=>cat.items)].includes(selected.record)){
+      message.textContent=T('編集内容が変わりました。開き直してから追加してください。','The menu changed. Reopen this tool before adding text.');
+      apply.disabled=true;return;
+    }
+    const value=localSecondLine(text.value);
+    if(value.length>160) return;
+    flushCommit();
+    const {record,destinationKey,targetRaw}=selected;
+    record[destinationKey]=escHTML(value);
+    if(!persistMenu().ok){
+      if(targetRaw===undefined) delete record[destinationKey]; else record[destinationKey]=targetRaw;
+      message.textContent=T('保存できなかったため追加していません。入力内容はこの画面に残しています。','The line was not added because saving failed. Your text is still in this dialog.');
+      return;
+    }
+    commitHistory(); render();
+    toast(T('対訳を追加しました。「元に戻す」で取り消せます。','Added the second line. Use Undo to remove it.'));
     dialog.close();
   };
 }
