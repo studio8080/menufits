@@ -19,7 +19,8 @@ function harness(options = {}) {
     querySelector: () => ({href: options.canonical || config.origin + '/guide.html'}),
     querySelectorAll: () => links,
     addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); }};
-  const win = {trackEvent: (name, params) => events.push({name, params}), ...options.window};
+  const win = {trackEvent: (name, params) => events.push({name, params}),
+    MenuFitsAnalytics:{active:()=>options.consent!==false && storage[config.optOut]!=='1'},...options.window};
   const IO = options.noObserver ? undefined : function (fn) {
     intersection = fn;
     this.observe = () => {}; this.unobserve = () => {};
@@ -97,4 +98,13 @@ test('without IntersectionObserver clicks work and no views are fabricated', () 
 test('analytics failure does not interrupt link handling', () => {
   const h = harness({window: {trackEvent: () => {throw Error('blocked');}}});
   assert.doesNotThrow(() => h.emit('click'));
+});
+
+test('no consent or controller means no measurement, even with an available vendor alias', () => {
+  const noConsent=harness({consent:false});
+  noConsent.intersect(1);noConsent.tick(2000);noConsent.emit('click');
+  assert.deepEqual(noConsent.events,[]);
+  const noController=harness({window:{MenuFitsAnalytics:undefined,gtag(){throw Error('must not call vendor directly');}}});
+  noController.intersect(1);noController.tick(2000);noController.emit('click');
+  assert.deepEqual(noController.events,[]);
 });

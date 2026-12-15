@@ -8,8 +8,9 @@
   window.__kokoRevenueMetrics = true;
   var records = new Map();
   function blocked() {
+    if (!window.MenuFitsAnalytics || !window.MenuFitsAnalytics.active()) return true;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
-    try { return localStorage.getItem(CFG.optOut) === '1'; } catch (e) { return true; }
+    try { localStorage.getItem(CFG.optOut); return false; } catch (e) { return true; }
   }
   function adBlocked() {
     try {
@@ -50,7 +51,6 @@
     if (blocked() || (info.action === 'affiliate' && adBlocked())) return;
     try {
       if (typeof window.trackEvent === 'function') window.trackEvent(name, info.params);
-      else if (typeof window.gtag === 'function') window.gtag('event', name, info.params);
     } catch (e) { /* Measurement never interrupts a link or editor. */ }
   }
   function eligible(record) {

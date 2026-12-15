@@ -88,17 +88,8 @@
       オフラインでも編集・印刷はできますが、書体は端末標準のものに置き換わります。</p>
 
     <h3>2. アクセス解析（Google Analytics 4）</h3>
-    <p>どのページがどれくらい見られているか、どの機能が使われているかを把握するために
-      Google Analytics 4 を利用します。通信時にはGoogleにIPアドレスが伝わりますが、Googleは<a href="https://support.google.com/analytics/answer/11598602?hl=ja" target="_blank" rel="noopener">GA4でIPアドレスを記録・保存しない</a>と説明しています。
-      <b>入力されたメニューの内容・写真・店名などが送信されることはありません。</b>
-      日本語版と英語版を見分けるため、表示言語（日本語／英語）も送信します。
-      EEA・英国・スイスからのアクセスでは、解析用の Cookie を既定で使いません（Google の同意モード。地域は Google がIPアドレスから判定します）。</p>
-    <p>次の場合、解析は一切動作せず、外部への通信も発生しません。</p>
-    <ul>
-      <li>下のオプトアウト設定を「送信しない」にしているとき</li>
-      <li>ブラウザの「Do Not Track」を有効にしているとき</li>
-      <li>ブラウザの拡張機能などで、解析用のスクリプトが読み込めないとき</li>
-    </ul>
+    <p><b>アクセス解析は初期状態でオフです。</b>「解析を許可する」を選んだ場合に限り、Google Analytics を読み込みます。「解析をオフにする」でいつでも撤回できます。ブラウザの Do Not Track / Global Privacy Control は、許可より優先されます。</p>
+    <p>改善に使うのは、閲覧したページのパス、表示言語、公開ボタンの操作などです。URL のクエリとアンカー、メニュー本文・写真・店名、購入やライセンスの情報は計測イベントに含めません。広告向けの Google のシグナルやパーソナライズは無効です。通信時にIPアドレスがGoogleに伝わりますが、Googleは<a href="https://support.google.com/analytics/answer/11598602?hl=ja" target="_blank" rel="noopener noreferrer">GA4ではIPアドレスを記録・保存しない</a>と説明しています。</p>
 
     <h3>3. 決済（Stripe）</h3>
     <p>有料の「MenuFits Pro」を購入する場合にのみ、決済代行の
@@ -121,23 +112,21 @@
     <p>次の場合、広告は表示されず、広告事業者への通信も発生しません。</p>
     <ul>
       <li><b>MenuFits Pro を購入済みのとき</b>（このブラウザにライセンスキーが保存されている場合）</li>
-      <li>下のオプトアウト設定を「送信しない」にしているとき</li>
+      <li>下の設定で明示的に解析をオフにしたとき、または以前のオプトアウト設定があるとき（解析を許可しても広告の停止設定は解除されません）</li>
       <li>ブラウザの「Do Not Track」を有効にしているとき</li>
     </ul>
     <p>アプリ本体（メニューの編集画面）には広告を出しません。</p>
   </section>
 
-  <section class="card">
-    <h2>アクセス解析のオプトアウト</h2>
-    <p>このブラウザからの解析データの送信を、いつでも止められます。設定はこのブラウザにのみ保存されます。</p>
-    <div id="optoutBox" style="margin-top:18px">
-      <p>広告のリンクが半分以上表示された状態が1秒続いた回数、広告の掲載位置・広告主の識別名・クリックをGoogleアナリティクスへ送信し、掲載内容の改善に利用します。広告事業者の請求対象となる表示回数とは異なります。入力内容、ライセンスキー、広告リンクの追跡パラメータはこの計測に含めません。記事からアプリ・料金案内への移動も集計します。解析を停止した場合、この計測も停止します。</p>
-      <p id="optoutState" style="font-weight:700;color:#2b2820">読み込み中…</p>
-      <button class="btn" id="optoutBtn" type="button">切り替える</button>
+  <section class="card" id="analytics-settings" aria-labelledby="analytics-settings-title">
+    <h2 id="analytics-settings-title" data-consent-heading>アクセス解析の設定</h2>
+    <p data-consent-intro>許可するまで Google Analytics は読み込まれません。設定はこのブラウザだけに保存され、いつでも変更できます。</p>
+    <p data-consent-state role="status">解析はオフです。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn" type="button" style="min-height:44px;white-space:normal" data-consent-allow hidden>解析を許可する</button>
+      <button class="btn" type="button" style="min-height:44px;white-space:normal" data-consent-deny hidden>解析をオフにする</button>
     </div>
-    <div class="note plain" style="margin-top:20px">
-      ブラウザの「Do Not Track」を有効にしている場合は、この設定にかかわらず送信されません。
-    </div>
+    <p>解析を許可しても、広告向けの同意にはなりません。広告リンクや外部フォントについては、上の各項目をご確認ください。</p>
   </section>
 
   <section class="card">
@@ -224,30 +213,6 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  var K='menufitsAnalyticsOptOut';
-  var state=document.getElementById('optoutState');
-  var btn=document.getElementById('optoutBtn');
-  function isOut(){ try{ return localStorage.getItem(K)==='1'; }catch(e){ return false; } }
-  function draw(){
-    var out=isOut();
-    state.textContent = out ? '現在：このブラウザからは送信しません' : '現在：このブラウザからは送信します';
-    btn.textContent   = out ? '送信を許可する' : '送信を止める';
-  }
-  btn.onclick=function(){
-    try{
-      if(isOut()) localStorage.removeItem(K); else localStorage.setItem(K,'1');
-    }catch(e){
-      state.textContent='このブラウザでは設定を保存できません（プライベートモードなど）';
-      return;
-    }
-    draw();
-    state.textContent += '（次にページを開いたときから反映されます）';
-  };
-  try{ draw(); }catch(e){ document.getElementById('optoutBox').style.display='none'; }
-})();
-</script>
 <!-- koko-ask-chatgpt -->
 <script data-product="menufits">
 /* Public-page question handoff. No API, account token, storage or page-body collection. */
