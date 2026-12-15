@@ -109,8 +109,8 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"Is MenuFits free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Making a menu and saving it as an A4 PDF is free, with no sign-up, no watermark and no limit on exports. MenuFits Pro is an optional one-time upgrade for more designs, covers and booklets."}},
- {"@type":"Question","name":"Do I need to read Japanese?","acceptedAnswer":{"@type":"Answer","text":"No. The editor is in English. You type or paste the Japanese names yourself and choose the Japanese and Latin typefaces separately. Have a Japanese speaker check dish names before printing."}},
- {"@type":"Question","name":"Can I print on US Letter paper?","acceptedAnswer":{"@type":"Answer","text":"Pages are A4. On US Letter paper, choose Fit to page in the print dialog (about 94%)."}},
+ {"@type":"Question","name":"Do I need to read Japanese?","acceptedAnswer":{"@type":"Answer","text":"No. You can use the editor in English or Japanese. Eight other interface languages are in preview. You can type or paste menu text in your own language; changing the interface language does not translate your menu or convert prices. Check the wording and font before printing."}},
+ {"@type":"Question","name":"Can I print on US Letter paper?","acceptedAnswer":{"@type":"Answer","text":"Pages are designed for A4 (210 × 297 mm). To print on US Letter, use Fit to page if available and check the preview. The final scale depends on the print settings and printer margins."}},
  {"@type":"Question","name":"Where is my menu stored?","acceptedAnswer":{"@type":"Answer","text":"Only in your browser. Nothing you type or upload is sent to our servers. Save a .json file to back it up or move it to another computer."}},
  {"@type":"Question","name":"Can I get a refund?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ask within 14 days of purchase for a full refund. A refunded key can no longer be activated on new devices."}},
  {"@type":"Question","name":"Can I use the menus commercially?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print and use them in your restaurant freely. Please do not resell or redistribute the tool itself."}}
@@ -258,7 +258,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
       <div class="n">STEP 3</div>
       <h3>Save as PDF</h3>
       <p>Press <b>PDF / Print</b>, choose <b>Save as PDF</b> and tick <b>Background graphics</b>.
-        The page comes out exactly A4. On US Letter paper, choose <b>Fit to page</b>.</p>
+        MenuFits lays out pages in A4. In the print preview, choose A4 for actual-size output or <b>Fit to page</b> for US Letter.</p>
     </div>
     <div class="note plain">
       <b>Check the Japanese before you print.</b> Machine translation often mangles dish names.
@@ -336,10 +336,9 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     <p>Yes. Making a menu and saving it as an A4 PDF is free, with no sign-up, no watermark and no limit on exports.
       MenuFits Pro is an optional one-time upgrade for more designs, covers and booklets.</p>
     <h3>Do I need to read Japanese?</h3>
-    <p>No. The editor is in English. You type or paste the Japanese names yourself and choose the Japanese and Latin typefaces separately.
-      Have a Japanese speaker check dish names before printing.</p>
+    <p>No. You can use the editor in English or Japanese. Eight other interface languages are in preview. You can type or paste menu text in your own language; changing the interface language does not translate your menu or convert prices. Check the wording and font before printing.</p>
     <h3>Can I print on US Letter paper?</h3>
-    <p>Pages are A4. On US Letter paper, choose <b>Fit to page</b> in the print dialog (about 94%).</p>
+    <p>Pages are designed for A4 (210 × 297 mm). To print on US Letter, use <b>Fit to page</b> if available and check the preview. The final scale depends on the print settings and printer margins.</p>
     <h3>Where is my menu stored?</h3>
     <p>Only in your browser. Nothing you type or upload is sent to our servers.
       Clearing your browser data clears the menu too, so save a <b>.json file</b> as a backup.</p>
@@ -352,9 +351,11 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     <p>Yes. Enter the same MenuFits license key in each browser. Chrome and Edge on the same computer use two of your five activation slots. Menus do not sync automatically between browsers: save a JSON file and open it in the other browser. MenuFits and MiseFits have separate license keys.</p>
     <h3>What happens if I clear browser data or lose my key?</h3>
     <p>Clearing site data removes locally saved menus and Pro activation. Keep a JSON backup and your license email. Entering your key again uses a new activation slot; if you reach the five-slot limit, contact <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> with the email address used for purchase. Private browsing may not retain your work after the session ends. Do not publish your license key or payment confirmation URL.</p>
-    <h3>Which browser should I use?</h3>
-    <p>We recommend the latest Chrome or Edge on a computer. Typefaces load from the internet, so use MenuFits online. If saving or printing does not work inside a social or other app, open this site directly in Chrome or Edge.</p>
-    <p>For PDF export, enable Background graphics and select A4, no margins and 100% scale. On US Letter, select Fit to page instead. Auto-saved work is separate on each device and browser; save a JSON file as a backup.</p>
+    <h3 id="environment">What devices and browsers can I use?</h3>
+    <p><b>Web editor:</b> For detailed editing and printing, we recommend a current version of Chrome or Edge on a Windows PC or Mac. On iPhone and iPad, try the web editor in Safari; on Android, try it in Chrome. Start with a free sample if you use Safari, Firefox or a phone. File saving, print controls and typefaces can vary by browser, operating system and device.</p>
+    <p><b>Opening from another app:</b> Use “Open in browser” to switch to your regular browser before editing. Drafts are kept in that browser profile, not synced to other browsers or devices. Export a JSON copy before switching. Clearing site data or closing a private browsing session may erase the draft.</p>
+    <p><b>Fonts and printing:</b> Web fonts load online; check the preview in case a font is replaced. Use PDF / Print and select A4, 100% scale and no margins if available. Turn on background printing where offered. Choose Fit to page on US Letter and check the preview. If your phone does not offer the controls you need, use a desktop browser.</p>
+    <p><b>Android app:</b> The native app is separate from this website. A web browser on iPhone or iPad is not the Android app, and web drafts are not shared with it.</p>
   </section>
 
   <section class="cta">
