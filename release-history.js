@@ -1,4 +1,4 @@
-/* Translations are editorial copy for the four newest entries, keyed by stable release ID. */
+/* Translations are editorial copy for the five newest entries, keyed by stable release ID. */
 (() => {
   'use strict';
   const copy={
@@ -28,7 +28,10 @@
     "10 new international typefaces",
     "In the web editor, choose from 10 free international typefaces for the main text and second line.",
     "Use Latin Extended, Greek, Cyrillic, Japanese, Korean, Simplified or Traditional Chinese, Arabic, Devanagari and Thai. Check Preview before printing.",
-    "Some rare characters and variants depend on the fonts available on your device. Check the PDF, including the prices, when mixing scripts. Changing the font does not translate your text."
+    "Some rare characters and variants depend on the fonts available on your device. Check the PDF, including the prices, when mixing scripts. Changing the font does not translate your text.",
+    "Improved JSON menu import",
+    "When you reopen a menu from a JSON file in the web editor, supported formatting such as bold and underlining is kept.",
+    "If you cancel or the import can’t finish, your current menu and its undo history stay in place."
   ],
   "fr": [
     "Notes de version",
@@ -56,7 +59,10 @@
     "10 nouvelles polices internationales",
     "Dans l’éditeur web, choisissez parmi 10 polices internationales gratuites pour le texte principal et la deuxième ligne.",
     "Polices pour le latin étendu, le grec, le cyrillique, le japonais, le coréen, le chinois simplifié et traditionnel, l’arabe, le devanagari et le thaï. Vérifiez l’aperçu avant d’imprimer.",
-    "Pour certains caractères rares, la police dépend de votre appareil. Vérifiez le PDF, prix compris, si vous combinez plusieurs écritures. Changer de police ne traduit pas votre texte."
+    "Pour certains caractères rares, la police dépend de votre appareil. Vérifiez le PDF, prix compris, si vous combinez plusieurs écritures. Changer de police ne traduit pas votre texte.",
+    "Ouverture améliorée des menus JSON",
+    "Dans l’éditeur web, les menus rouverts depuis un fichier JSON conservent les mises en forme prises en charge, comme le gras et le soulignement.",
+    "Si vous annulez l’ouverture ou si elle n’aboutit pas, le menu en cours et son historique d’annulation sont conservés."
   ],
   "it": [
     "Note di rilascio",
@@ -84,7 +90,10 @@
     "10 nuovi caratteri internazionali",
     "Nell’editor web puoi scegliere 10 caratteri internazionali gratuiti per il testo principale e la seconda riga.",
     "Latino esteso, greco, cirillico, giapponese, coreano, cinese semplificato e tradizionale, arabo, devanagari e thailandese. Controlla l’anteprima prima di stampare.",
-    "Alcuni caratteri rari e varianti dipendono dalle risorse del dispositivo. Se usi più scritture, controlla anche i prezzi nel PDF. Cambiare carattere non traduce il testo."
+    "Alcuni caratteri rari e varianti dipendono dalle risorse del dispositivo. Se usi più scritture, controlla anche i prezzi nel PDF. Cambiare carattere non traduce il testo.",
+    "Apertura dei menu JSON migliorata",
+    "Nell’editor web, quando riapri un menu da un file JSON, la formattazione supportata, come il grassetto e la sottolineatura, viene conservata.",
+    "Se annulli l’apertura o non va a buon fine, il menu che stai modificando e la cronologia di annullamento restano invariati."
   ],
   "es": [
     "Notas de la versión",
@@ -112,7 +121,10 @@
     "10 nuevas fuentes internacionales",
     "En el editor web puedes elegir 10 fuentes internacionales gratis para el texto principal y la segunda línea.",
     "Fuentes para latín extendido, griego, cirílico, japonés, coreano, chino simplificado y tradicional, árabe, devanagari y tailandés. Revisa la vista previa antes de imprimir.",
-    "Algunos caracteres raros dependen de las fuentes de tu dispositivo. Revisa el PDF y los precios si combinas escrituras. Cambiar la fuente no traduce el texto."
+    "Algunos caracteres raros dependen de las fuentes de tu dispositivo. Revisa el PDF y los precios si combinas escrituras. Cambiar la fuente no traduce el texto.",
+    "Mejoras al abrir menús JSON",
+    "En el editor web, los menús que vuelves a abrir desde un archivo JSON conservan los formatos compatibles, como la negrita y el subrayado.",
+    "Si cancelas la apertura o no se completa, se conservan el menú que estás editando y los cambios que puedes deshacer."
   ],
   "de": [
     "Versionshinweise",
@@ -140,7 +152,10 @@
     "10 neue internationale Schriften",
     "Im Web-Editor stehen 10 kostenlose internationale Schriften für Haupttext und zweite Zeile zur Wahl.",
     "Für erweitertes Latein, Griechisch, Kyrillisch, Japanisch, Koreanisch, vereinfachtes und traditionelles Chinesisch, Arabisch, Devanagari und Thai. Prüfe vor dem Drucken die Vorschau.",
-    "Seltene Zeichen und Varianten hängen von den verfügbaren Schriften auf deinem Gerät ab. Prüfe bei gemischten Schriftsystemen das PDF einschließlich der Preise. Die Schriftauswahl übersetzt deine Texte nicht."
+    "Seltene Zeichen und Varianten hängen von den verfügbaren Schriften auf deinem Gerät ab. Prüfe bei gemischten Schriftsystemen das PDF einschließlich der Preise. Die Schriftauswahl übersetzt deine Texte nicht.",
+    "Verbesserter Import für JSON-Speisekarten",
+    "Beim Öffnen einer Speisekarte aus einer JSON-Datei bleiben im Web-Editor unterstützte Formatierungen erhalten, etwa Fettdruck und Unterstreichungen.",
+    "Wenn du den Import abbrichst oder er nicht abgeschlossen wird, bleiben dein aktueller Entwurf und die Schritte zum Rückgängigmachen erhalten."
   ],
   "pt-BR": [
     "Notas da versão",
@@ -168,7 +183,10 @@
     "10 novas fontes internacionais",
     "No editor web, escolha entre 10 fontes internacionais gratuitas para o texto principal e a segunda linha.",
     "Para latim estendido, grego, cirílico, japonês, coreano, chinês simplificado e tradicional, árabe, devanágari e tailandês. Confira a prévia antes de imprimir.",
-    "Alguns caracteres raros e variantes dependem das fontes disponíveis no seu dispositivo. Se misturar escritas, confira o PDF, incluindo os preços. Trocar a fonte não traduz o texto."
+    "Alguns caracteres raros e variantes dependem das fontes disponíveis no seu dispositivo. Se misturar escritas, confira o PDF, incluindo os preços. Trocar a fonte não traduz o texto.",
+    "Melhorias ao abrir cardápios em JSON",
+    "No editor web, a formatação compatível, como negrito e sublinhado, é mantida ao reabrir um cardápio de um arquivo JSON.",
+    "Se você cancelar a abertura ou se ela não for concluída, o cardápio em edição e o histórico de ações que podem ser desfeitas ficam como estavam."
   ],
   "ko": [
     "업데이트 내역",
@@ -196,7 +214,10 @@
     "다국어 글꼴 10종 추가",
     "웹 편집기에서 본문과 보조 줄에 쓸 다국어 글꼴 10종을 무료로 선택할 수 있습니다.",
     "확장 라틴 문자, 그리스 문자, 키릴 문자, 일본어, 한국어, 중국어 간체·번체, 아랍 문자, 데바나가리 문자, 태국 문자를 지원합니다. 인쇄 전에 미리 보기를 확인하세요.",
-    "드문 글자와 이체자는 기기에 설치된 글꼴에 따라 다릅니다. 여러 문자를 섞어 쓸 때는 가격도 함께 PDF에서 확인하세요. 글꼴을 바꿔도 원문은 번역되지 않습니다."
+    "드문 글자와 이체자는 기기에 설치된 글꼴에 따라 다릅니다. 여러 문자를 섞어 쓸 때는 가격도 함께 PDF에서 확인하세요. 글꼴을 바꿔도 원문은 번역되지 않습니다.",
+    "JSON으로 저장한 메뉴판 불러오기 개선",
+    "웹 편집기에서 JSON 파일로 저장한 메뉴판을 다시 열어도 굵게, 밑줄 등 지원되는 서식이 유지됩니다.",
+    "불러오기를 취소했거나 완료되지 않은 경우에도 편집 중인 메뉴판과 실행 취소 기록은 그대로 유지됩니다."
   ],
   "zh-Hans": [
     "更新日志",
@@ -224,7 +245,10 @@
     "新增 10 款国际字体",
     "在网页版编辑器中，正文和第二行均可免费选择 10 款国际字体。",
     "支持扩展拉丁字母、希腊字母、西里尔字母、日文、韩文、简繁中文、阿拉伯文、天城文和泰文。打印前请先预览。",
-    "部分生僻字与异体字需使用设备上的字体。混排时请检查 PDF，包括价格。更换字体不会翻译文字。"
+    "部分生僻字与异体字需使用设备上的字体。混排时请检查 PDF，包括价格。更换字体不会翻译文字。",
+    "改进 JSON 菜单导入",
+    "在网页版编辑器中重新打开 JSON 菜单时，粗体、下划线等受支持的格式会保留。",
+    "如果取消或未能完成导入，正在编辑的菜单和撤销记录会保留。"
   ],
   "zh-Hant": [
     "更新紀錄",
@@ -252,7 +276,10 @@
     "新增 10 款國際字型",
     "在網頁版編輯器中，正文與第二行皆可免費選擇 10 款國際字型。",
     "支援擴充拉丁字母、希臘字母、西里爾字母、日文、韓文、簡繁中文、阿拉伯文、天城文與泰文。列印前請先預覽。",
-    "部分罕用字及異體字須使用裝置上的字型。混排時請檢查 PDF，包含價格。更換字型不會翻譯文字。"
+    "部分罕用字及異體字須使用裝置上的字型。混排時請檢查 PDF，包含價格。更換字型不會翻譯文字。",
+    "改善 JSON 菜單匯入",
+    "在網頁版編輯器中重新開啟 JSON 菜單時，粗體、底線等支援的格式會保留。",
+    "若取消匯入或匯入未完成，編輯中的菜單和復原記錄仍會保留。"
   ]
 };
   const language=document.getElementById('historyLanguage');
@@ -263,6 +290,7 @@
   const fallback=document.getElementById('older-releases-language');
   // [stable anchor, localized title position, body paragraph count]
   const entries=[
+    ['2026-12-15-json-menu-import',26,2],
     ['2026-12-15-world-fonts',22,3],
     ['2026-12-15-menu-wording',12,3],
     ['2026-12-15-editor-home',16,1],

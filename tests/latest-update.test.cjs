@@ -32,21 +32,21 @@ test('narrow layouts retain separate links to updates, not optional navigation i
 const historyScript=read('release-history.js');
 const languages=['ja','en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
 
-test('the current four recent releases carry complete and genuine text in every language',()=>{
+test('the current five recent releases carry complete and genuine text in every language',()=>{
   const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
   assert.deepEqual(Object.keys(rows),languages.slice(1));
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
   const englishTitle=english.match(/<strong>([^<]+)<\/strong>/)[1];
-  assert.equal(rows.en[22],englishTitle);
+  assert.equal(rows.en[26],englishTitle);
   for(const [i,key] of Object.keys(banners).entries()){
-    assert.equal(rows[key][22],banners[key][8],key);
-    assert.equal(rows[key][22],editor[englishTitle][i],key);
+    assert.equal(rows[key][26],banners[key][8],key);
+    assert.equal(rows[key][26],editor[englishTitle][i],key);
   }
-  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,4);
+  const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,5);
   for(const [_,id] of recent)assert.ok(historyScript.includes("['"+id+"',"),id);
   for(const [key,words] of Object.entries(rows)){
-    assert.equal(words.length,26,key);
+    assert.equal(words.length,29,key);
     assert.match(words[23],/10/);
     assert.ok(words.every(w=>typeof w==='string'&&w.trim()),key);
     assert.match(words[13],/56/);
@@ -68,4 +68,72 @@ test('history routes preserve the existing anchor scheme, canonical, and explici
   assert.doesNotMatch(historyScript,/\.innerHTML|document\.write|insertAdjacentHTML/);
   assert.match(ja,/const releasePath = historyPath \+ '#' \+ releaseId/);
   assert.match(en,/link\.searchParams\.set\('lang',historyLocale\)/);
+});
+
+
+test('all new headlines and body lines agree across both home routes and history',()=>{
+  const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
+  const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
+  const bodies=JSON.parse(en.match(/const releaseCopy=(\{[^\n]+\});/)[1]);
+  const firstCard=history.match(/<section class="card" aria-labelledby="2026-12-15-json-menu-import">[\s\S]*?<\/section>/)[0];
+  const jaBody=[...notice.matchAll(/<div>([^<]+)<\/div>/g)].map(x=>x[1]);
+  const enBody=[...english.matchAll(/<div>([^<]+)<\/div>/g)].map(x=>x[1]);
+  assert.equal(jaBody.length,2);
+  assert.deepEqual([...firstCard.matchAll(/<li><span class="tag imp">IMPROVED<\/span><span>([^<]+)<\/span><\/li>/g)].map(x=>x[1]),jaBody);
+  assert.deepEqual(rows.en.slice(27),enBody);
+  assert.match(firstCard,/JSONで保存したメニューの読み込みを改善/);
+  assert.match(firstCard,/Web版/);
+  for(const [i,locale] of Object.keys(banners).entries()){
+    for(const [j,part] of ['.latest-update .update-info div','.latest-update .update-info div+div'].entries()){
+      assert.equal(bodies[part][i],rows[locale][27+j],locale);
+      assert.equal(editor[enBody[j]][i],rows[locale][27+j],locale);
+    }
+    assert.equal(bodies['.release-home-card .update-dismiss'][i],editor.Dismiss[i],locale);
+  }
+  assert.ok(history.includes('id="2026-12-15-world-fonts"'));
+  assert.ok(history.includes('id="2026-12-15"'));
+});
+
+test('English/preview landing shows a dismiss control once per release, without hiding the permanent heading',()=>{
+  const vm=require('node:vm');
+  const runtime=en.match(/\(function initFirstHomeNotice\(\)\{[\s\S]*?\}\)\(\);/)[0];
+  const release='2026-12-15-json-menu-import';
+  const key='menufits.releaseNotice.'+release;
+  const local=new Map([['menufits.releaseNotice.2026-12-15-world-fonts','seen']]);
+  const session=new Map();
+  const harness=(localAvailable,sessionAvailable)=>{
+    let focus=0;
+    const card={contains:()=>true,addEventListener(type,action){this[type]=action;}};
+    const close={parentElement:card,hidden:true,addEventListener(type,action){this[type]=action;}};
+    const nav={addEventListener(type,action){this[type]=action;}};
+    const details={dataset:{releaseId:release},open:false,querySelector:()=>({focus:()=>focus++})};
+    const document={querySelector(selector){
+      return {'.latest-update':details,'.release-home-card .update-dismiss':close,'.updates-nav':nav}[selector];
+    }};
+    const storage=(m,available)=>({
+      getItem(k){if(!available)throw Error('unavailable');return m.get(k);},
+      setItem(k,v){if(!available)throw Error('unavailable');m.set(k,v);}
+    });
+    vm.runInNewContext(runtime,{document,window:{localStorage:storage(local,localAvailable),sessionStorage:storage(session,sessionAvailable)}});
+    return {details,close,nav,card,focus:()=>focus};
+  };
+  const first=harness(true,true);
+  assert.equal(first.close.hidden,false);assert.equal(local.get(key),'seen');
+  first.nav.click();assert.equal(first.details.open,true);
+  first.close.click();assert.equal(first.close.hidden,true);assert.equal(first.details.open,false);
+  assert.equal(first.focus(),1);assert.equal(first.details.hidden,undefined);
+  const again=harness(true,true);
+  assert.equal(again.close.hidden,true);
+  again.nav.click();assert.equal(again.details.open,true);
+  local.delete(key);
+  const fallback=harness(false,true);
+  assert.equal(fallback.close.hidden,false);assert.equal(session.get(key),'seen');
+  fallback.card.keydown({key:'Escape',stopPropagation(){}});
+  assert.equal(fallback.close.hidden,true);
+  session.delete(key);
+  const unavailable=harness(false,false);
+  assert.equal(unavailable.close.hidden,true);
+  unavailable.nav.click();assert.equal(unavailable.details.open,true);
+  assert.equal(unavailable.details.hidden,undefined);
 });
