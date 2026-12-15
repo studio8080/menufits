@@ -6,7 +6,7 @@ const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const html = read('index.html');
 
-for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing preserve privacy: ' + privacy, () => {
+for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing preserve privacy: ' + privacy, async () => {
   const nodes = new Map(), handlers = {}, timers = [];
   let prints = 0, saved = 0;
   const stage = {addEventListener: (name, fn) => { handlers[name] = fn; }};
@@ -27,7 +27,8 @@ for (const privacy of ['enabled', 'optout', 'dnt']) test('editing and printing p
   handlers.input({target: {closest: () => field}});
   handlers.input({target: {closest: () => field}});
   nodes.get('#printBtn').onclick();
-  nodes.get('#doPrint').onclick();
+  const printing=nodes.get('#doPrint').onclick();
+  await printing;
   timers.forEach(fn => fn());
   assert.equal(saved, 2); assert.equal(prints, 1);
   const events = (c.dataLayer || []).filter(a => a[0] === 'event');

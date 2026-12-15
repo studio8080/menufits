@@ -84,6 +84,13 @@
     "Text":["Texte","Testo","Texto","Text","Texto","텍스트","文字","文字"],
     "Pattern":["Motif","Motivo","Motivo","Muster","Estampa","무늬","图案","圖案"],
     "Frame":["Cadre","Cornice","Marco","Rahmen","Moldura","테두리","边框","邊框"],
+    "Main text":["Texte principal","Testo principale","Texto principal","Haupttext","Texto principal","본문","正文","正文"],
+    "Second line":["Deuxième ligne","Seconda riga","Segunda línea","Zweite Zeile","Segunda linha","보조 줄","第二行","第二行"],
+    "03 _ Fonts (main and second line)":["03 _ Polices (texte et deuxième ligne)","03 _ Caratteri (testo e seconda riga)","03 _ Tipos de letra (principal y segunda línea)","03 _ Schriften (Haupttext und zweite Zeile)","03 _ Fontes (texto e segunda linha)","03 _ 글꼴 (본문과 보조 줄)","03 _ 字体（正文与第二行）","03 _ 字型（正文與第二行）"],
+    "Main text: design default":["Texte principal : police du modèle","Testo principale: carattere del modello","Texto principal: fuente del diseño","Haupttext: Schrift der Vorlage","Texto principal: fonte do design","본문: 디자인 기본 글꼴","正文：使用设计默认字体","正文：使用設計預設字型"],
+    "Second line: design default":["Deuxième ligne : police du modèle","Seconda riga: carattere del modello","Segunda línea: fuente del diseño","Zweite Zeile: Schrift der Vorlage","Segunda linha: fonte do design","보조 줄: 디자인 기본 글꼴","第二行：使用设计默认字体","第二行：使用設計預設字型"],
+    "International typefaces":["Polices internationales","Caratteri internazionali","Fuentes internacionales","Internationale Schriften","Fontes internacionais","다국어 글꼴","国际字体","國際字型"],
+    "Match the font to the script. Choose Simplified or Traditional Chinese for regional letterforms. Check Preview before printing, especially for Arabic and mixed-script menus.":["Adaptez la police à l’écriture. Choisissez le chinois simplifié ou traditionnel selon le texte. Vérifiez l’aperçu avant d’imprimer, surtout pour l’arabe et les écritures mixtes.","Scegli il carattere in base alla scrittura. Per il cinese scegli semplificato o tradizionale. Controlla l’anteprima prima di stampare, soprattutto per l’arabo e i menu con più scritture.","Elige la fuente según la escritura y, para chino, la variante simplificada o tradicional. Comprueba la vista previa antes de imprimir, especialmente en árabe o con varias escrituras.","Wähle eine Schrift passend zur Schriftart, für Chinesisch die vereinfachte oder traditionelle Variante. Prüfe die Druckvorschau, besonders bei Arabisch oder gemischten Schriften.","Escolha a fonte de acordo com a escrita. Para chinês, selecione a variante simplificada ou tradicional. Veja a prévia antes de imprimir, especialmente em árabe ou com escritas diferentes.","문자에 맞는 글꼴을 선택하세요. 중국어는 간체와 번체를 구분해 주세요. 특히 아랍 문자나 여러 문자를 섞어 쓴 메뉴는 인쇄 전에 미리 보기로 확인하세요.","按文字选择字体。中文请区分简体和繁体。印刷前请预览，尤其是阿拉伯文或混排菜单。","按文字選擇字型。中文請區分簡體與繁體。列印前請預覽，尤其是阿拉伯文或混排菜單。"],
     "03 _ Fonts (Japanese × Latin)":["03 _ Polices (japonais et latin)","03 _ Caratteri (giapponesi e latini)","03 _ Tipografías (japonesa × latina)","03 _ Schriften (Japanisch × Lateinisch)","03 _ Fontes (japonês × alfabeto latino)","03 _ 글꼴 (일본어 × 라틴 문자)","03 _ 字体（日文 × 拉丁字母）","03 _ 字型（日文 × 拉丁字母）"],
     "Japanese: design default":["Japonais : police du modèle","Giapponese: carattere del modello","Japonés: según el diseño","Japanisch: Designvorgabe","Japonês: padrão do design","일본어: 디자인 기본값","日文：设计默认字体","日文：設計預設字型"],
     "Latin: design default":["Latin : police du modèle","Latino: carattere del modello","Latina: según el diseño","Lateinisch: Designvorgabe","Alfabeto latino: padrão do design","라틴 문자: 디자인 기본값","拉丁字母：设计默认字体","拉丁字母：設計預設字型"],
@@ -614,6 +621,40 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 #stage{transform-origin:top left}
 .pagegap{height:22px}
 #stage{transition:opacity .3s var(--ease)}
+
+/* MenuFits international faces: local, optional, and fetched only when in use. */
+@font-face{font-family:"MF World Sans";src:url("assets/fonts/world-sans.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"MF World Serif";src:url("assets/fonts/world-serif.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"MF Japanese";src:url("assets/fonts/japanese.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"MF Korean";src:url("assets/fonts/korean.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"MF Chinese Simplified";src:url("assets/fonts/chinese-simplified.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"MF Chinese Traditional";src:url("assets/fonts/chinese-traditional.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"MF Arabic Sans";src:url("assets/fonts/arabic-sans.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"MF Arabic Naskh";src:url("assets/fonts/arabic-naskh.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"MF Devanagari";src:url("assets/fonts/devanagari.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"MF Thai";src:url("assets/fonts/thai.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+:root{
+  --mf-global-sans:"MF World Sans","MF Arabic Sans","MF Devanagari","MF Thai","MF Korean","MF Japanese","MF Chinese Simplified","MF Chinese Traditional",Arial,sans-serif;
+  --mf-global-serif:"MF World Serif","MF Arabic Naskh","MF Devanagari","MF Thai","MF Korean","MF Japanese","MF Chinese Simplified","MF Chinese Traditional",Georgia,serif;
+}
+/* Default designs keep their usual font. Load a local fallback only for an identifiable script. */
+[data-mf-script="arab"]{--mf-script-face:"MF Arabic Sans"}
+[data-mf-script="lgc"]{--mf-script-face:"MF World Sans"}
+[data-mf-script="kr"]{--mf-script-face:"MF Korean"}
+[data-mf-script="deva"]{--mf-script-face:"MF Devanagari"}
+[data-mf-script="thai"]{--mf-script-face:"MF Thai"}
+.page:not([data-mf-primary]) [data-mf-script]:not(.h-en,.cat-en,.cov-en,.it-desc),
+.page:not([data-mf-secondary]) :is(.h-en,.cat-en,.cov-en,.it-desc)[data-mf-script]{
+  font-family:var(--mf-script-face),var(--mf-global-sans)
+}
+.page .it-desc[data-mf-script]{overflow-wrap:anywhere}
+.page[data-mf-secondary][data-mf-secondary^="mf-"] .it-desc{font-family:var(--f-en)}
+.page [data-path]:dir(rtl){letter-spacing:normal;unicode-bidi:isolate}
+.font-group-trigger{width:100%;padding-inline:0;background:transparent;border:0;text-align:start;cursor:pointer}
+.font-group-trigger:focus-visible{outline:3px solid #32745a;outline-offset:2px}
+.font-field-label{display:block;font:600 12px/1.45 system-ui;color:#524c40;margin:5px 0 3px}
+.font-script-note{margin:8px 0 0;font:12px/1.55 system-ui;color:#524c40}
+.font-script-note b{font-weight:700}
 
 /* ---------- page ---------- */
 .page{
@@ -2006,7 +2047,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
         <div class="price">¥0<small>ずっと無料</small></div>
         <p class="lead">登録も透かしもなし。まずはここから。</p>
         <ul>
-          <li>デザイン5種・書体48通り</li>
+          <li>デザイン5種・基本書体＋国際10書体</li>
           <li>紙面の文字を直接打ちかえ、写真・文字装飾</li>
           <li>2ページまで（1枚もの・表裏）</li>
           <li><b>A4のPDF出力（透かしなし・回数無制限）</b></li>
@@ -2020,7 +2061,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
         <div class="price">¥1,480<small>税込・買い切り</small></div>
         <p class="lead">作り込みと作り分けのための上乗せ。月額課金ではありません。</p>
         <ul>
-          <li>デザイン全14種・書体378通り</li>
+          <li>デザイン全14種・すべての書体（国際10書体を含む）</li>
           <li>背景パターン26種・飾り枠10種、色の個別調整</li>
           <li>表紙・裏表紙と3ページ以上の冊子</li>
           <li>自由配置のテキスト・画像ブロック</li>
@@ -2149,9 +2190,22 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     </div>
 
     <div class="grp">
-      <span class="lb" data-en="03 _ Fonts (Japanese × Latin)">03 ＿ 書体（和文 × 欧文）</span>
+      <button class="lb font-group-trigger" type="button" aria-expanded="true" data-en="03 _ Fonts (main and second line)">03 ＿ 書体（本文・対訳）</button>
+      <label for="fontJp" class="font-field-label" data-en="Main text">本文</label>
       <select id="fontJp">
-        <option value="" data-en="Japanese: design default">和文：デザイン標準</option>
+        <option value="" data-en="Main text: design default">本文：デザイン標準</option>
+        <optgroup label="多言語書体" data-en-label="International typefaces">
+          <option value="mf-world-sans">World Sans（欧文拡張・ギリシャ・キリル）</option>
+          <option value="mf-world-serif">World Serif（欧文拡張・ギリシャ・キリル）</option>
+          <option value="mf-japanese">Japanese（かな・常用の漢字）</option>
+          <option value="mf-korean">Korean（ハングル）</option>
+          <option value="mf-chinese-simplified">Chinese Simplified（中国語・簡体字）</option>
+          <option value="mf-chinese-traditional">Chinese Traditional（中国語・繁体字）</option>
+          <option value="mf-arabic-sans">Arabic Sans（アラビア文字・読みやすい）</option>
+          <option value="mf-arabic-naskh">Arabic Naskh（アラビア文字・伝統書体）</option>
+          <option value="mf-devanagari">Devanagari（デーヴァナーガリー）</option>
+          <option value="mf-thai">Thai（タイ文字）</option>
+        </optgroup>
         <optgroup label="明朝" data-en-label="Mincho (serif)">
           <option value="shippori">しっぽり明朝（上品）</option>
           <option value="zenold">Zen古典明朝（和・骨格）</option>
@@ -2181,8 +2235,21 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
         </optgroup>
       </select>
       <div style="height:8px"></div>
+      <label for="fontEn" class="font-field-label" data-en="Second line">対訳・補足</label>
       <select id="fontEn">
-        <option value="" data-en="Latin: design default">欧文：デザイン標準</option>
+        <option value="" data-en="Second line: design default">対訳・補足：デザイン標準</option>
+        <optgroup label="多言語書体" data-en-label="International typefaces">
+          <option value="mf-world-sans">World Sans（欧文拡張・ギリシャ・キリル）</option>
+          <option value="mf-world-serif">World Serif（欧文拡張・ギリシャ・キリル）</option>
+          <option value="mf-japanese">Japanese（かな・常用の漢字）</option>
+          <option value="mf-korean">Korean（ハングル）</option>
+          <option value="mf-chinese-simplified">Chinese Simplified（中国語・簡体字）</option>
+          <option value="mf-chinese-traditional">Chinese Traditional（中国語・繁体字）</option>
+          <option value="mf-arabic-sans">Arabic Sans（アラビア文字・読みやすい）</option>
+          <option value="mf-arabic-naskh">Arabic Naskh（アラビア文字・伝統書体）</option>
+          <option value="mf-devanagari">Devanagari（デーヴァナーガリー）</option>
+          <option value="mf-thai">Thai（タイ文字）</option>
+        </optgroup>
         <optgroup label="セリフ" data-en-label="Serif">
           <option value="cormorant">Cormorant（繊細）</option>
           <option value="playfair">Playfair（クラシック）</option>
@@ -2208,6 +2275,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
           <option value="vibes">Great Vibes（筆記体・フォーマル）</option>
         </optgroup>
       </select>
+      <p class="font-script-note" data-en="Match the font to the script. Choose Simplified or Traditional Chinese for regional letterforms. Check Preview before printing, especially for Arabic and mixed-script menus.">文字に合う書体をお選びください。中国語は簡体字・繁体字を選べます。アラビア文字や複数言語を併記するときは、印刷前に仕上がりをご確認ください。</p>
     </div>
 
     <div class="grp">
@@ -2323,8 +2391,8 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     <div class="grp" id="webProSection">
       <span class="lb">＿ MenuFits Pro</span>
       <div id="proOffBox">
-        <div style="font-size:11.5px;color:var(--ui-mut);line-height:1.8" data-en-html="All 14 designs, 378 font pairings, covers &amp;amp; booklets, free placement, several menus.&lt;br&gt;One-time &lt;b&gt;US$19&lt;/b&gt; (not a subscription).">
-          デザイン全14種、書体378通り、表紙・冊子、自由配置、作り分け。<br>
+        <div style="font-size:11.5px;color:var(--ui-mut);line-height:1.8" data-en-html="All 14 designs, all fonts, including 10 international typefaces, covers &amp;amp; booklets, free placement, several menus.&lt;br&gt;One-time &lt;b&gt;US$19&lt;/b&gt; (not a subscription).">
+          デザイン全14種、すべての書体（国際10書体を含む）、表紙・冊子、自由配置、作り分け。<br>
           買い切り <b>¥1,480</b>（月額ではありません）。
         </div>
         <div class="row" style="margin-top:9px">
@@ -2528,6 +2596,16 @@ const FONT_LABEL_EN={
   gloock:'Gloock (editorial)', jost:'Jost (geometric)', space:'Space Grotesk (modern)', bebas:'Bebas Neue (tall, strong)',
   oswald:'Oswald (condensed)', poiret:'Poiret One (art deco)', syne:'Syne (art)', brico:'Bricolage (grotesque)',
   vibes:'Great Vibes (formal script)',
+  'mf-world-sans':"World Sans (Latin Extended, Greek, Cyrillic)",
+  'mf-world-serif':"World Serif (Latin Extended, Greek, Cyrillic)",
+  'mf-japanese':"Japanese (kana and common kanji)",
+  'mf-korean':"Korean (Hangul)",
+  'mf-chinese-simplified':"Chinese Simplified (Simplified Chinese)",
+  'mf-chinese-traditional':"Chinese Traditional (Traditional Chinese)",
+  'mf-arabic-sans':"Arabic Sans (Arabic, sans)",
+  'mf-arabic-naskh':"Arabic Naskh (Arabic, Naskh)",
+  'mf-devanagari':"Devanagari (Devanagari)",
+  'mf-thai':"Thai (Thai)",
 };
 // Snapshot only the fixed interface *before* the editor creates user content.
 // Keep original DOM controls (including listeners and last input) across language changes.
@@ -2616,8 +2694,20 @@ let PRO_PRICE=T('¥1,480','US$19');
 
 // 無料で使える範囲。増減させたら pro.html の比較表も直すこと。
 const FREE_DESIGNS=['edit','kinari','noir','shu','grid'];
-const FREE_JP=['shippori','serifjp','gothic','noto','maru','klee','yuji','mochiy'];
-const FREE_EN=['cormorant','marcellus','playfair','jost','space','bebas'];
+const MF_INTL_FONTS = Object.freeze({
+  'mf-world-sans':'"MF World Sans",var(--mf-global-sans)',
+  'mf-world-serif':'"MF World Serif",var(--mf-global-serif)',
+  'mf-japanese':'"MF Japanese",var(--mf-global-sans)',
+  'mf-korean':'"MF Korean",var(--mf-global-sans)',
+  'mf-chinese-simplified':'"MF Chinese Simplified",var(--mf-global-sans)',
+  'mf-chinese-traditional':'"MF Chinese Traditional",var(--mf-global-sans)',
+  'mf-arabic-sans':'"MF Arabic Sans",var(--mf-global-sans)',
+  'mf-arabic-naskh':'"MF Arabic Naskh",var(--mf-global-serif)',
+  'mf-devanagari':'"MF Devanagari",var(--mf-global-sans)',
+  'mf-thai':'"MF Thai",var(--mf-global-sans)',
+});
+const FREE_JP=['shippori','serifjp','gothic','noto','maru','klee','yuji','mochiy', ...Object.keys(MF_INTL_FONTS)];
+const FREE_EN=['cormorant','marcellus','playfair','jost','space','bebas', ...Object.keys(MF_INTL_FONTS)];
 const FREE_PAT=['','washi','seigaiha','dots','grid','stripe'];
 const FREE_DECO=['','frame','double'];
 const FREE_PAGES=2;   // 1枚もの＝1ページ、表裏＝2ページ。3ページ目からが冊子
@@ -2665,7 +2755,19 @@ const DESIGNS = [
   {id:'atelier',nm:'ATELIER',  jp:'サロン・料金表', en:'Salon & services', sw:'linear-gradient(90deg,#206560 0 6%,#fafbf8 6%)'},
 ];
 const COLORS = ['#c9a227','#b5623c','#c73e2e','#6f7f5c','#8c3b4a','#3f4f75','#e8873c','#1b1b1b','#a3785a','#4a7a72'];
+const MF_SCRIPT_TESTS = [
+  ['arab',/\p{Script=Arabic}/u],['deva',/\p{Script=Devanagari}/u],['thai',/\p{Script=Thai}/u],
+  ['kr',/\p{Script=Hangul}/u],['lgc',/[\p{Script=Greek}\p{Script=Cyrillic}]/u]
+];
+function markMenuScript(node){
+  // Render only: never persist a guessed language or alter stored text.
+  if(node.classList.contains('it-price')) return;
+  const script=MF_SCRIPT_TESTS.find(([,test])=>test.test(node.textContent));
+  if(script) node.dataset.mfScript=script[0];
+  else delete node.dataset.mfScript;
+}
 const JPF = {
+  ...MF_INTL_FONTS,
   shippori:'"Shippori Mincho","Yu Mincho",YuMincho,serif',
   zenold:'"Zen Old Mincho","Yu Mincho",serif',
   serifjp:'"Noto Serif JP","Yu Mincho",serif',
@@ -2689,6 +2791,7 @@ const JPF = {
   shipb1:'"Shippori Mincho B1","Shippori Mincho",serif',
 };
 const ENF = {
+  ...MF_INTL_FONTS,
   cormorant:'"Cormorant Garamond",Georgia,serif',
   playfair:'"Playfair Display",Georgia,serif',
   fraunces:'"Fraunces",Georgia,serif',
@@ -3424,8 +3527,9 @@ function ed(path,cls,ph,tag,ovKey){
   const n=el(tag||'div',cls);
   n.contentEditable='true'; n.spellcheck=false;
   n.dataset.path=path; n.dataset.ph=ph;
-  if(/(?:^shop\.nameEn$|\.(?:titleEn|desc)$)/.test(path)) n.dir='auto';
+  if(!n.classList.contains('it-price')) n.dir='auto';
   n.innerHTML=sanitizeHTML(get(path)||'');
+  markMenuScript(n);
   if(ovKey){
     n.dataset.ovkey=ovKey;
     const ov=state.pos[ovKey];
@@ -3499,8 +3603,12 @@ function makeSheet(cls){
   page.style.setProperty('--accent',state.accent);
   page.style.setProperty('--fs',state.fs);
   if(+state.cols) page.style.setProperty('--cols',state.cols);
-  if(state.fontJp&&JPF[state.fontJp]) page.style.setProperty('--f-jp',JPF[state.fontJp]);
-  if(state.fontEn&&ENF[state.fontEn]) page.style.setProperty('--f-en',ENF[state.fontEn]);
+  if(state.fontJp&&Object.hasOwn(JPF,state.fontJp)){
+    page.style.setProperty('--f-jp',JPF[state.fontJp]); page.dataset.mfPrimary=state.fontJp;
+  }
+  if(state.fontEn&&Object.hasOwn(ENF,state.fontEn)){
+    page.style.setProperty('--f-en',ENF[state.fontEn]); page.dataset.mfSecondary=state.fontEn;
+  }
   page.style.setProperty('--pat-op',state.patOp);
   page.style.setProperty('--pat-scale',state.patScale);
   page.style.setProperty('--pat-x',state.patX+'mm');
@@ -3785,7 +3893,7 @@ stage.addEventListener('input',e=>{
   if(!menuEditStarted){ menuEditStarted=true; trackEvent('menu_edit_start'); }
   const v=sanitizeHTML(t.innerHTML);
   set(t.dataset.path,v);
-  $$('[data-path="'+t.dataset.path+'"]').forEach(n=>{ if(n!==t) n.innerHTML=v; });
+  $$('[data-path="'+t.dataset.path+'"]').forEach(n=>{if(n!==t)n.innerHTML=v;markMenuScript(n);});
   const li=t.closest('.item');
   if(li && t.classList.contains('it-badge')) li.classList.toggle('has-badge',!!plain(v).trim());
   save(true); clearTimeout(window._ov); window._ov=setTimeout(checkOverflow,180);
@@ -4207,7 +4315,7 @@ const PRO_FEATURE_LABELS={
 const PRO_ITEMS=[
   ['price_revision',T('全品・カテゴリー別の価格改定、変更前後の確認と取消','Revise all prices or a category, preview and undo')],
   ['design',  T('デザインが全14種になる（今後の追加もそのまま使えます）','All 14 designs (and any added later)')],
-  ['material',T('書体378通り・背景パターン26種・飾り枠10種。紙や文字の色も個別に調整','378 font pairings, 26 patterns, 10 frames, and custom paper and text colours')],
+  ['material',T('すべての書体（国際10書体を含む）・背景パターン26種・飾り枠10種。紙や文字の色も個別に調整','all fonts, including 10 international typefaces, 26 patterns, 10 frames, and custom paper and text colours')],
   ['cover',   T('表紙・裏表紙を付けて、3ページ以上の冊子にできる','Front and back covers, and booklets of three pages or more')],
   ['layout',  T('自由配置ブロックと、テンプレート文字のその場ドラッグ・拡大縮小','Free-placement text and image blocks; drag and resize any template text')],
   ['reuse',   T('スロット保存が無制限に。品目ライブラリと店舗プロフィールも','Unlimited save slots, an item library and shop profiles')],
@@ -4758,8 +4866,10 @@ syncProUI();
 /* --- collapsible sidebar groups --- */
 $$('.side .grp').forEach((g,gi)=>{
   const lb=g.querySelector(':scope > .lb');
-  if(lb) lb.onclick=()=>g.classList.toggle('closed');
   if(matchMedia('(max-width:900px)').matches && gi>1) g.classList.add('closed');
+  const reflect=()=>{if(lb?.matches('button.lb')) lb.setAttribute('aria-expanded',String(!g.classList.contains('closed')));};
+  if(lb) lb.onclick=()=>{g.classList.toggle('closed');reflect();};
+  reflect();
 });
 
 let photoTarget=null;
@@ -5241,7 +5351,18 @@ $('#printBtn').onclick=()=>{
     mask.classList.remove('on');
     // 保存完了ではなく、印刷ダイアログを開く要求として計測する。
     trackEvent('menu_print_request');
-    setTimeout(()=>window.print(),160);
+    // Readiness includes whichever local faces the current menu actually uses.
+    const ready=document.fonts?.ready;
+    let timer;
+    const bounded=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),6500);});
+    return Promise.race([(ready||Promise.resolve()).then(()=>true,()=>false),bounded]).then(ok=>{
+      clearTimeout(timer);
+      if(!ok || (document.fonts && Array.from(document.fonts).some(f=>f.status==='error' && /^"?MF /.test(f.family)))){
+        toast(T('書体の準備ができていません。もう一度試すか、別の書体を選んでください。','The fonts are not ready. Try again or choose another font.'));
+        return;
+      }
+      checkOverflow(); window.print();
+    });
   };
 };
 
