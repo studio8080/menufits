@@ -8,6 +8,18 @@
 <link rel="canonical" href="https://menufits.kokokikaku.com/android-privacy.html">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#32231f;background:#fffbf2;font:16px/1.85 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:48rem;margin:auto;padding:clamp(18px,5vw,56px)}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em;padding-bottom:1rem;border-bottom:3px solid}b{font-size:24px}a{color:#913016;text-underline-offset:.25em}h1,h2{font-size:clamp(23px,4vw,32px);line-height:1.45;letter-spacing:-.03em}h3{margin:1.7em 0 .35em;font-size:18px}p{margin:.45em 0}section{padding:14px 0 32px}section+section{border-top:1px solid}small{font-size:14px}
+.operator-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
+a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
+a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
+a.koko-brand img:last-child{width:81px;height:auto}
+a.koko-brand:hover{border-color:#ad7815;box-shadow:0 2px 6px #704d1726}
+a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ a.koko-brand img:first-child{transition:transform .18s ease}
+ a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
+}
+@media print{a.koko-brand{display:none!important}}
 </style>
 </head>
 <body>
@@ -53,7 +65,7 @@
 <p>Studio Kokokikaku · studio@kokokikaku.com</p>
 <p>For access, corrections or deletion, email us. We keep your email address and correspondence only as long as needed to respond and maintain support records, then delete them.</p>
 </section>
-<footer><a href="https://policies.google.com/privacy">Google Privacy Policy</a>　<a href="/privacy.html">Web版のポリシー</a></footer>
+<footer class="operator-links"><a href="https://policies.google.com/privacy">Google Privacy Policy</a><a href="/privacy.html">Web版のポリシー</a><a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener noreferrer"><img src="/assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="/assets/brand/koko-wordmark.webp" alt="運営：ここ企画 / Koko Kikaku" width="81" height="33"></a></footer>
 </main>
 </body>
 </html>
