@@ -339,6 +339,10 @@
   const originalLead=head.querySelector('p').cloneNode(true);
   const robots=document.querySelector('meta[name="robots"]');
   const localeAllowed=(tag)=>tag==='ja'||Object.hasOwn(copy,tag);
+  const englishArticleLinks=new Map([
+    ['menu-food-price-guide.html','en/restaurant-menu-prices.html'],
+    ['menu-service-price-guide.html','en/service-price-list.html'],
+  ]);
   const selected=new URL(location.href).searchParams.get('lang');
   const localize=(tag,updateURL)=>{
     if(!localeAllowed(tag))return;
@@ -369,14 +373,16 @@
         if(tag==='ja'){node.removeAttribute('lang');node.replaceChildren(...old.map(n=>n.cloneNode(true)));return;}
         const parts=local[entry.offset+j+1].split('|');
         const anchors=old.filter(n=>n.nodeType===Node.ELEMENT_NODE&&n.matches('a'));
-        // Only the display text changes; preserve existing article destinations.
         if(parts.length!==anchors.length*2+1){node.replaceChildren(...old.map(n=>n.cloneNode(true)));node.lang='ja';return;}
         node.removeAttribute('lang');
         node.replaceChildren(...parts.map((part,k)=>{
           if(k%2===0)return document.createTextNode(part);
           const anchor=anchors[(k-1)/2].cloneNode(true);
           anchor.textContent=part;
-          anchor.hreflang='ja';
+          // Only use a published translation for the two explicitly paired guides.
+          const englishHref=tag==='en'&&englishArticleLinks.get(anchor.getAttribute('href'));
+          if(englishHref)anchor.setAttribute('href',englishHref);
+          anchor.hreflang=englishHref?'en':'ja';
           return anchor;
         }));
       });
