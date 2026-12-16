@@ -64,7 +64,14 @@ test('history routes preserve the existing anchor scheme, canonical, and explici
   assert.match(historyScript,/url\.searchParams\.set\('lang',tag\)/);
   assert.match(historyScript,/robots\.content=tag==='ja'\?'index,follow':'noindex,follow'/);
   assert.match(historyScript,/older\.forEach\(section=>section.lang='ja'\)/);
-  assert.match(historyScript,/anchor\.hreflang='ja'/);
+  const pairs=historyScript.match(/const englishArticleLinks=new Map\(\[([\s\S]*?)\]\);/)[1];
+  assert.deepEqual([...pairs.matchAll(/\['([^']+)','([^']+)'\]/g)].map(([,ja,en])=>[ja,en]),[
+    ['menu-food-price-guide.html','en/restaurant-menu-prices.html'],
+    ['menu-service-price-guide.html','en/service-price-list.html'],
+  ]);
+  assert.match(historyScript,/const englishHref=tag==='en'&&englishArticleLinks\.get\(anchor\.getAttribute\('href'\)\)/);
+  assert.match(historyScript,/if\(englishHref\)anchor\.setAttribute\('href',englishHref\)/);
+  assert.match(historyScript,/anchor\.hreflang=englishHref\?'en':'ja'/);
   assert.doesNotMatch(historyScript,/\.innerHTML|document\.write|insertAdjacentHTML/);
   assert.match(ja,/const releasePath = historyPath \+ '#' \+ releaseId/);
   assert.match(en,/link\.searchParams\.set\('lang',historyLocale\)/);
