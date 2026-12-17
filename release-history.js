@@ -24,7 +24,7 @@
     "New menu and price-list samples",
     "|Seven industry samples|: yakitori, pastries and ramen menus, plus price lists for hair salons, shoe repair, photo studios and art classes. You can edit them in free designs and export to A4 PDF.",
     "SUMIBI, SORBET and ATELIER were added to MenuFits Pro on the web. The samples open in Japanese and English. The Android app and prices did not change.",
-    "Added |How to show prices on a food menu (Japanese)| and |How to create a service price list (Japanese)| to the guides.",
+    "Added |How to show prices on a food menu| and |How to create a service price list| to the guides.",
     "10 new international typefaces",
     "In the web editor, choose from 10 free international typefaces for the main text and second line.",
     "Use Latin Extended, Greek, Cyrillic, Japanese, Korean, Simplified or Traditional Chinese, Arabic, Devanagari and Thai. Check Preview before printing.",
