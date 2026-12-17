@@ -2,6 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
+const readEditorStrings = require('./read-editor-strings.cjs');
 
 const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
 const ja = read('index.html');
@@ -36,7 +37,7 @@ test('the current six recent releases carry complete and genuine text in every l
   const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
   assert.deepEqual(Object.keys(rows),languages.slice(1));
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
-  const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  const editor=readEditorStrings(ja);
   const englishTitle=english.match(/<strong>([^<]+)<\/strong>/)[1];
   assert.equal(rows.en[29],englishTitle);
   for(const [i,key] of Object.keys(banners).entries()){
@@ -80,7 +81,7 @@ test('history routes preserve the existing anchor scheme, canonical, and explici
 
 test('all new headlines and body lines agree across both home routes and history',()=>{
   const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
-  const editor=JSON.parse(ja.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  const editor=readEditorStrings(ja);
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const bodies=JSON.parse(en.match(/const releaseCopy=(\{[^\n]+\});/)[1]);
   const firstCard=history.match(/<section class="card" aria-labelledby="2026-12-16-print-available-fonts">[\s\S]*?<\/section>/)[0];
