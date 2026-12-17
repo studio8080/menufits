@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const readEditorStrings = require('./read-editor-strings.cjs');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const html = read('index.html');
 const head = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -114,7 +115,7 @@ test('UI language controls are separate from bilingual menu samples',()=>{
   assert.ok(handler.includes("history.replaceState(null,'','?lang='+value+'#app')"));
 });
 
-test('only preview query URLs are marked noindex; neither preview has a stand-in public locale page',()=>{
+test('preview editor queries stay noindex; only French and Italian have separate indexed introductions',()=>{
   for(const source of [html,read('en/index.html')]){
     const script=source.match(/<script data-language-preview>([\s\S]+?)<\/script>/)[1];
     for(const query of ['','?lang=ja','?lang=en','?lang=fr','?lang=it','?lang=es','?lang=de','?lang=pt-BR','?lang=ko','?lang=zh-Hans','?lang=zh-Hant','?lang=xx']){
@@ -123,17 +124,20 @@ test('only preview query URLs are marked noindex; neither preview has a stand-in
       vm.runInNewContext(script,{document,location:{search:query},URLSearchParams});
       assert.equal(robots.content,['?lang=fr','?lang=it','?lang=es','?lang=de','?lang=pt-BR','?lang=ko','?lang=zh-Hans','?lang=zh-Hant'].includes(query)?'noindex,follow':'index,follow');
     }
-    assert.doesNotMatch(source, /hreflang="(?:fr|it|es|de|pt-BR|ko|zh-Hans|zh-Hant)"|href="\/(?:fr|it|es|de|pt-BR|ko|zh-Hans|zh-Hant)\//);
+    assert.doesNotMatch(source, /hreflang="(?:es|de|pt-BR|ko|zh-Hans|zh-Hant)"|href="\/(?:es|de|pt-BR|ko|zh-Hans|zh-Hant)\//);
+    for (const lang of ['fr','it']) assert.ok(source.includes('hreflang="'+lang+'" href="https://menufits.kokokikaku.com/'+lang+'/"'));
   }
-  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:fr|it|es|de|pt-BR|ko|zh-Hans|zh-Hant)\//);
+  assert.doesNotMatch(read('sitemap.xml'), /kokokikaku\.com\/(?:es|de|pt-BR|ko|zh-Hans|zh-Hant)\//);
+  for (const lang of ['fr','it']) assert.ok(read('sitemap.xml').includes('https://menufits.kokokikaku.com/'+lang+'/'));
 });
 
 test('ES/DE contain real translated UI strings, without changing non-UI values or expanding billing',()=>{
-  const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  const dictionary=readEditorStrings(html);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
-    // 282 existing copy keys + seven international font labels and three release strings.
-    assert.equal(Object.keys(dictionary).length,297);
+    // Count the current catalog and keep the targeted menu-wording fallback explicit.
+    assert.equal(Object.keys(dictionary).length,298);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
+    assert.equal(dictionary["Menu wording & translation"][i],"Menu wording & translation");
     const {c}=run({search:'?lang='+locale});
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
     assert.equal(c.T('価格','Price'),locale==='es'?'Precio':'Preis');
@@ -146,7 +150,7 @@ test('ES/DE contain real translated UI strings, without changing non-UI values o
 });
 
 test('PT-BR, Korean and both Chinese variants translate print controls, not edited menu text',()=>{
-  const dictionary=JSON.parse(html.match(/const editorStrings=(\{[\s\S]*?\n *\});/)[1]);
+  const dictionary=readEditorStrings(html);
   for(const [i,t] of ["pt-BR","ko","zh-Hans","zh-Hant"].entries()){
     const {c}=run({search:'?lang='+t});
     assert.equal(c.MENUFITS_LANG,t);
