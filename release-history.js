@@ -346,9 +346,22 @@
     ['menu-service-price-guide.html','en/service-price-list.html'],
   ]);
   const selected=new URL(location.href).searchParams.get('lang');
+  const serviceNotices = {
+    "ja": {"0":"2026年12月17日：Webの案内を更新","1":"フランス語とイタリア語のWeb案内を公開しました。","2":"読みもの一覧から、A4 PDFの作り方へ直接進めます。","6":"読みもの一覧（日本語）","7":"A4 PDFの作り方（日本語）"},
+    "en": {"0":"17 December 2026: Website guide updates","1":"The website now has French and Italian introduction pages.","2":"From the articles list, you can jump straight to the instructions for creating an A4 PDF.","6":"Articles (Japanese)","7":"Create an A4 PDF (Japanese)"},
+    "fr": {"0":"17 décembre 2026 : mise à jour des guides du site","1":"Les pages de présentation du site sont disponibles en français et en italien.","2":"Depuis la liste des articles, accédez directement aux étapes pour créer un PDF A4.","6":"Articles (japonais)","7":"Créer un PDF A4 (japonais)"},
+    "it": {"0":"17 dicembre 2026: aggiornamento delle guide del sito","1":"Le pagine di presentazione del sito sono disponibili in francese e in italiano.","2":"Dall’elenco degli articoli puoi accedere direttamente alle istruzioni per creare un PDF A4.","6":"Articoli (giapponese)","7":"Creare un PDF A4 (giapponese)"},
+    "es": {"0":"17 de diciembre de 2026: actualización de las guías web","1":"El sitio ya cuenta con páginas de presentación en francés e italiano.","2":"Desde la lista de artículos puedes ir directamente a las instrucciones para crear un PDF A4.","6":"Artículos (japonés)","7":"Crear un PDF A4 (japonés)"},
+    "de": {"0":"17. Dezember 2026: Aktualisierte Anleitungen auf der Website","1":"Die Website bietet jetzt Einführungsseiten auf Französisch und Italienisch.","2":"Von der Artikelliste gelangen Sie direkt zur Anleitung für eine A4-PDF-Datei.","6":"Artikel (Japanisch)","7":"A4-PDF erstellen (Japanisch)"},
+    "pt-BR": {"0":"17 de dezembro de 2026: atualização dos guias do site","1":"O site agora tem páginas de apresentação em francês e italiano.","2":"Na lista de artigos, você pode ir direto às instruções para criar um PDF A4.","6":"Artigos (japonês)","7":"Criar um PDF A4 (japonês)"},
+    "ko": {"0":"2026년 12월 17일: 웹사이트 안내 업데이트","1":"프랑스어와 이탈리아어로 된 웹사이트 소개 페이지를 공개했습니다.","2":"글 목록에서 A4 PDF 만드는 방법을 바로 확인할 수 있습니다.","6":"글 목록(일본어)","7":"A4 PDF 만들기(일본어)"},
+    "zh-Hans": {"0":"2026年12月17日：网站指南更新","1":"网站已上线法语和意大利语介绍页面。","2":"现在可以从文章列表直接查看如何制作 A4 PDF。","6":"文章列表（日语）","7":"制作 A4 PDF（日语）"},
+    "zh-Hant": {"0":"2026年12月17日：網站指南更新","1":"網站已上線法文和義大利文介紹頁面。","2":"現在可以從文章列表直接查看如何製作 A4 PDF。","6":"文章列表（日文）","7":"製作 A4 PDF（日文）"}
+  };
   const localize=(tag,updateURL)=>{
     if(!localeAllowed(tag))return;
     const local=tag==='ja'?ja:copy[tag];
+    document.querySelectorAll("#service-news [data-service-copy]").forEach(node=>{ node.textContent=serviceNotices[tag][node.dataset.serviceCopy]; });
     document.documentElement.lang=tag;
     language.value=tag;
     document.title=local[0]+' | MenuFits';
