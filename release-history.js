@@ -311,6 +311,8 @@
 };
   const language=document.getElementById('historyLanguage');
   const header=document.querySelector('header.ph');
+  const footerEditor=document.getElementById('historyFooterEditor');
+  const footerEditorDefault=footerEditor && {label:footerEditor.textContent,href:footerEditor.getAttribute('href')};
   const links=Array.from(header.querySelectorAll('.phnav a'));
   const head=document.querySelector('main .head');
   const crumb=document.querySelector('main .crumb');
@@ -354,8 +356,14 @@
     header.querySelector('.brand').setAttribute('aria-label','MenuFits · '+local[2]);
     header.querySelector('.brand').href=tag==='ja'?'./?lang=ja#home':tag==='en'?'en/':'en/?lang='+encodeURIComponent(tag);
     header.querySelector('.kana').hidden=tag!=='ja';
+    const editorHref='./?lang='+encodeURIComponent(tag)+'#app';
     header.querySelector('.btn.mini').textContent=local[3];
-    header.querySelector('.btn.mini').href='./?lang='+encodeURIComponent(tag)+'#app';
+    header.querySelector('.btn.mini').href=editorHref;
+    if(footerEditor){
+      const localFooter=tag==='en'||tag==='fr';
+      footerEditor.textContent=localFooter?local[3]:footerEditorDefault.label;
+      footerEditor.setAttribute('href',localFooter?editorHref:footerEditorDefault.href);
+    }
     links.forEach((a,i)=>{a.textContent=local[4+i];});
     crumb.lastChild.textContent=' ／ '+local[0];
     crumb.querySelector('a').href=header.querySelector('.brand').href;
