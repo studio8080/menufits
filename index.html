@@ -639,6 +639,14 @@ html:not([lang="ja"]) #lp{display:none}
   .lplead{line-height:1.8;margin-bottom:18px}
   .lphero .lpcta{gap:8px}
 }
+.lp-play{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin:24px auto 0}
+.lp-play p{margin:0;color:#575148;font-size:13px;line-height:1.7;text-align:left}
+.lp-play strong{display:block;color:#302c26;font-size:15px}
+.lp-play a,.lp-play img{display:block}
+.lp-play img{width:162px;height:auto;max-width:100%}
+.lp-play a:focus-visible{outline:3px solid #81451c;outline-offset:4px;border-radius:7px}
+@media(max-width:560px){.lp-play{flex-direction:column}.lp-play p{text-align:center}}
+@media print{.lp-play{display:none}}
 .lpnote{margin-top:20px;font-size:12px;color:#9a948a;letter-spacing:.06em}
 .lpsec{padding:44px 0;border-top:1px solid rgba(28,25,18,.08)}
 .lpsec h2{font-family:var(--f-mincho);font-size:clamp(19px,2.6vw,24px);font-weight:600;letter-spacing:.18em;text-align:center;margin:0 0 8px}
@@ -2164,6 +2172,10 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     </section>
     <a class="release-brief" href="releases.html"><span><b>最新の更新</b></span><strong>更新履歴を見る</strong></a>
     <div class="lpnote">作成データはあなたのブラウザ内にだけ保存されます。サーバーには送信されません。<br>会員登録・ログインはありません。メニューを１枚つくって A4 の PDF にするまでも、<a href="articles.html">サイト内の記事</a>も、どなたでも条件なしでご利用いただけます。</div>
+    <div class="lp-play">
+      <p><strong>Android版のMenuFits</strong>保存データとProの購入はWeb版と別です。</p>
+      <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.kokokikaku.menufits&amp;gl=JP&amp;hl=ja" aria-label="MenuFitsをGoogle Playで見る（新しいタブ）"><img src="assets/store-badges/google-play-ja.png" alt="Google Playで手に入れよう" width="270" height="80" decoding="async"></a>
+    </div>
   </section>
   <section class="lpsec">
     <h2>３つの特徴</h2>
