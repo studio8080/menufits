@@ -741,12 +741,20 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     link.searchParams.set('lang',historyLocale);
     historyLink.href=link.href;
   }
+  const expectedLocale=select.value;
+  window.addEventListener('pageshow',event=>{
+    const nav=performance.getEntriesByType('navigation')[0];
+    if(event.persisted||nav?.type==='back_forward'){
+      setTimeout(()=>{if(select.value!==expectedLocale)select.value=expectedLocale;},0);
+    }
+  });
   select.onchange=()=>{
+    const guideHash=['#how','#faq'].includes(location.hash)?location.hash:'';
     if(select.value==='ja')location.assign('../?lang=ja#home');
-    if(['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(select.value))location.assign('?lang='+select.value);
+    if(['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(select.value))location.assign('?lang='+select.value+guideHash);
     if(select.value==='en'){
       try{localStorage.setItem('menufitsLang','en');}catch{}
-      location.assign('./');
+      location.assign('./'+guideHash);
     }
   };
 })();
