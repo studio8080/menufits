@@ -52,7 +52,7 @@
   // Preview dictionaries apply to interface strings only. Original texts, input and prices stay local.
   const editorStrings={
     "Delete selected save slot":["Supprimer la version sélectionnée","Elimina la versione selezionata","Eliminar la versión seleccionada","Ausgewählten Speicherplatz löschen","Excluir a versão selecionada","선택한 저장 슬롯 삭제","删除所选保存槽","刪除所選儲存欄位"],
-    "Menu wording & translation":["Libellés et traductions",...Array(7).fill("Menu wording & translation")],
+    "Menu wording & translation":["Libellés et traductions","Menu wording & translation","Textos y traducción","Menütext und Übersetzung","Textos e tradução",...Array(3).fill("Menu wording & translation")],
     "Print and PDF":["Impression et PDF","Stampa e PDF","Impresión y PDF","Drucken und PDF","Impressão e PDF","인쇄 및 PDF","打印与 PDF","列印與 PDF"],
     "Print with available fonts":["Imprimer avec les polices disponibles","Stampa con i caratteri disponibili","Imprimir con las fuentes disponibles","Mit verfügbaren Schriften drucken","Imprimir com as fontes disponíveis","사용 가능한 글꼴로 인쇄","使用可用字体打印","使用可用字型列印"],
     "Checking the fonts. You can continue with available fonts without waiting.":["Vérification des polices. Vous pouvez continuer avec les polices disponibles sans attendre.","Verifica dei caratteri in corso. Puoi continuare senza aspettare, usando i caratteri disponibili.","Estamos comprobando las fuentes. Puedes continuar sin esperar con las fuentes disponibles.","Die Schriften werden geprüft. Du kannst ohne Wartezeit mit den verfügbaren Schriften fortfahren.","Estamos verificando as fontes. Você pode continuar sem esperar com as fontes disponíveis.","글꼴을 확인하는 중입니다. 기다리지 않고 사용 가능한 글꼴로 진행할 수 있습니다.","正在检查字体。无需等待，可使用可用字体继续。","正在檢查字型。不必等待，即可使用可用字型繼續。"],
@@ -2786,10 +2786,26 @@ for(const [attr,prop] of localFields) $$('['+attr+']').forEach(node=>{
 $$('#fontJp option,#fontEn option').forEach(node=>{
   if(FONT_LABEL_EN[node.value])langParts.push([node,'textContent',node.textContent,FONT_LABEL_EN[node.value]]);
 });
+const menuDialogPreviewLangs=['es','pt-BR','de'];
+const menuDialogStaticCopy=new Map([
+  ["Menu wording in another language",["Textos del menú en otro idioma","Textos do cardápio em outro idioma","Menütexte in einer anderen Sprache"]],
+  ["Add a second line to one field at a time. To make a menu in just one language, type in the main fields instead. Your editor language, currency and purchase do not change.",["Añade una segunda línea a un campo cada vez. Si quieres un menú en un solo idioma, escribe directamente en los campos principales. El idioma del editor, la moneda y tu compra no cambian.","Adicione uma segunda linha a um campo por vez. Para criar um cardápio em apenas um idioma, escreva diretamente nos campos principais. O idioma do editor, a moeda e sua compra não mudam.","Füge jeweils einem Feld eine zweite Zeile hinzu. Für ein einsprachiges Menü schreibst du direkt in die Hauptfelder. Die Sprache des Editors, die Währung und dein Kauf bleiben unverändert."]],
+  ["Field to edit",["Campo que quieres editar","Campo a editar","Feld zum Bearbeiten"]],
+  ["Language of the original",["Idioma del texto original","Idioma do texto original","Sprache des Originaltexts"]],
+  ["Target language for suggestions",["Idioma de las sugerencias","Idioma das sugestões","Sprache der Vorschläge"]],
+  ["Other (type your own)",["Otro (escribe el texto)","Outro (digite o texto)","Andere Sprache (selbst eingeben)"]],
+  ["Find a suggestion",["Buscar una sugerencia","Buscar uma sugestão","Vorschlag suchen"]],
+  ["Suggestions cover only exact matches in the built-in menu glossary. Nothing is sent anywhere. Review before printing. Ingredients and allergens are not translated.",["Solo se sugieren coincidencias exactas del glosario de menús incluido. No se envía nada. Revisa el texto antes de imprimir. No se traducen ingredientes ni alérgenos.","As sugestões só aparecem para correspondências exatas no glossário de cardápios integrado. Nada é enviado. Revise o texto antes de imprimir. Ingredientes e alergênicos não são traduzidos.","Vorschläge gibt es nur bei exakten Treffern im integrierten Menüglossar. Es werden keine Daten gesendet. Prüfe den Text vor dem Drucken. Zutaten und Allergene werden nicht übersetzt."]],
+  ["Second line (type or edit)",["Segunda línea (escribe o edita)","Segunda linha (digite ou edite)","Zweite Zeile (eingeben oder bearbeiten)"]],
+  ["Add to menu",["Añadir al menú","Adicionar ao cardápio","Zum Menü hinzufügen"]],
+]);
 const japaneseTitle=document.title;
 function applyStaticLang(){
+  const dialogLocaleIndex=menuDialogPreviewLangs.indexOf(window.MENUFITS_LANG);
   for(const [node,prop,ja,en] of langParts){
-    const value=prop==='href'?(EN?en:ja):T(ja,en);
+    const dialogValue=dialogLocaleIndex>=0 && prop==='textContent' && node.closest('#menuLanguageDialog')
+      ?menuDialogStaticCopy.get(en)?.[dialogLocaleIndex]:undefined;
+    const value=prop==='href'?(EN?en:ja):(dialogValue??T(ja,en));
     if(prop==='href')node.setAttribute('href',value);
     else node[prop]=value;
   }
@@ -4269,7 +4285,16 @@ function localSecondLine(value){
     field.value=String(Math.max(0,fields.findIndex(f=>!f.targetText&&f.canSuggest&&f.sourceText)));
     source.value='ja'; target.value='en';
     details();
-    dialog.lang=window.MENUFITS_LANG==='ja'?'ja':'en';
+    const dialogPreview=menuDialogPreviewLangs.includes(window.MENUFITS_LANG);
+    dialog.lang=dialogPreview?window.MENUFITS_LANG:window.MENUFITS_LANG==='ja'?'ja':'en';
+    for(const node of [field,message]) {
+      if(dialogPreview) node.lang='en';
+      else node.removeAttribute('lang');
+    }
+    for(const node of [original,text]) {
+      if(dialogPreview) node.lang='';
+      else node.removeAttribute('lang');
+    }
     dialog.showModal();
     dialog.scrollTop=0;
   };
