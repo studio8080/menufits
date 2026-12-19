@@ -4239,7 +4239,9 @@ function localSecondLine(value){
   const dialog=$('#menuLanguageDialog'), trigger=$('#menuLanguageOpen'), field=$('#menuLanguageField');
   const source=$('#menuLanguageSource'), target=$('#menuLanguageTarget'), text=$('#menuLanguageText'), suggest=$('#menuLanguageSuggest');
   const apply=$('#menuLanguageApply'), message=$('#menuLanguageStatus'), original=$('#menuLanguageOriginal');
+  const fieldCopy={"es":{"shop":"Subtítulo del local","section":"Sección","items":"Artículos"},"pt-BR":{"shop":"Subtítulo do local","section":"Seção","items":"Itens"},"de":{"shop":"Untertitel des Lokals","section":"Abschnitt","items":"Einträge"}};
   const statusCopy={
+    "saveFailure": {"es":"No se ha añadido la línea porque no se pudo guardar. El texto sigue en esta ventana.","pt-BR":"Não foi possível salvar, então a linha não foi adicionada. O texto continua nesta janela.","de":"Die Zeile wurde nicht hinzugefügt, weil das Speichern fehlgeschlagen ist. Dein Text bleibt in diesem Fenster."},
     "occupied": {
       "es": "Este campo ya contiene texto. Para cambiarlo, edítalo directamente en el menú.",
       "pt-BR": "Este campo já contém texto. Para alterá-lo, edite-o diretamente no cardápio.",
@@ -4300,23 +4302,27 @@ function localSecondLine(value){
     if(stage.inert || dialog.open || $('dialog[open]') || $('.mask.on')) return;
     snapshot=state;
     fields=[]; field.replaceChildren();
-    const add=(parent,label,record,sourceKey,destinationKey,canSuggest=true)=>{
+    const labelLocale=window.MENUFITS_LANG;
+    const labels=Object.hasOwn(fieldCopy,labelLocale) ? fieldCopy[labelLocale] : null;
+    const add=(parent,label,record,sourceKey,destinationKey,canSuggest=true,localizedLabel=false)=>{
       const sourceText=localMenuText(record[sourceKey]), targetText=localMenuText(record[destinationKey]);
       // Stored formatting or non-string legacy values also take precedence. Never overwrite silently.
       const occupied=record[destinationKey]!=null && record[destinationKey]!=='';
       const option=document.createElement('option');
       option.value=String(fields.length);
       option.textContent=label+(sourceText.trim()?'：'+Array.from(sourceText.trim()).slice(0,92).join(''):'');
+      if(localizedLabel) option.lang=sourceText.trim()?'':labelLocale;
       parent.append(option);
       fields.push({record,sourceKey,destinationKey,sourceText,
         sourceRaw:record[sourceKey], targetRaw:record[destinationKey],
         targetText:occupied?(targetText||'…'):'', canSuggest});
     };
-    add(field,T('店名の補足','Shop subtitle'),state.shop,'name','nameEn',false);
+    add(field,labels?.shop ?? T('店名の補足','Shop subtitle'),state.shop,'name','nameEn',false,!!labels);
     state.categories.forEach((cat,c)=>{
-      add(field,T('見出し','Section')+' '+(c+1),cat,'title','titleEn');
+      add(field,(labels?.section ?? T('見出し','Section'))+' '+(c+1),cat,'title','titleEn',true,!!labels);
       const group=document.createElement('optgroup');
-      group.label=T('品名','Items')+' '+(c+1);
+      group.label=(labels?.items ?? T('品名','Items'))+' '+(c+1);
+      if(labels) group.lang=labelLocale;
       cat.items.forEach((item,i)=>add(group,(c+1)+'-'+(i+1),item,'name','desc'));
       if(group.childElementCount) field.append(group);
     });
