@@ -688,6 +688,29 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
         for(const [selector,words] of Object.entries(releaseCopy))set(selector,words[localeIndex]);
       }
     }
+    // Translate only the public first-use instructions for these three preview locales.
+    const howLocaleIndex=['es','pt-BR','de'].indexOf(locale);
+    if(howLocaleIndex!==-1){
+      const howText=[
+        ["#how > h2","How it works","Cómo funciona","Como funciona","So geht’s"],
+        ["#how .step:nth-of-type(1) .n","STEP 1","PASO 1","Etapa 1","Schritt 1"],
+        ["#how .step:nth-of-type(1) h3","Pick a sample or a blank page","Abre un ejemplo o empieza con una página en blanco","Comece com um modelo ou uma página em branco","Mit einer Vorlage oder einer leeren Seite starten"],
+        ["#how .step:nth-of-type(2) .n","STEP 2","PASO 2","Etapa 2","Schritt 2"],
+        ["#how .step:nth-of-type(2) h3","Type over the page","Edita el texto en la página","Edite o texto direto na página","Texte direkt auf der Seite bearbeiten"],
+        ["#how .step:nth-of-type(2) p:first-of-type","Click any text on the page and type. Hover an item or category for add, reorder and delete buttons. Put the Japanese in the main line and the English in the subtitle — or the other way round. Pick the Japanese and Latin typefaces separately under Fonts, and the currency under Layout ($, £, € and ¥).","Haz clic en el texto de la página y escribe. Pasa el puntero sobre un artículo o una categoría para ver los controles para añadir, reordenar o eliminar. Puedes poner el japonés en la línea principal y el inglés en la segunda, o al revés. Elige por separado el tipo de letra de cada línea y ajusta la moneda en el panel de diseño ($, £, € o ¥).","Clique em um texto para editar. Passe o mouse sobre um item ou uma categoria para ver os botões de adicionar, reordenar e excluir. Você pode usar japonês na linha principal e inglês no subtítulo, ou o contrário. Escolha as fontes japonesas e latinas separadamente e ajuste a moeda nas opções de layout ($, £, € e ¥).","Klicke auf einen Text und ändere ihn direkt. Wenn du mit der Maus über einen Eintrag oder eine Kategorie fährst, erscheinen die Schaltflächen zum Hinzufügen, Verschieben und Löschen. Japanisch und Englisch kannst du in Hauptzeile und Untertitel beliebig anordnen. Wähle die japanische und die lateinische Schrift getrennt aus; die Währung stellst du im Layout ein ($, £, € und ¥)."],
+        ["#how .step:nth-of-type(2) p:nth-of-type(2)","Choose Back to home to keep this edit, discard it, or stay in the editor. Your saved draft is available under Resume your menu.","Elige «Inicio» para conservar o descartar los cambios, o seguir editando. Para abrir un borrador guardado, selecciona «Retomar mi menú».","Ao voltar à página inicial, você pode salvar as alterações, descartá-las ou continuar no editor. Depois, é só retomar o rascunho salvo.","Wenn du zur Startseite zurückgehst, kannst du die Änderungen behalten, verwerfen oder im Editor bleiben. Einen gespeicherten Entwurf kannst du dort fortsetzen."],
+        ["#how .step:nth-of-type(3) .n","STEP 3","PASO 3","Etapa 3","Schritt 3"],
+        ["#how .step:nth-of-type(3) h3","Save as PDF","Guarda el menú en PDF","Salve como PDF","Als PDF speichern"],
+        ["#how .step:nth-of-type(3) p:first-of-type","Press PDF / Print, choose Save as PDF and tick Background graphics. MenuFits lays out pages in A4. In the print preview, choose A4 for actual-size output or Fit to page for US Letter.","Pulsa «PDF / Imprimir». En el cuadro de impresión del navegador, elige «Guardar como PDF» y activa «Gráficos de fondo». MenuFits prepara las páginas en formato A4. En la vista previa, usa A4 para imprimir a tamaño real o «Ajustar a la página» si usas papel Carta (US Letter).","Clique em “PDF / Imprimir”, escolha “Salvar como PDF” no painel de impressão e marque a opção de gráficos de fundo. O MenuFits prepara as páginas em A4. Na prévia de impressão, escolha A4 para manter o tamanho original ou “Ajustar à página” para papel Carta (US Letter).","Wähle „PDF / Drucken“, dann „Als PDF speichern“, und aktiviere die Hintergrundgrafiken. MenuFits richtet die Seiten auf A4 ein. Wähle in der Druckvorschau A4 für die Originalgröße oder „An Seite anpassen“ für US Letter."],
+        ["#how .step:nth-of-type(3) a","Open the editor","Abrir el editor","Abrir editor","Editor öffnen"],
+      ];
+      for(const [selector,english,...translations] of howText){
+        const node=document.querySelector(selector);
+        if(node && node.textContent.trim().replace(/\s+/g,' ')===english){
+          set(selector,translations[howLocaleIndex]);
+        }
+      }
+    }
     const hint=document.createElement('p');
     hint.lang=locale;hint.textContent=({"fr":"Aperçu partiel · Certaines pages restent en anglais. Votre texte ne sera pas traduit automatiquement.","it":"Anteprima · Alcune pagine restano in inglese. I tuoi testi non vengono tradotti automaticamente.","es":"Vista previa en español · Algunas secciones siguen en inglés. Tus textos no se traducen automáticamente.","de":"Deutsche Vorschau · Einige Bereiche bleiben auf Englisch. Deine Texte werden nicht automatisch übersetzt.","pt-BR":"Prévia · Algumas páginas ficam em inglês. Seu texto não será traduzido automaticamente.","ko":"미리 보기 · 일부 페이지는 영어로 표시됩니다. 입력한 글은 자동으로 번역되지 않습니다.","zh-Hans":"预览版 · 部分页面仍以英文显示。你输入的文字不会自动翻译。","zh-Hant":"預覽版 · 部分頁面仍以英文顯示。你輸入的文字不會自動翻譯。"})[locale];
     hint.style.cssText='font:13px/1.5 system-ui;color:#514630;margin:0 0 14px';
