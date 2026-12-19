@@ -5673,6 +5673,34 @@ $('#printBtn').onclick=()=>{
     <div class="foot">
       <button class="btn primary" id="doPrint">Apri la finestra di stampa</button>
       <button class="btn" id="mClose">Chiudi</button>
+    </div>`
+    : window.MENUFITS_LANG==='es' ? `
+    <h2>Antes de guardar el PDF</h2>
+    <p>Revisa los ajustes de impresión. Si desactivas los gráficos de fondo, los diseños oscuros pueden salir en blanco.</p>
+    <ol>
+      <li><b>Destino</b> → <b>Guardar como PDF</b></li>
+      <li>En <b>Más ajustes</b>, activa <b>Gráficos de fondo</b></li>
+      <li>Papel <b>A4</b> / Márgenes <b>Ninguno</b> / Escala <b>100 %</b></li>
+    </ol>
+    <p>Las páginas de MenuFits son A4 (210 × 297 mm). Con papel Carta de EE. UU., elige <b>Ajustar a la página</b> si está disponible y revisa la vista previa. Los márgenes de la impresora afectan a la escala final.</p>
+    <p style="color:#8a3b17">Activa la impresión de fondos si tu navegador lo permite. En Safari puede llamarse «Imprimir fondos».</p>
+    <div class="foot">
+      <button class="btn primary" id="doPrint">Abrir la ventana de impresión</button>
+      <button class="btn" id="mClose">Cerrar</button>
+    </div>`
+    : window.MENUFITS_LANG==='pt-BR' ? `
+    <h2>Antes de salvar o PDF</h2>
+    <p>Confira as configurações de impressão. Sem os gráficos de plano de fundo, um modelo escuro pode sair em branco.</p>
+    <ol>
+      <li><b>Destino</b> → <b>Salvar como PDF</b></li>
+      <li>Em <b>Mais configurações</b>, ative <b>Gráficos de plano de fundo</b></li>
+      <li>Papel <b>A4</b> / Margens <b>Nenhuma</b> / Escala <b>100%</b></li>
+    </ol>
+    <p>As páginas do MenuFits são A4 (210 × 297 mm). Em papel Carta dos EUA, selecione <b>Ajustar à página</b>, se disponível, e confira a prévia. As margens da impressora afetam a escala final.</p>
+    <p style="color:#8a3b17">Ative a impressão de planos de fundo se o navegador permitir. No Safari, a opção pode aparecer como “Imprimir planos de fundo”.</p>
+    <div class="foot">
+      <button class="btn primary" id="doPrint">Abrir a janela de impressão</button>
+      <button class="btn" id="mClose">Fechar</button>
     </div>` : '';
   openModal(localizedPrintGuide||T(`
     <h2>PDF にする前に、ひとつだけ</h2>
