@@ -5701,6 +5701,20 @@ $('#printBtn').onclick=()=>{
     <div class="foot">
       <button class="btn primary" id="doPrint">Abrir a janela de impressão</button>
       <button class="btn" id="mClose">Fechar</button>
+    </div>`
+    : window.MENUFITS_LANG==='de' ? `
+    <h2>Vor dem Speichern als PDF</h2>
+    <p>Prüfe die folgenden Einstellungen im Druckdialog. Ohne Hintergrundgrafiken können dunkle Vorlagen als leere Seiten ausgegeben werden.</p>
+    <ol>
+      <li><b>Ziel (Drucker)</b> → <b>Als PDF speichern</b></li>
+      <li>Öffne <b>Weitere Einstellungen</b> und aktiviere <b>Hintergrundgrafiken</b></li>
+      <li>Papierformat <b>A4</b> / Ränder <b>Keine</b> / Skalierung <b>100 %</b></li>
+    </ol>
+    <p>MenuFits-Seiten sind im A4-Format (210 × 297 mm). Wähle für US-Letter-Papier <b>An Seite anpassen</b>, falls verfügbar, und prüfe die Vorschau. Die Druckerränder wirken sich auf die Skalierung aus.</p>
+    <p style="color:#8a3b17">Aktiviere den Hintergrunddruck, wenn dein Browser diese Einstellung anbietet. In Safari kann sie „Hintergründe drucken“ heißen.</p>
+    <div class="foot">
+      <button class="btn primary" id="doPrint">Druckdialog öffnen</button>
+      <button class="btn" id="mClose">Schließen</button>
     </div>` : '';
   openModal(localizedPrintGuide||T(`
     <h2>PDF にする前に、ひとつだけ</h2>
