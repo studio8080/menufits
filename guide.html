@@ -44,6 +44,9 @@
   .tip{background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.28);border-left:3px solid var(--gold);
     border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:13px;line-height:1.95;color:var(--ink-soft)}
   .tip b{color:var(--ink)}
+  .guide-skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .guide-skip:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;padding:9px 13px;border-radius:7px;background:#fff;color:#221c17;outline:3px solid #85512d;text-decoration:underline;}
+  @media print{.guide-skip{display:none;}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -73,6 +76,7 @@
 </script>
 </head>
 <body>
+<a class="guide-skip" href="#guide-content">使い方本文へ移動</a>
 
 <header class="ph">
   <a class="brand" href="./" aria-label="MenuFits トップへ">
@@ -96,7 +100,7 @@
   <p class="ad-note" data-ad-note hidden>このページには広告（アフィリエイトリンク）が含まれます。<a href="privacy.html">広告について</a></p>
 
   <div class="head">
-    <h1>使い方ガイド</h1>
+    <h1 id="guide-content" tabindex="-1">使い方ガイド</h1>
     <p>MenuFits は、紙面の文字を<b>クリックして、そのまま打ちかえる</b>ツールです。操作はほぼこれだけで、
       マニュアルを読まなくても使えるように作ってあります。<br>
       このページは、その先の「つまずきやすいところ」まで含めた案内です。
