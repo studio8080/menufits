@@ -5646,7 +5646,35 @@ function requestMenuBrowserPrint(useAvailable,opener){
 $('#printBtn').onclick=()=>{
   finishMenuPrint?.();
   const printOpener=document.activeElement===document.body ? $('#printBtn') : document.activeElement;
-  openModal(T(`
+  const localizedPrintGuide=window.MENUFITS_LANG==='fr' ? `
+    <h2>Avant d’enregistrer en PDF</h2>
+    <p>Dans la fenêtre d’impression, vérifiez les réglages ci-dessous. Si les graphiques d’arrière-plan sont désactivés, un modèle sombre peut s’imprimer sur une page blanche.</p>
+    <ol>
+      <li><b>Destination (imprimante)</b> → <b>Enregistrer au format PDF</b></li>
+      <li>Dans <b>Plus de paramètres</b>, cochez <b>Graphiques d’arrière-plan</b></li>
+      <li>Format <b>A4</b> / Marges <b>Aucune</b> / Échelle <b>100 %</b></li>
+    </ol>
+    <p>Les pages MenuFits sont au format A4 (210 × 297 mm). Sur du papier Lettre US, choisissez <b>Ajuster à la page</b> si possible, puis vérifiez l’aperçu. Les marges de l’imprimante influent sur l’échelle finale.</p>
+    <p style="color:#8a3b17">Activez l’impression des arrière-plans si votre navigateur le permet. Dans Safari, l’option peut s’appeler « Imprimer les arrière-plans ».</p>
+    <div class="foot">
+      <button class="btn primary" id="doPrint">Ouvrir la fenêtre d’impression</button>
+      <button class="btn" id="mClose">Fermer</button>
+    </div>`
+    : window.MENUFITS_LANG==='it' ? `
+    <h2>Prima di salvare il PDF</h2>
+    <p>Nella finestra di stampa, controlla le impostazioni qui sotto. Se la grafica di sfondo è disattivata, un modello scuro può essere stampato su una pagina bianca.</p>
+    <ol>
+      <li><b>Destinazione (stampante)</b> → <b>Salva come PDF</b></li>
+      <li>In <b>Altre impostazioni</b>, seleziona <b>Grafica di sfondo</b></li>
+      <li>Formato <b>A4</b> / Margini <b>Nessuno</b> / Scala <b>100%</b></li>
+    </ol>
+    <p>Le pagine MenuFits sono in formato A4 (210 × 297 mm). Su carta Letter (USA), scegli <b>Adatta alla pagina</b>, se disponibile, e controlla l’anteprima. I margini della stampante influiscono sulla scala finale.</p>
+    <p style="color:#8a3b17">Attiva la stampa degli sfondi se il browser lo consente. In Safari l’opzione può chiamarsi «Stampa sfondi».</p>
+    <div class="foot">
+      <button class="btn primary" id="doPrint">Apri la finestra di stampa</button>
+      <button class="btn" id="mClose">Chiudi</button>
+    </div>` : '';
+  openModal(localizedPrintGuide||T(`
     <h2>PDF にする前に、ひとつだけ</h2>
     <p>印刷画面が開いたら、次の 2 か所を確認してください。背景色が印刷されない設定のままだと、濃い色のデザインが白紙になります。</p>
     <ol>
