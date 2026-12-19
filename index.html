@@ -4239,6 +4239,44 @@ function localSecondLine(value){
   const dialog=$('#menuLanguageDialog'), trigger=$('#menuLanguageOpen'), field=$('#menuLanguageField');
   const source=$('#menuLanguageSource'), target=$('#menuLanguageTarget'), text=$('#menuLanguageText'), suggest=$('#menuLanguageSuggest');
   const apply=$('#menuLanguageApply'), message=$('#menuLanguageStatus'), original=$('#menuLanguageOriginal');
+  const statusCopy={
+    "occupied": {
+      "es": "Este campo ya contiene texto. Para cambiarlo, edítalo directamente en el menú.",
+      "pt-BR": "Este campo já contém texto. Para alterá-lo, edite-o diretamente no cardápio.",
+      "de": "Dieses Feld enthält bereits Text. Ändere ihn direkt im Menü."
+    },
+    "manual": {
+      "es": "Escribe el nombre en el otro idioma.",
+      "pt-BR": "Digite o nome no outro idioma.",
+      "de": "Gib den Namen in der anderen Sprache selbst ein."
+    },
+    "clear": {
+      "es": "Borra el texto del campo para ver una sugerencia.",
+      "pt-BR": "Apague o texto do campo para ver uma sugestão.",
+      "de": "Leere das Textfeld, um einen Vorschlag anzuzeigen."
+    },
+    "review": {
+      "es": "Revisa la sugerencia y corrígela si hace falta antes de añadirla.",
+      "pt-BR": "Confira a sugestão e corrija o que for preciso antes de adicioná-la.",
+      "de": "Prüfe den Vorschlag und korrigiere ihn bei Bedarf, bevor du ihn hinzufügst."
+    },
+    "noMatch": {
+      "es": "No hay una coincidencia exacta. Puedes escribir la segunda línea.",
+      "pt-BR": "Não há uma correspondência exata. Você pode digitar a segunda linha.",
+      "de": "Kein exakter Treffer. Du kannst die zweite Zeile selbst eingeben."
+    },
+    "changed": {
+      "es": "El menú ha cambiado. Vuelve a abrir esta ventana antes de añadir texto.",
+      "pt-BR": "O cardápio mudou. Abra esta janela novamente antes de adicionar texto.",
+      "de": "Das Menü wurde geändert. Öffne dieses Fenster erneut, bevor du Text hinzufügst."
+    }
+  };
+  const status=(key,fallback)=>{
+    const lang=window.MENUFITS_LANG;
+    const localized=Object.hasOwn(statusCopy,key)&&Object.hasOwn(statusCopy[key],lang) ? statusCopy[key][lang] : null;
+    if(menuDialogPreviewLangs.includes(lang)) message.lang=localized ? lang : 'en';
+    return localized ?? fallback;
+  };
   let fields=[], snapshot=null, selected=null;
   const dirty=()=>selected && selected.targetText==='' && localSecondLine(text.value)!=='';
   const refresh=()=>{apply.disabled=!dirty();};
@@ -4254,8 +4292,8 @@ function localSecondLine(value){
     text.readOnly=!selected || selected.targetText!=='';
     refreshSuggest();
     message.textContent=!selected?'':text.readOnly
-      ?T('この欄にはすでに内容があります。変更する場合は紙面で直接編集してください。','This field already contains text. To change it, edit it directly on the page.')
-      :(!selected.canSuggest?T('店名は手入力してください。','Type the other name yourself.'):'');
+      ?status('occupied',T('この欄にはすでに内容があります。変更する場合は紙面で直接編集してください。','This field already contains text. To change it, edit it directly on the page.'))
+      :(!selected.canSuggest?status('manual',T('店名は手入力してください。','Type the other name yourself.')):'');
     refresh();
   }
   trigger.onclick=()=>{
@@ -4284,10 +4322,11 @@ function localSecondLine(value){
     });
     field.value=String(Math.max(0,fields.findIndex(f=>!f.targetText&&f.canSuggest&&f.sourceText)));
     source.value='ja'; target.value='en';
+    message.removeAttribute('lang');
     details();
     const dialogPreview=menuDialogPreviewLangs.includes(window.MENUFITS_LANG);
     dialog.lang=dialogPreview?window.MENUFITS_LANG:window.MENUFITS_LANG==='ja'?'ja':'en';
-    for(const node of [field,message]) {
+    for(const node of [field]) {
       if(dialogPreview) node.lang='en';
       else node.removeAttribute('lang');
     }
@@ -4307,14 +4346,14 @@ function localSecondLine(value){
   suggest.onclick=()=>{
     if(suggest.disabled||text.readOnly) return;
     if(text.value.trim()){
-      message.textContent=T('入力欄を空にすると候補を表示できます。','Clear the text box to show a suggestion.');
+      message.textContent=status('clear',T('入力欄を空にすると候補を表示できます。','Clear the text box to show a suggestion.'));
       return;
     }
     const proposal=menuWordSuggestion(selected.sourceText,source.value,target.value);
     if(proposal){text.value=proposal;text.focus();refresh();}
     message.textContent=proposal
-      ?T('候補を確認し、必要なら直してから追加してください。','Review or edit the suggestion before adding it.')
-      :T('一致する候補がありません。対訳欄に手入力できます。','No exact match. You can type your own second line.');
+      ?status('review',T('候補を確認し、必要なら直してから追加してください。','Review or edit the suggestion before adding it.'))
+      :status('noMatch',T('一致する候補がありません。対訳欄に手入力できます。','No exact match. You can type your own second line.'));
   };
   $('#menuLanguageCancel').onclick=()=>dialog.close();
   dialog.addEventListener('keydown',e=>e.stopPropagation());
@@ -4328,7 +4367,7 @@ function localSecondLine(value){
     if(snapshot!==state || selected.record[selected.sourceKey]!==selected.sourceRaw ||
         selected.record[selected.destinationKey]!==selected.targetRaw ||
         ![state.shop,...state.categories,...state.categories.flatMap(cat=>cat.items)].includes(selected.record)){
-      message.textContent=T('編集内容が変わりました。開き直してから追加してください。','The menu changed. Reopen this tool before adding text.');
+      message.textContent=status('changed',T('編集内容が変わりました。開き直してから追加してください。','The menu changed. Reopen this tool before adding text.'));
       apply.disabled=true;return;
     }
     const value=localSecondLine(text.value);
@@ -4338,7 +4377,7 @@ function localSecondLine(value){
     record[destinationKey]=escHTML(value);
     if(!persistMenu().ok){
       if(targetRaw===undefined) delete record[destinationKey]; else record[destinationKey]=targetRaw;
-      message.textContent=T('保存できなかったため追加していません。入力内容はこの画面に残しています。','The line was not added because saving failed. Your text is still in this dialog.');
+      message.textContent=status('saveFailure',T('保存できなかったため追加していません。入力内容はこの画面に残しています。','The line was not added because saving failed. Your text is still in this dialog.'));
       return;
     }
     commitHistory(); render();
