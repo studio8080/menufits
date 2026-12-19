@@ -5783,6 +5783,7 @@ $('#printBtn').onclick=()=>{
     if(!isCurrent(request))return;
     request++;requestMenuBrowserPrint(true,printOpener);
   };
+  normal.focus({preventScroll:true});
 };
 
 $('#helpBtn').onclick=()=>{
