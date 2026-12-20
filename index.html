@@ -970,6 +970,7 @@ input[type=range]{width:100%;accent-color:#1b1b1b}
 .grp>.lb:first-child{display:flex;align-items:center;cursor:pointer;user-select:none}
 .grp>.lb:first-child::after{content:"▾";margin-left:auto;font-size:10px;color:#b8b3a6;
   transition:transform .3s var(--ease)}
+#imageGroupToggle{font-family:inherit;text-align:left;background:none;border:0;padding:0;width:100%;cursor:pointer} #imageGroupToggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .grp.closed>.lb:first-child{margin-bottom:0}
 .grp.closed>.lb:first-child::after{transform:rotate(-90deg)}
 .grp.closed>*:not(:first-child){display:none}
@@ -2510,7 +2511,7 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
     </div>
 
     <div class="grp">
-      <span class="lb" data-en="06 _ Images (optional)">06 ＿ 画像（任意）</span>
+      <button type="button" class="lb" id="imageGroupToggle" data-en="06 _ Images (optional)">06 ＿ 画像（任意）</button>
       <div class="row">
         <button class="btn" id="logoBtn" data-en="Choose logo">ロゴを選ぶ</button>
         <button class="btn" id="logoDel" data-en="Remove">外す</button>
@@ -4797,11 +4798,40 @@ addEventListener('keydown',e=>{
   else if(k==='y'){ e.preventDefault(); doRedo(); }
 });
 $('#logoBtn').onclick=()=>$('#logoInput').click();
+let logoSelection=0;
+const logoLoadError={
+  ja:'画像を開けませんでした。別の画像を選んでください。',
+  en:'Could not open this image. Choose another image.',
+  fr:'Impossible d’ouvrir cette image. Choisissez une autre image.',
+  it:'Impossibile aprire questa immagine. Scegline un’altra.',
+  es:'No se pudo abrir esta imagen. Elige otra.',
+  de:'Dieses Bild konnte nicht geöffnet werden. Wähle ein anderes Bild.',
+  'pt-BR':'Não foi possível abrir esta imagem. Escolha outra.',
+  ko:'이 이미지를 열 수 없습니다. 다른 이미지를 선택하세요.',
+  'zh-Hans':'无法打开这张图片，请选择其他图片。',
+  'zh-Hant':'無法開啟這張圖片，請選擇其他圖片。'
+};
 $('#logoInput').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=()=>{ state.logo=r.result; save(); render(); }; r.readAsDataURL(f);
+  e.target.value='';
+  const ticket=++logoSelection, menu=state;
+  const latest=()=>ticket===logoSelection&&menu===state;
+  const reject=()=>{ if(latest()) toast(logoLoadError[document.documentElement.lang]||logoLoadError.en); };
+  const r=new FileReader();
+  r.onerror=reject;
+  r.onload=()=>{
+    if(!latest()) return;
+    const image=new Image();
+    image.onerror=reject;
+    image.onload=()=>{
+      if(!latest()) return;
+      state.logo=r.result; save(); render();
+    };
+    image.src=r.result;
+  };
+  r.readAsDataURL(f);
 };
-$('#logoDel').onclick=()=>{ state.logo=null; save(); render(); };
+$('#logoDel').onclick=()=>{ ++logoSelection; state.logo=null; save(); render(); };
 function toast(m){
   let t=$('#toast'); if(!t){ t=el('div'); t.id='toast'; document.body.appendChild(t); }
   t.textContent=m; t.classList.add('on');
