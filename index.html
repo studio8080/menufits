@@ -5875,7 +5875,7 @@ $('#printBtn').onclick=()=>{
       <button class="btn primary" id="doPrint">Open print dialog</button>
       <button class="btn" id="mClose">Close</button>
     </div>`));
-  const normal=$('#doPrint'), close=$('#mClose');
+  const normal=$('#doPrint'), close=$('#mClose'), guideHeading=$('h2',modal);
   const fontStatus=document.createElement('p');
   fontStatus.id='printFontStatus'; fontStatus.role='status'; fontStatus.hidden=true;
   $('.foot',modal).before(fontStatus);
@@ -5895,7 +5895,7 @@ $('#printBtn').onclick=()=>{
     if(event.key!=='Tab')return;
     const controls=[normal,available,close].filter(button=>!button.hidden&&!button.disabled);
     const first=controls[0],last=controls.at(-1);
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    if(event.shiftKey&&(document.activeElement===first||document.activeElement===guideHeading)){event.preventDefault();last.focus();}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   };
   normal.onclick=async ()=>{
@@ -5916,7 +5916,11 @@ $('#printBtn').onclick=()=>{
     if(!isCurrent(request))return;
     request++;requestMenuBrowserPrint(true,printOpener);
   };
-  normal.focus({preventScroll:true});
+  modal.scrollTop=0;
+  if(normal.getBoundingClientRect().bottom>modal.getBoundingClientRect().bottom){
+    guideHeading.tabIndex=-1;
+    guideHeading.focus({preventScroll:true});
+  }else normal.focus({preventScroll:true});
 };
 
 $('#helpBtn').onclick=()=>{
