@@ -5261,11 +5261,16 @@ $('#expBtn').onclick=()=>{
 };
 let menuImportRequest=0;
 $('#impBtn').onclick=()=>$('#impInput').click();
+const menuImportCopy = [["No se pudo abrir el archivo. Tu menú actual no ha cambiado.","Die Datei konnte nicht geöffnet werden. Dein aktuelles Menü bleibt unverändert.","Não foi possível abrir o arquivo. Seu cardápio atual não foi alterado."],["¿Reemplazar el menú actual y borrar el historial de deshacer? Para conservar una copia, cancela y guarda primero un archivo JSON.","Aktuelles Menü ersetzen und den Verlauf zum Rückgängigmachen löschen? Wenn du eine Kopie behalten möchtest, brich ab und speichere zuerst eine JSON-Datei.","Substituir o cardápio atual e apagar o histórico de desfazer? Para manter uma cópia, cancele e salve um arquivo JSON primeiro."],["El borrador cambió en otra pestaña, por lo que no se abrió el archivo. Tu menú actual no ha cambiado.","Der Entwurf wurde in einem anderen Tab geändert. Deshalb wurde die Datei nicht geöffnet. Dein aktuelles Menü bleibt unverändert.","O rascunho mudou em outra aba, por isso o arquivo não foi aberto. Seu cardápio atual não foi alterado."],["El navegador no pudo guardar los cambios, por lo que no se abrió el archivo. Tu menú actual no ha cambiado. Comprueba el espacio y los permisos de almacenamiento.","Der Browser konnte die Änderungen nicht speichern. Deshalb wurde die Datei nicht geöffnet. Dein aktuelles Menü bleibt unverändert. Prüfe den Speicherplatz und die Speichereinstellungen.","O navegador não conseguiu salvar as alterações, por isso o arquivo não foi aberto. Seu cardápio atual não foi alterado. Verifique o espaço e as permissões de armazenamento."]];
+const menuImportText=(id,ja,en)=>{
+  const i=['es','de','pt-BR'].indexOf(window.MENUFITS_LANG);
+  return i<0 ? T(ja,en) : menuImportCopy[id][i];
+};
 $('#impInput').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
   const request=++menuImportRequest;
   const current=()=>!leavingEditor && request===menuImportRequest;
-  const failed=()=>alert(T('このファイルは読み込めませんでした。編集中のメニューはそのままです。','This file could not be opened. Your current menu is unchanged.'));
+  const failed=()=>alert(menuImportText(0,'このファイルは読み込めませんでした。編集中のメニューはそのままです。','This file could not be opened. Your current menu is unchanged.'));
   const r=new FileReader();
   e.target.value='';
   r.onload=()=>{
@@ -5276,7 +5281,7 @@ $('#impInput').onchange=e=>{
       if(!validMenuData(o)) throw Error('Invalid menu');
       next=migrate(o);
     }catch(err){ failed(); return; }
-    if(!confirm(T('現在のメニューと「元に戻す」の履歴を置き換えますか？ 残したいときはキャンセルして、先にJSONで保存してください。','Replace the current menu and its undo history? To keep a copy, cancel and save a JSON file first.'))) return;
+    if(!confirm(menuImportText(1,'現在のメニューと「元に戻す」の履歴を置き換えますか？ 残したいときはキャンセルして、先にJSONで保存してください。','Replace the current menu and its undo history? To keep a copy, cancel and save a JSON file first.'))) return;
     // Settle any pending save for the old menu before rendering the incoming one.
     flushMenu();
     const previous=state;
@@ -5290,8 +5295,8 @@ $('#impInput').onchange=e=>{
     catch(err){
       state=previous; syncUI(); render();
       alert(err===menuConflict
-        ? T('別のタブで下書きが変わったため、読み込みを中止しました。編集中のメニューはそのままです。','The draft changed in another tab, so the file was not opened. Your current menu is unchanged.')
-        : T('ブラウザに保存できなかったため、読み込みを中止しました。編集中のメニューはそのままです。空き容量や保存の設定をご確認ください。','The file was not opened because the browser could not save it. Your current menu is unchanged. Check storage space and permissions.'));
+        ? menuImportText(2,'別のタブで下書きが変わったため、読み込みを中止しました。編集中のメニューはそのままです。','The draft changed in another tab, so the file was not opened. Your current menu is unchanged.')
+        : menuImportText(3,'ブラウザに保存できなかったため、読み込みを中止しました。編集中のメニューはそのままです。空き容量や保存の設定をご確認ください。','The file was not opened because the browser could not save it. Your current menu is unchanged. Check storage space and permissions.'));
       return;
     }
     saveFailed=false;
