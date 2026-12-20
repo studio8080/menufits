@@ -5233,7 +5233,12 @@ $('#slotSaveBtn').onclick=()=>{
 };
 $('#slotLoadBtn').onclick=()=>{
   const k=$('#slotSel').value; if(!k) return;
-  if(!confirm(T('「'+k+'」を開きます。いま編集中の内容は置き換わります。よろしいですか？','Open “'+k+'”? It replaces what you are editing now.'))) return;
+  const slotOpenCopy={
+    es:`¿Abrir «${k}»? Se reemplazará el menú que estás editando.`,
+    de:`„${k}“ öffnen? Das Menü, das du gerade bearbeitest, wird ersetzt.`,
+    'pt-BR':`Abrir “${k}”? Isso substituirá o cardápio que você está editando.`,
+  }[window.MENUFITS_LANG];
+  if(!confirm(slotOpenCopy || T('「'+k+'」を開きます。いま編集中の内容は置き換わります。よろしいですか？','Open “'+k+'”? It replaces what you are editing now.'))) return;
   const saved=getSlots()[k];
   if(!saved || !validMenuData(saved.state)){
     alert(T('この保存スロットは読み込めませんでした。編集中の内容は保持しています。','This save slot could not be opened. Your current menu is unchanged.'));
