@@ -5229,7 +5229,14 @@ $('#slotSaveBtn').onclick=()=>{
   if(slots[nm] && !confirm(T('「'+nm+'」を上書きしますか？','Overwrite “'+nm+'”?'))) return;
   slots[nm]={ts:Date.now(),state:JSON.parse(JSON.stringify(state))};
   try{ writeCollection(SLOTKEY,slots); refreshSlots(nm); }
-  catch(e){ alert(T('ブラウザ保存の容量を超えました。写真が多い場合は「ファイルに保存（.json）」をご利用ください。','Browser storage is full. With many photos, use “Save file (.json)” instead.')); }
+  catch(e){
+    const slotSaveErrorCopy={
+      es:'No se pudo guardar en el navegador. Si el menú tiene muchas fotos, usa «Guardar archivo (.json)» para conservar una copia.',
+      de:'Speichern im Browser nicht möglich. Wenn dein Menü viele Fotos enthält, sichere eine Kopie über „Datei speichern (.json)“.',
+      'pt-BR':'Não foi possível salvar no navegador. Se o cardápio tiver muitas fotos, use “Salvar arquivo (.json)” para guardar uma cópia.',
+    }[window.MENUFITS_LANG];
+    alert(slotSaveErrorCopy || T('ブラウザ保存の容量を超えました。写真が多い場合は「ファイルに保存（.json）」をご利用ください。','Browser storage is full. With many photos, use “Save file (.json)” instead.'));
+  }
 };
 $('#slotLoadBtn').onclick=()=>{
   const k=$('#slotSel').value; if(!k) return;
