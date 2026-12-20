@@ -5147,9 +5147,11 @@ $$('.side .grp').forEach((g,gi)=>{
 });
 
 let photoTarget=null;
-function shrink(file,maxW,q,cb){
+function shrink(file,maxW,q,cb,onError){
   const r=new FileReader();
+  if(onError) r.onerror=onError;
   r.onload=()=>{ const im=new Image();
+    if(onError) im.onerror=onError;
     im.onload=()=>{ const sc=Math.min(1,maxW/im.width);
       const c=document.createElement('canvas');
       c.width=Math.max(1,Math.round(im.width*sc)); c.height=Math.max(1,Math.round(im.height*sc));
@@ -5165,11 +5167,16 @@ $('#photoInput').onchange=e=>{
     save(); render(); });
 };
 $('#heroBtn').onclick=()=>{ const h=$('#heroInput'); h.value=''; h.click(); };
+let heroSelection=0;
 $('#heroInput').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  shrink(f,1600,.84,d=>{ state.hero=d; save(); render(); });
+  const ticket=++heroSelection, menu=state;
+  const latest=()=>ticket===heroSelection&&menu===state;
+  shrink(f,1600,.84,d=>{
+    if(latest()){ state.hero=d; save(); render(); }
+  },()=>{ if(latest()) toast(logoLoadError[document.documentElement.lang]||logoLoadError.en); });
 };
-$('#heroDel').onclick=()=>{ state.hero=null; save(); render(); };
+$('#heroDel').onclick=()=>{ ++heroSelection; state.hero=null; save(); render(); };
 // 表紙・裏表紙は Pro。ただし「外す」操作はいつでも通す
 // （Pro で付けた表紙を、ライセンスが切れた端末で外せなくなると詰むため）。
 $('#coverFrontBtn').onclick=()=>{
