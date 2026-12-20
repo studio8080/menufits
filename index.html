@@ -4443,7 +4443,7 @@ document.addEventListener('click',e=>{
     case 'it-lib': if(proGate('itemlib')) return; libAddItem(items[ii]); return;
     case 'ct-lib': if(proGate('itemlib')) return; openLibPicker(ci); return;
     case 'it-photo': photoTarget={ci,ii}; const pi=$('#photoInput'); pi.value=''; pi.click(); return;
-    case 'it-photo-del': items[ii].photo=''; break;
+    case 'it-photo-del': pendingItemPhotos.delete(items[ii]); items[ii].photo=''; break;
     default: return;
   }
   // drop empty trailing pages
@@ -5160,11 +5160,17 @@ function shrink(file,maxW,q,cb,onError){
     im.src=r.result; };
   r.readAsDataURL(file);
 }
+const pendingItemPhotos=new WeakMap();
 $('#photoInput').onchange=e=>{
-  const f=e.target.files[0]; if(!f||!photoTarget) return;
-  shrink(f,900,.82,d=>{ const t=photoTarget; photoTarget=null;
-    if(state.categories[t.ci]&&state.categories[t.ci].items[t.ii]) state.categories[t.ci].items[t.ii].photo=d;
-    save(); render(); });
+  const f=e.target.files[0], target=photoTarget; photoTarget=null;
+  if(!f||!target) return;
+  const menu=state, item=menu.categories[target.ci]?.items[target.ii];
+  if(!item) return;
+  const pending={}; pendingItemPhotos.set(item,pending);
+  shrink(f,900,.82,d=>{
+    if(pendingItemPhotos.get(item)!==pending || state!==menu || !menu.categories.some(c=>c.items.includes(item))) return;
+    item.photo=d; save(); render();
+  });
 };
 $('#heroBtn').onclick=()=>{ const h=$('#heroInput'); h.value=''; h.click(); };
 let heroSelection=0;
