@@ -6178,7 +6178,7 @@ else if(EN || readMenu()) showApp(EN?'english_entry':'saved_menu');
 applyDeepLink();
 if(menuRecoveryRaw!==null){
   menuStatus('error',T('以前の保存を確認','Check previous save'));
-  toast(T('以前の保存データを読み込めませんでした。元データは次の保存時に控えを残します。','The previous save could not be opened. Its original data will be kept as a recovery copy before saving again.'));
+  toast(({"es":"No se pudo abrir el último menú guardado. Se conservará una copia de recuperación de los datos originales antes de volver a guardar.","de":"Das zuletzt gespeicherte Menü konnte nicht geöffnet werden. Vor dem nächsten Speichern wird eine Wiederherstellungskopie der Originaldaten angelegt.","pt-BR":"Não foi possível abrir o último cardápio salvo. Uma cópia de recuperação dos dados originais será mantida antes de salvar novamente."})[window.MENUFITS_LANG] ?? T('以前の保存データを読み込めませんでした。元データは次の保存時に控えを残します。','The previous save could not be opened. Its original data will be kept as a recovery copy before saving again.'));
 }
 // 同じページを開いたままハッシュだけ変わったとき（記事やガイドのリンクを
 // 続けて押した場合など）にも反映する。これが無いと2つ目のリンクが無反応に見える。
