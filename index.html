@@ -4388,7 +4388,7 @@ function localSecondLine(value){
       return;
     }
     commitHistory(); render();
-    toast(T('対訳を追加しました。「元に戻す」で取り消せます。','Added the second line. Use Undo to remove it.'));
+    toast(({"es":"Se añadió la segunda línea. Usa Deshacer para quitarla.","de":"Die zweite Zeile wurde hinzugefügt. Mit Rückgängig kannst du sie entfernen.","pt-BR":"A segunda linha foi adicionada. Use Desfazer para removê-la."})[window.MENUFITS_LANG] ?? T('対訳を追加しました。「元に戻す」で取り消せます。','Added the second line. Use Undo to remove it.'));
     dialog.close();
   };
 }
