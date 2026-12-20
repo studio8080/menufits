@@ -5167,10 +5167,11 @@ $('#photoInput').onchange=e=>{
   const menu=state, item=menu.categories[target.ci]?.items[target.ii];
   if(!item) return;
   const pending={}; pendingItemPhotos.set(item,pending);
+  const latest=()=>pendingItemPhotos.get(item)===pending && state===menu && menu.categories.some(c=>c.items.includes(item));
   shrink(f,900,.82,d=>{
-    if(pendingItemPhotos.get(item)!==pending || state!==menu || !menu.categories.some(c=>c.items.includes(item))) return;
+    if(!latest()) return;
     item.photo=d; save(); render();
-  });
+  },()=>{ if(latest()) toast(logoLoadError[document.documentElement.lang]||logoLoadError.en); });
 };
 $('#heroBtn').onclick=()=>{ const h=$('#heroInput'); h.value=''; h.click(); };
 let heroSelection=0;
