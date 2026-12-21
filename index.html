@@ -5226,7 +5226,7 @@ $('#slotSaveBtn').onclick=()=>{
   // 無料は FREE_SLOTS 枠まで。既存枠への上書きはいつでも通す
   // （枠が埋まったあと、その1枠すら更新できなくなるのは理不尽なので）。
   if(!slots[nm] && Object.keys(slots).length>=FREE_SLOTS && proGate('slot')) return;
-  if(slots[nm] && !confirm(T('「'+nm+'」を上書きしますか？','Overwrite “'+nm+'”?'))) return;
+  if(slots[nm] && !confirm({es:'¿Sobrescribir «'+nm+'»?',de:'„'+nm+'“ überschreiben?', 'pt-BR':'Sobrescrever «'+nm+'»?'}[window.MENUFITS_LANG] || T('「'+nm+'」を上書きしますか？','Overwrite “'+nm+'”?'))) return;
   slots[nm]={ts:Date.now(),state:JSON.parse(JSON.stringify(state))};
   try{ writeCollection(SLOTKEY,slots); refreshSlots(nm); }
   catch(e){
