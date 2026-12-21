@@ -5210,6 +5210,7 @@ function getSlots(){ return readCollection(SLOTKEY,()=>Object.create(null),v=>sa
 function refreshSlots(sel){
   $('#slotDelBtn').setAttribute('aria-label',T('選択中の保存スロットを削除','Delete selected save slot'));
   const slots=getSlots(), el2=$('#slotSel');
+  el2.setAttribute('aria-label', ({ja:'保存スロット',en:'Saved menu slots',fr:'Emplacements de sauvegarde',it:'Slot di salvataggio',es:'Espacios de guardado',de:'Speicherplätze','pt-BR':'Espaços de salvamento',ko:'저장 슬롯','zh-Hans':'保存槽位','zh-Hant':'儲存欄位'})[window.MENUFITS_LANG] || 'Saved menu slots');
   el2.innerHTML='<option value="">'+T('保存スロット…（'+Object.keys(slots).length+'件）','Save slots… ('+Object.keys(slots).length+')')+'</option>';
   Object.keys(slots).sort((a,b)=>slots[b].ts-slots[a].ts).forEach(k=>{
     const o=document.createElement('option'); o.value=k;
