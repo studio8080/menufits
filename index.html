@@ -6169,7 +6169,7 @@ if(Object.hasOwn(SAMPLES,H)){
   // 編集中の内容がある人を、確認なしに巻き戻さない（#d-… の分岐と同じ扱い）。
   let saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
   const ok = !saved ||
-    confirm(T('前回の編集内容ではなく、サンプルを開きますか？（キャンセルで編集中の内容のまま）','Open the sample instead of your current menu? (Cancel keeps your menu)'));
+    confirm(H==='blank' && window.MENUFITS_LANG==='en' ? 'Start a blank menu instead of your current menu? (Cancel keeps your menu)' : T('前回の編集内容ではなく、サンプルを開きますか？（キャンセルで編集中の内容のまま）','Open the sample instead of your current menu? (Cancel keeps your menu)'));
   if(ok){ state=editableSample(H); save(); syncUI(); render(); resetHistory(); }
   showApp('sample_link');
 }
