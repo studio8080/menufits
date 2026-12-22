@@ -134,10 +134,10 @@ test('preview editor queries stay noindex; only French and Italian have separate
 test('ES/DE contain real translated UI strings, without changing non-UI values or expanding billing',()=>{
   const dictionary=readEditorStrings(html);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
-    // Count the current catalog and keep the targeted menu-wording fallback explicit.
-    assert.equal(Object.keys(dictionary).length,298);
+    // Count the current catalog and keep the translated menu-wording opener explicit.
+    assert.equal(Object.keys(dictionary).length,299);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
-    assert.equal(dictionary["Menu wording & translation"][i],"Menu wording & translation");
+    assert.equal(dictionary["Menu wording & translation"][i],locale==="es"?"Textos y traducci\u00f3n":"Men\u00fctext und \u00dcbersetzung");
     const {c}=run({search:'?lang='+locale});
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
     assert.equal(c.T('価格','Price'),locale==='es'?'Precio':'Preis');

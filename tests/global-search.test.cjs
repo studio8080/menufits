@@ -62,6 +62,7 @@ for (const [file,samples] of Object.entries(guides)) {
     assert.equal(graph.find(node=>node['@type']==='BreadcrumbList').itemListElement.at(-1).item,uri);
     assert.ok(html.includes('datetime="'+article.datePublished+'"'));
     const links=new Set([...html.matchAll(/href="\.\.\/\?lang=en#([\w-]+)"/g)].map(m=>m[1]));
+    assert.ok(links.delete('app'), 'guide exposes the direct editor link');
     assert.deepEqual(links,new Set(samples));
     const editor=read('index.html').split('const SAMPLES_EN = {')[1];
     for (const key of links) assert.ok(editor.includes('"'+key+'":{design:'));
