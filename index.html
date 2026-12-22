@@ -52,7 +52,7 @@
   // Preview dictionaries apply to interface strings only. Original texts, input and prices stay local.
   const editorStrings={
     "Delete selected save slot":["Supprimer la version sélectionnée","Elimina la versione selezionata","Eliminar la versión seleccionada","Ausgewählten Speicherplatz löschen","Excluir a versão selecionada","선택한 저장 슬롯 삭제","删除所选保存槽","刪除所選儲存欄位"],
-    "Menu wording & translation":["Libellés et traductions","Menu wording & translation","Textos y traducción","Menütext und Übersetzung","Textos e tradução",...Array(3).fill("Menu wording & translation")],
+    "Menu wording & translation":["Libellés et traductions","Testi del menu in un’altra lingua","Textos y traducción","Menütext und Übersetzung","Textos e tradução",...Array(3).fill("Menu wording & translation")],
     "Print and PDF":["Impression et PDF","Stampa e PDF","Impresión y PDF","Drucken und PDF","Impressão e PDF","인쇄 및 PDF","打印与 PDF","列印與 PDF"],
     "Print with available fonts":["Imprimer avec les polices disponibles","Stampa con i caratteri disponibili","Imprimir con las fuentes disponibles","Mit verfügbaren Schriften drucken","Imprimir com as fontes disponíveis","사용 가능한 글꼴로 인쇄","使用可用字体打印","使用可用字型列印"],
     "Checking the fonts. You can continue with available fonts without waiting.":["Vérification des polices. Vous pouvez continuer avec les polices disponibles sans attendre.","Verifica dei caratteri in corso. Puoi continuare senza aspettare, usando i caratteri disponibili.","Estamos comprobando las fuentes. Puedes continuar sin esperar con las fuentes disponibles.","Die Schriften werden geprüft. Du kannst ohne Wartezeit mit den verfügbaren Schriften fortfahren.","Estamos verificando as fontes. Você pode continuar sem esperar com as fontes disponíveis.","글꼴을 확인하는 중입니다. 기다리지 않고 사용 가능한 글꼴로 진행할 수 있습니다.","正在检查字体。无需等待，可使用可用字体继续。","正在檢查字型。不必等待，即可使用可用字型繼續。"],
@@ -2787,18 +2787,18 @@ for(const [attr,prop] of localFields) $$('['+attr+']').forEach(node=>{
 $$('#fontJp option,#fontEn option').forEach(node=>{
   if(FONT_LABEL_EN[node.value])langParts.push([node,'textContent',node.textContent,FONT_LABEL_EN[node.value]]);
 });
-const menuDialogPreviewLangs=['es','pt-BR','de'];
+const menuDialogPreviewLangs=['es','pt-BR','de','it'];
 const menuDialogStaticCopy=new Map([
-  ["Menu wording in another language",["Textos del menú en otro idioma","Textos do cardápio em outro idioma","Menütexte in einer anderen Sprache"]],
-  ["Add a second line to one field at a time. To make a menu in just one language, type in the main fields instead. Your editor language, currency and purchase do not change.",["Añade una segunda línea a un campo cada vez. Si quieres un menú en un solo idioma, escribe directamente en los campos principales. El idioma del editor, la moneda y tu compra no cambian.","Adicione uma segunda linha a um campo por vez. Para criar um cardápio em apenas um idioma, escreva diretamente nos campos principais. O idioma do editor, a moeda e sua compra não mudam.","Füge jeweils einem Feld eine zweite Zeile hinzu. Für ein einsprachiges Menü schreibst du direkt in die Hauptfelder. Die Sprache des Editors, die Währung und dein Kauf bleiben unverändert."]],
-  ["Field to edit",["Campo que quieres editar","Campo a editar","Feld zum Bearbeiten"]],
-  ["Language of the original",["Idioma del texto original","Idioma do texto original","Sprache des Originaltexts"]],
-  ["Target language for suggestions",["Idioma de las sugerencias","Idioma das sugestões","Sprache der Vorschläge"]],
-  ["Other (type your own)",["Otro (escribe el texto)","Outro (digite o texto)","Andere Sprache (selbst eingeben)"]],
-  ["Find a suggestion",["Buscar una sugerencia","Buscar uma sugestão","Vorschlag suchen"]],
-  ["Suggestions cover only exact matches in the built-in menu glossary. Nothing is sent anywhere. Review before printing. Ingredients and allergens are not translated.",["Solo se sugieren coincidencias exactas del glosario de menús incluido. No se envía nada. Revisa el texto antes de imprimir. No se traducen ingredientes ni alérgenos.","As sugestões só aparecem para correspondências exatas no glossário de cardápios integrado. Nada é enviado. Revise o texto antes de imprimir. Ingredientes e alergênicos não são traduzidos.","Vorschläge gibt es nur bei exakten Treffern im integrierten Menüglossar. Es werden keine Daten gesendet. Prüfe den Text vor dem Drucken. Zutaten und Allergene werden nicht übersetzt."]],
-  ["Second line (type or edit)",["Segunda línea (escribe o edita)","Segunda linha (digite ou edite)","Zweite Zeile (eingeben oder bearbeiten)"]],
-  ["Add to menu",["Añadir al menú","Adicionar ao cardápio","Zum Menü hinzufügen"]],
+  ["Menu wording in another language",["Textos del menú en otro idioma","Textos do cardápio em outro idioma","Menütexte in einer anderen Sprache","Testi del menu in un’altra lingua"]],
+  ["Add a second line to one field at a time. To make a menu in just one language, type in the main fields instead. Your editor language, currency and purchase do not change.",["Añade una segunda línea a un campo cada vez. Si quieres un menú en un solo idioma, escribe directamente en los campos principales. El idioma del editor, la moneda y tu compra no cambian.","Adicione uma segunda linha a um campo por vez. Para criar um cardápio em apenas um idioma, escreva diretamente nos campos principais. O idioma do editor, a moeda e sua compra não mudam.","Füge jeweils einem Feld eine zweite Zeile hinzu. Für ein einsprachiges Menü schreibst du direkt in die Hauptfelder. Die Sprache des Editors, die Währung und dein Kauf bleiben unverändert.","Aggiungi una seconda riga a un campo alla volta. Per un menu in una sola lingua, scrivi direttamente nei campi principali. La lingua dell’editor, la valuta e gli acquisti non cambiano."]],
+  ["Field to edit",["Campo que quieres editar","Campo a editar","Feld zum Bearbeiten","Campo da modificare"]],
+  ["Language of the original",["Idioma del texto original","Idioma do texto original","Sprache des Originaltexts","Lingua del testo originale"]],
+  ["Target language for suggestions",["Idioma de las sugerencias","Idioma das sugestões","Sprache der Vorschläge","Lingua dei suggerimenti"]],
+  ["Other (type your own)",["Otro (escribe el texto)","Outro (digite o texto)","Andere Sprache (selbst eingeben)","Altra lingua (scrivi il testo)"]],
+  ["Find a suggestion",["Buscar una sugerencia","Buscar uma sugestão","Vorschlag suchen","Cerca un suggerimento"]],
+  ["Suggestions cover only exact matches in the built-in menu glossary. Nothing is sent anywhere. Review before printing. Ingredients and allergens are not translated.",["Solo se sugieren coincidencias exactas del glosario de menús incluido. No se envía nada. Revisa el texto antes de imprimir. No se traducen ingredientes ni alérgenos.","As sugestões só aparecem para correspondências exatas no glossário de cardápios integrado. Nada é enviado. Revise o texto antes de imprimir. Ingredientes e alergênicos não são traduzidos.","Vorschläge gibt es nur bei exakten Treffern im integrierten Menüglossar. Es werden keine Daten gesendet. Prüfe den Text vor dem Drucken. Zutaten und Allergene werden nicht übersetzt.","I suggerimenti vengono solo dalle corrispondenze esatte nel glossario integrato. Non viene inviato alcun dato. Controlla il testo prima di stampare. Ingredienti e allergeni non vengono tradotti."]],
+  ["Second line (type or edit)",["Segunda línea (escribe o edita)","Segunda linha (digite ou edite)","Zweite Zeile (eingeben oder bearbeiten)","Seconda riga (scrivi o modifica)"]],
+  ["Add to menu",["Añadir al menú","Adicionar ao cardápio","Zum Menü hinzufügen","Aggiungi al menu"]],
 ]);
 const japaneseTitle=document.title;
 function applyStaticLang(){
@@ -4240,35 +4240,35 @@ function localSecondLine(value){
   const dialog=$('#menuLanguageDialog'), trigger=$('#menuLanguageOpen'), field=$('#menuLanguageField');
   const source=$('#menuLanguageSource'), target=$('#menuLanguageTarget'), text=$('#menuLanguageText'), suggest=$('#menuLanguageSuggest');
   const apply=$('#menuLanguageApply'), message=$('#menuLanguageStatus'), original=$('#menuLanguageOriginal');
-  const fieldCopy={"es":{"shop":"Subtítulo del local","section":"Sección","items":"Artículos"},"pt-BR":{"shop":"Subtítulo do local","section":"Seção","items":"Itens"},"de":{"shop":"Untertitel des Lokals","section":"Abschnitt","items":"Einträge"}};
+  const fieldCopy={"it":{"shop":"Sottotitolo del locale","section":"Sezione","items":"Voci"},"es":{"shop":"Subtítulo del local","section":"Sección","items":"Artículos"},"pt-BR":{"shop":"Subtítulo do local","section":"Seção","items":"Itens"},"de":{"shop":"Untertitel des Lokals","section":"Abschnitt","items":"Einträge"}};
   const statusCopy={
-    "saveFailure": {"es":"No se ha añadido la línea porque no se pudo guardar. El texto sigue en esta ventana.","pt-BR":"Não foi possível salvar, então a linha não foi adicionada. O texto continua nesta janela.","de":"Die Zeile wurde nicht hinzugefügt, weil das Speichern fehlgeschlagen ist. Dein Text bleibt in diesem Fenster."},
-    "occupied": {
+    "saveFailure": {"it":"La riga non è stata aggiunta perché non è stato possibile salvare. Il testo resta in questa finestra.","es":"No se ha añadido la línea porque no se pudo guardar. El texto sigue en esta ventana.","pt-BR":"Não foi possível salvar, então a linha não foi adicionada. O texto continua nesta janela.","de":"Die Zeile wurde nicht hinzugefügt, weil das Speichern fehlgeschlagen ist. Dein Text bleibt in diesem Fenster."},
+    "occupied": {"it":"Questo campo contiene già del testo. Per cambiarlo, modificalo direttamente nel menu.",
       "es": "Este campo ya contiene texto. Para cambiarlo, edítalo directamente en el menú.",
       "pt-BR": "Este campo já contém texto. Para alterá-lo, edite-o diretamente no cardápio.",
       "de": "Dieses Feld enthält bereits Text. Ändere ihn direkt im Menü."
     },
-    "manual": {
+    "manual": {"it":"Scrivi tu il nome nell’altra lingua.",
       "es": "Escribe el nombre en el otro idioma.",
       "pt-BR": "Digite o nome no outro idioma.",
       "de": "Gib den Namen in der anderen Sprache selbst ein."
     },
-    "clear": {
+    "clear": {"it":"Svuota il campo di testo per vedere un suggerimento.",
       "es": "Borra el texto del campo para ver una sugerencia.",
       "pt-BR": "Apague o texto do campo para ver uma sugestão.",
       "de": "Leere das Textfeld, um einen Vorschlag anzuzeigen."
     },
-    "review": {
+    "review": {"it":"Controlla il suggerimento e correggilo se necessario prima di aggiungerlo.",
       "es": "Revisa la sugerencia y corrígela si hace falta antes de añadirla.",
       "pt-BR": "Confira a sugestão e corrija o que for preciso antes de adicioná-la.",
       "de": "Prüfe den Vorschlag und korrigiere ihn bei Bedarf, bevor du ihn hinzufügst."
     },
-    "noMatch": {
+    "noMatch": {"it":"Nessuna corrispondenza esatta. Puoi scrivere tu la seconda riga.",
       "es": "No hay una coincidencia exacta. Puedes escribir la segunda línea.",
       "pt-BR": "Não há uma correspondência exata. Você pode digitar a segunda linha.",
       "de": "Kein exakter Treffer. Du kannst die zweite Zeile selbst eingeben."
     },
-    "changed": {
+    "changed": {"it":"Il menu è cambiato. Riapri questa finestra prima di aggiungere il testo.",
       "es": "El menú ha cambiado. Vuelve a abrir esta ventana antes de añadir texto.",
       "pt-BR": "O cardápio mudou. Abra esta janela novamente antes de adicionar texto.",
       "de": "Das Menü wurde geändert. Öffne dieses Fenster erneut, bevor du Text hinzufügst."
@@ -4388,7 +4388,7 @@ function localSecondLine(value){
       return;
     }
     commitHistory(); render();
-    toast(({"es":"Se añadió la segunda línea. Usa Deshacer para quitarla.","de":"Die zweite Zeile wurde hinzugefügt. Mit Rückgängig kannst du sie entfernen.","pt-BR":"A segunda linha foi adicionada. Use Desfazer para removê-la."})[window.MENUFITS_LANG] ?? T('対訳を追加しました。「元に戻す」で取り消せます。','Added the second line. Use Undo to remove it.'));
+    toast(({"it":"Seconda riga aggiunta. Usa Annulla per rimuoverla.","es":"Se añadió la segunda línea. Usa Deshacer para quitarla.","de":"Die zweite Zeile wurde hinzugefügt. Mit Rückgängig kannst du sie entfernen.","pt-BR":"A segunda linha foi adicionada. Use Desfazer para removê-la."})[window.MENUFITS_LANG] ?? T('対訳を追加しました。「元に戻す」で取り消せます。','Added the second line. Use Undo to remove it.'));
     dialog.close();
   };
 }
