@@ -10,7 +10,7 @@ for (const privacy of ['enabled', 'default', 'optout', 'dnt']) test('editing and
   const nodes = new Map(), handlers = {}, timers = [];
   let prints = 0, saved = 0;
   const stage = {querySelectorAll: () => [], addEventListener: (name, fn) => { handlers[name] = fn; }};
-  const docBody={}, windowEvents={}, el=()=>({before(){},focus(){},setAttribute(){}});
+  const docBody={}, windowEvents={}, el=()=>({before(){},focus(){},setAttribute(){},getBoundingClientRect(){return {bottom:100};}});
   let modalOpen=false;
   const store=new Map(privacy==='enabled'||privacy==='dnt'?[['menufitsAnalyticsConsentV1','yes']]:privacy==='optout'?[['menufitsAnalyticsOptOut','1']]:[]);
   const c = {URL,location:{href:'https://menufits.kokokikaku.com/?private=never-send',search:'?private=never-send'},navigator: {doNotTrack: privacy === 'dnt' ? '1' : '0'},
