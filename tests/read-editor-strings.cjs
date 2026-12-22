@@ -4,6 +4,6 @@
 function readEditorStrings(source) {
   const declaration = source.match(/const editorStrings=(\{[\s\S]*?\n *\});/);
   if (!declaration) throw new Error('Missing MenuFits editor strings');
-  return JSON.parse(declaration[1].replace(/\.\.\.Array\(7\)\.fill\(("(?:[^"\\]|\\.)*")\)/g, (_, literal) => Array(7).fill(JSON.stringify(JSON.parse(literal))).join(",")));
+  return JSON.parse(declaration[1].replace(/\.\.\.Array\(([37])\)\.fill\(("(?:[^"\\]|\\.)*")\)/g, (_, count, literal) => Array(Number(count)).fill(JSON.stringify(JSON.parse(literal))).join(",")));
 }
 module.exports = readEditorStrings;

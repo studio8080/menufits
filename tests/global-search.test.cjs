@@ -62,7 +62,9 @@ for (const [file,samples] of Object.entries(guides)) {
     assert.equal(graph.find(node=>node['@type']==='BreadcrumbList').itemListElement.at(-1).item,uri);
     assert.ok(html.includes('datetime="'+article.datePublished+'"'));
     const links=new Set([...html.matchAll(/href="\.\.\/\?lang=en#([\w-]+)"/g)].map(m=>m[1]));
-    assert.deepEqual(links,new Set(samples));
+    // The editor CTA is a distinct route, not a sample key. Require it explicitly.
+    assert.deepEqual(links,new Set([...samples,'app']));
+    links.delete('app');
     const editor=read('index.html').split('const SAMPLES_EN = {')[1];
     for (const key of links) assert.ok(editor.includes('"'+key+'":{design:'));
     for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="'+match[1]+'"'));
