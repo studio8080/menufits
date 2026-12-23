@@ -135,10 +135,13 @@ test('ES/DE contain real translated UI strings, without changing non-UI values o
   const dictionary=readEditorStrings(html);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
     // Count the current catalog and keep the targeted menu-wording fallback explicit.
-    assert.equal(Object.keys(dictionary).length,298);
+    assert.equal(Object.keys(dictionary).length,299);
+    assert.ok(dictionary["Delete selected save slot"]);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
-    assert.equal(dictionary["Menu wording & translation"][i],"Menu wording & translation");
+    assert.equal(dictionary["Menu wording & translation"][i],locale==='es'?"Textos y traducción":"Menütext und Übersetzung");
+    assert.deepEqual(dictionary["Menu wording & translation"].slice(5),Array(3).fill("Menu wording & translation"));
     const {c}=run({search:'?lang='+locale});
+    assert.equal(c.T('メニューの対訳','Menu wording & translation'),dictionary["Menu wording & translation"][i]);
     assert.equal(c.T('PDF / 印刷','PDF / Print'),locale==='es'?'PDF / Imprimir':'PDF / Drucken');
     assert.equal(c.T('価格','Price'),locale==='es'?'Precio':'Preis');
     assert.equal(c.T('自作テキスト','Own café & 7 €'),'Own café & 7 €');
