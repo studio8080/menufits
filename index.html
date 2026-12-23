@@ -5202,11 +5202,16 @@ $('#bgBtn').onclick=()=>{
   if(proGate('bgimg')) return;
   const b=$('#bgInput'); b.value=''; b.click();
 };
+let bgSelection=0;
 $('#bgInput').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  shrink(f,1700,.84,d=>{ state.bgImg=d; save(); render(); });
+  const ticket=++bgSelection, menu=state;
+  const latest=()=>ticket===bgSelection&&menu===state;
+  shrink(f,1700,.84,d=>{
+    if(latest()){ state.bgImg=d; save(); render(); }
+  },()=>{ if(latest()) toast(logoLoadError[document.documentElement.lang]||logoLoadError.en); });
 };
-$('#bgDel').onclick=()=>{ state.bgImg=null; save(); render(); };
+$('#bgDel').onclick=()=>{ ++bgSelection; state.bgImg=null; save(); render(); };
 $('#bgop').oninput=e=>{ state.bgOp=+e.target.value; save(true);
   $$('.page').forEach(p=>p.style.setProperty('--bg-op',state.bgOp)); };
 const SLOTKEY='menu-template-slots-v1';
