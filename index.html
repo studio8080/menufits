@@ -5253,8 +5253,34 @@ $('#slotLoadBtn').onclick=()=>{
     alert(T('この保存スロットは読み込めませんでした。編集中の内容は保持しています。','This save slot could not be opened. Your current menu is unchanged.'));
     return;
   }
-  state=migrate(JSON.parse(JSON.stringify(saved.state)));
-  save(); syncUI(); render(); resetHistory(); noticeProData(state);
+  const previous=state;
+  let next;
+  const failed=()=>alert(T('この保存スロットは読み込めませんでした。編集中の内容は保持しています。','This save slot could not be opened. Your current menu is unchanged.'));
+  try{ next=migrate(JSON.parse(JSON.stringify(saved.state))); }
+  catch(err){ failed(); return; }
+  flushMenu();
+  try{ state=next; syncUI(); render(); }
+  catch(err){ state=previous; syncUI(); render(); failed(); return; }
+  try{ writeMenuData(next); }
+  catch(err){
+    state=previous; syncUI(); render();
+    const actual=readMenu(), conflict=err===menuConflict;
+    const uncertain=actual===undefined||actual!==lastMenuRaw;
+    if(uncertain){
+      saveFailed=true;
+      menuStatus('error',conflict?T('別タブで更新・未保存','Changed elsewhere · not saved'):T('未保存','Unsaved'));
+    }
+    const detail=conflict
+      ? T('別のタブで下書きが変更されました。JSONで控えを保存してください。','The draft changed in another tab. Download a JSON copy.')
+      : uncertain
+      ? T('ブラウザの保存を確認できませんでした。編集画面は開いたままです。JSONで控えを保存するか、空き容量や保存の設定をご確認ください。','Could not verify browser storage. Your editor is still open. Download a JSON copy or check storage space and permissions.')
+      : T('この端末に保存できません。JSONで控えを保存してください。','Local save failed. Download a JSON copy.');
+    alert(T('この保存スロットは読み込めませんでした。編集中の内容は保持しています。','This save slot could not be opened. Your current menu is unchanged.')+'\n\n'+detail);
+    return;
+  }
+  saveFailed=false;
+  menuStatus('saved',T('端末に保存済み','Saved locally'));
+  resetHistory(); noticeProData(state);
 };
 $('#slotDelBtn').onclick=()=>{
   const k=$('#slotSel').value; if(!k) return;
