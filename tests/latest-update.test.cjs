@@ -20,7 +20,7 @@ test('both homes point to the newest release, including multiple releases in a d
     assert.ok(summary.includes('<time datetime="' + date + '"'));
   }
   const englishTitle = english.match(/<strong>([^<]+)<\/strong>/)[1];
-  assert.ok(ja.includes("summary.querySelector('strong').textContent = '" + englishTitle + "'"));
+  assert.ok(ja.includes("summary.querySelector('strong').textContent = " + JSON.stringify(englishTitle)));
 });
 
 test('narrow layouts retain separate links to updates, not optional navigation items', () => {
@@ -38,14 +38,18 @@ test('the current six recent releases carry complete and genuine text in every l
   assert.deepEqual(Object.keys(rows),languages.slice(1));
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const editor=readEditorStrings(ja);
-  const englishTitle=english.match(/<strong>([^<]+)<\/strong>/)[1];
-  assert.equal(rows.en[29],englishTitle);
+  const current=JSON.parse(history.match(/const copy = (\{[^\n]+\});\r?\n  const anchor = document.getElementById\('2026-12-23-slot-save-readback'\)/)[1]);
+  assert.deepEqual(Object.keys(current),languages);
   for(const [i,key] of Object.keys(banners).entries()){
-    assert.equal(rows[key][29],banners[key][8],key);
-    assert.equal(rows[key][29],editor[englishTitle][i],key);
+    assert.equal(current[key][0],banners[key][8],key);
+    assert.equal(current[key][0],editor[current.en[0]][i],key);
+    // The historical print strings remain translated for the editor and archive.
+    assert.equal(rows[key][29],editor[rows.en[29]][i],key);
+    assert.ok(current[key].every(v=>typeof v==='string'&&v.trim()),key);
   }
   const recent=[...history.matchAll(/<h2 class="date" id="([^"]+)"><time datetime="([^"]+)">/g)].slice(0,6);
-  for(const [_,id] of recent)assert.ok(historyScript.includes("['"+id+"',"),id);
+  assert.equal(recent[0][1],'2026-12-23-slot-save-readback');
+  for(const [_,id] of recent.slice(1))assert.ok(historyScript.includes("['"+id+"',"),id);
   for(const [key,words] of Object.entries(rows)){
     assert.equal(words.length,32,key);
     assert.match(words[23],/10/);
@@ -79,23 +83,31 @@ test('history routes preserve the existing anchor scheme, canonical, and explici
 });
 
 
-test('all new headlines and body lines agree across both home routes and history',()=>{
+test('latest headline and both body sentences agree in every language across both homes and history',()=>{
   const rows=JSON.parse(historyScript.match(/const copy=(\{[\s\S]*?\n\});/)[1]);
   const editor=readEditorStrings(ja);
   const banners=JSON.parse(en.match(/const copy=\((\{[^\n]+\})\)\[locale\]/)[1]);
   const bodies=JSON.parse(en.match(/const releaseCopy=(\{[^\n]+\});/)[1]);
-  const firstCard=history.match(/<section class="card" aria-labelledby="2026-12-16-print-available-fonts">[\s\S]*?<\/section>/)[0];
+  const current=JSON.parse(history.match(/const copy = (\{[^\n]+\});\r?\n  const anchor = document.getElementById\('2026-12-23-slot-save-readback'\)/)[1]);
+  const firstCard=history.match(/<aside class="card" lang="ja" aria-labelledby="2026-12-23-slot-save-readback">[\s\S]*?<\/aside>/)[0];
+  assert.ok(firstCard.includes(current.ja[0])&&firstCard.includes(current.ja[1]));
   const jaBody=[...notice.matchAll(/<div>([^<]+)<\/div>/g)].map(x=>x[1]);
   const enBody=[...english.matchAll(/<div>([^<]+)<\/div>/g)].map(x=>x[1]);
-  assert.equal(jaBody.length,2);
-  assert.deepEqual([...firstCard.matchAll(/<li><span class="tag imp">IMPROVED<\/span><span>([^<]+)<\/span><\/li>/g)].map(x=>x[1]),jaBody);
-  assert.deepEqual(rows.en.slice(30),enBody);
-  assert.match(firstCard,/使える書体で印刷できるように/);
-  assert.match(firstCard,/Web版/);
+  const split=(s)=>{const m=s.match(/^(.+?[。.]\s*)(.+)$/);return [m[1].trim(),m[2].trim()]};
+  assert.deepEqual(jaBody,split(current.ja[1]));
+  assert.deepEqual(enBody,split(current.en[1]));
+  assert.equal(notice.match(/<strong>([^<]+)<\/strong>/)[1],current.ja[0]);
+  assert.equal(english.match(/<strong>([^<]+)<\/strong>/)[1],current.en[0]);
+  assert.ok(ja.includes("landing.querySelector('.update-info div').textContent = "+JSON.stringify(enBody[0])));
+  assert.ok(ja.includes("landing.querySelector('.update-info div+div').textContent = "+JSON.stringify(enBody[1])));
+  const archived=history.match(/<section class="card" aria-labelledby="2026-12-16-print-available-fonts">[\s\S]*?<\/section>/)[0];
+  assert.match(archived,/使える書体で印刷できるように/);
+  assert.match(archived,/Web版/);
   for(const [i,locale] of Object.keys(banners).entries()){
     for(const [j,part] of ['.latest-update .update-info div','.latest-update .update-info div+div'].entries()){
-      assert.equal(bodies[part][i],rows[locale][30+j],locale);
-      assert.equal(editor[enBody[j]][i],rows[locale][30+j],locale);
+      assert.equal(bodies[part][i],split(current[locale][1])[j],locale);
+      assert.equal(editor[enBody[j]][i],split(current[locale][1])[j],locale);
+      assert.equal(editor[rows.en[30+j]][i],rows[locale][30+j],locale);
     }
     assert.equal(bodies['.release-home-card .update-dismiss'][i],editor.Dismiss[i],locale);
   }
@@ -108,7 +120,7 @@ test('all new headlines and body lines agree across both home routes and history
 test('English/preview landing shows a dismiss control once per release, without hiding the permanent heading',()=>{
   const vm=require('node:vm');
   const runtime=en.match(/\(function initFirstHomeNotice\(\)\{[\s\S]*?\}\)\(\);/)[0];
-  const release='2026-12-16-print-available-fonts';
+  const release=history.match(/<h2 class="date" id="([^"]+)"/)[1];
   const key='menufits.releaseNotice.'+release;
   const local=new Map([['menufits.releaseNotice.2026-12-15-json-menu-import','seen']]);
   const session=new Map();

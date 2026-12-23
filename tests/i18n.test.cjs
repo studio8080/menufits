@@ -135,7 +135,7 @@ test('ES/DE contain real translated UI strings, without changing non-UI values o
   const dictionary=readEditorStrings(html);
   for(const [i,locale] of [[2,'es'],[3,'de']]){
     // Count the current catalog and keep the targeted menu-wording fallback explicit.
-    assert.equal(Object.keys(dictionary).length,299);
+    assert.equal(Object.keys(dictionary).length,302); // three new latest-update strings
     assert.ok(dictionary["Delete selected save slot"]);
     assert.ok(Object.values(dictionary).every(words=>words.length===8 && words[i].trim()));
     assert.equal(dictionary["Menu wording & translation"][i],locale==='es'?"Textos y traducción":"Menütext und Übersetzung");

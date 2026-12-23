@@ -54,6 +54,9 @@
     "Delete selected save slot":["Supprimer la version sélectionnée","Elimina la versione selezionata","Eliminar la versión seleccionada","Ausgewählten Speicherplatz löschen","Excluir a versão selecionada","선택한 저장 슬롯 삭제","删除所选保存槽","刪除所選儲存欄位"],
     "Menu wording & translation":["Libellés et traductions","Testi del menu in un’altra lingua","Textos y traducción","Menütext und Übersetzung","Textos e tradução",...Array(3).fill("Menu wording & translation")],
     "Print and PDF":["Impression et PDF","Stampa e PDF","Impresión y PDF","Drucken und PDF","Impressão e PDF","인쇄 및 PDF","打印与 PDF","列印與 PDF"],
+    "Web: Protect edits when opening a saved slot":["Web : protection lors du chargement","Web: protezione durante il caricamento","Web: protección al cargar","Web: Bearbeitungen beim Laden schützen","Web: proteção ao carregar","웹: 불러오기 중 편집 내용 보호","网页版：载入时保护编辑内容","網頁版：載入時保護編輯內容"],
+    "When opening a saved slot, if browser storage cannot be confirmed, your current menu and editing history stay in place.":["Lors du chargement d’un emplacement enregistré, si l’enregistrement dans le navigateur ne peut pas être confirmé, le menu en cours et l’historique des modifications restent en place.","Quando apri uno spazio di salvataggio, se il salvataggio nel browser non può essere confermato, il menu corrente e la cronologia delle modifiche rimangono intatti.","Al abrir una ranura de guardado, si no se puede confirmar el guardado en el navegador, el menú actual y el historial de edición se mantienen.","Beim Öffnen eines Speicherplatzes gilt: Kann das Speichern im Browser nicht bestätigt werden, bleiben das aktuelle Menü und der Bearbeitungsverlauf erhalten.","Ao abrir um espaço de salvamento, se não for possível confirmar o salvamento no navegador, o cardápio atual e o histórico de edição são mantidos.","저장 슬롯을 불러올 때 브라우저 저장 여부를 확인할 수 없으면 현재 메뉴와 편집 기록을 유지합니다.","打开保存槽时，如果无法确认浏览器保存，当前菜单和编辑历史将保留。","開啟儲存欄位時，若無法確認瀏覽器儲存，目前的菜單與編輯歷程將保留。"],
+    "If you see a not-saved warning, export a JSON copy if needed.":["Si un avertissement de non-enregistrement apparaît, exportez une copie JSON si nécessaire.","Se appare un avviso di mancato salvataggio, esporta una copia JSON se necessario.","Si aparece un aviso de que no se guardó, exporta una copia JSON si es necesario.","Erscheint eine Warnung zum fehlgeschlagenen Speichern, exportieren Sie bei Bedarf eine JSON-Kopie.","Se aparecer um aviso de que não foi salvo, exporte uma cópia JSON se necessário.","저장되지 않았다는 안내가 나오면 필요에 따라 JSON 사본을 내보내세요.","若出现未保存提示，请按需导出 JSON 副本。","若出現尚未儲存提示，請視需要匯出 JSON 副本。"],
     "Print with available fonts":["Imprimer avec les polices disponibles","Stampa con i caratteri disponibili","Imprimir con las fuentes disponibles","Mit verfügbaren Schriften drucken","Imprimir com as fontes disponíveis","사용 가능한 글꼴로 인쇄","使用可用字体打印","使用可用字型列印"],
     "Checking the fonts. You can continue with available fonts without waiting.":["Vérification des polices. Vous pouvez continuer avec les polices disponibles sans attendre.","Verifica dei caratteri in corso. Puoi continuare senza aspettare, usando i caratteri disponibili.","Estamos comprobando las fuentes. Puedes continuar sin esperar con las fuentes disponibles.","Die Schriften werden geprüft. Du kannst ohne Wartezeit mit den verfügbaren Schriften fortfahren.","Estamos verificando as fontes. Você pode continuar sem esperar com as fontes disponíveis.","글꼴을 확인하는 중입니다. 기다리지 않고 사용 가능한 글꼴로 진행할 수 있습니다.","正在检查字体。无需等待，可使用可用字体继续。","正在檢查字型。不必等待，即可使用可用字型繼續。"],
     "Check fonts again":["Vérifier à nouveau les polices","Verifica di nuovo i caratteri","Volver a comprobar las fuentes","Schriften erneut prüfen","Verificar as fontes novamente","글꼴 다시 확인","重新检查字体","重新檢查字型"],
@@ -2165,10 +2168,10 @@ if (['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'].includes(new URLSearc
       <button class="lpbtn primary lpstart" data-sample="cafe">サンプルから始める</button>
       <button class="lpbtn lpstart" data-sample="blank">白紙から作る</button>
     </div>
-    <section class="latest-update" data-release-id="2026-12-16-print-available-fonts" aria-label="最新の更新" hidden>
+    <section class="latest-update" data-release-id="2026-12-23-slot-save-readback" aria-label="最新の更新" hidden>
       <details>
-      <summary><span><b>最新の更新</b><time datetime="2026-12-16">2026年12月16日</time></span><strong>使える書体で印刷できるように</strong></summary>
-      <div class="update-info"><div>Web版で書体の読み込みに時間がかかるときは、「使える書体で印刷」を選んで先に進めます。</div><div>代わりの書体で見た目が変わることがあります。印刷プレビューで文字と改行をご確認ください。</div><a href="releases.html#2026-12-16-print-available-fonts" target="_blank" rel="noopener">更新履歴を見る</a></div>
+      <summary><span><b>最新の更新</b><time datetime="2026-12-23">2026年12月23日</time></span><strong>Web版：読み込み時の編集内容を保護</strong></summary>
+      <div class="update-info"><div>保存スロットを読み込む際にブラウザへの保存を確認できない場合は、編集中のメニューと操作履歴を残します。</div><div>未保存の案内が出たら、必要に応じてJSONで控えを保存してください。</div><a href="releases.html#2026-12-23-slot-save-readback" target="_blank" rel="noopener">更新履歴を見る</a></div>
       </details>
       <button type="button" class="update-dismiss">閉じる</button>
     </section>
@@ -6673,9 +6676,9 @@ setTimeout(fit,600);
     const summary = landing.querySelector('summary');
     summary.querySelector('b').textContent = 'Latest update';
     summary.querySelector('time').textContent = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(version));
-    summary.querySelector('strong').textContent = 'Print with available fonts';
-    landing.querySelector('.update-info div').textContent = 'In the web editor, if fonts are taking a while to load, choose Print with available fonts to continue.';
-    landing.querySelector('.update-info div+div').textContent = 'Substitute fonts can change how your menu looks. Check the characters and line breaks in print preview.';
+    summary.querySelector('strong').textContent = "Web: Protect edits when opening a saved slot";
+    landing.querySelector('.update-info div').textContent = "When opening a saved slot, if browser storage cannot be confirmed, your current menu and editing history stay in place.";
+    landing.querySelector('.update-info div+div').textContent = "If you see a not-saved warning, export a JSON copy if needed.";
     landing.querySelector('a').textContent = 'Release notes';
     landing.querySelector('.update-dismiss').textContent = 'Dismiss';
   }
