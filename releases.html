@@ -98,6 +98,13 @@
     <p>MenuFits の更新履歴です。<span class="tag new">NEW</span> 新機能 ／ <span class="tag imp">IMPROVED</span> 改善 ／ <span class="tag fix">FIXED</span> 修正</p>
   </div>
 
+  <aside class="card" lang="ja" aria-labelledby="2026-12-23-slot-save-readback">
+    <div class="rel">
+      <h2 class="date" id="2026-12-23-slot-save-readback"><time datetime="2026-12-23">2026-12-23</time> <span data-save-note-title>Web版：読み込み時の編集内容を保護</span></h2>
+      <ul><li><span class="tag fix" data-save-note-tag>FIXED</span><span data-save-note-body>保存スロットを読み込む際にブラウザへの保存を確認できない場合は、編集中のメニューと操作履歴を残します。未保存の案内が出たら、必要に応じてJSONで控えを保存してください。</span></li></ul>
+    </div>
+  </aside>
+
   <aside class="card" id="service-news" aria-labelledby="service-news-web">
     <h2 id="service-news-android" data-android-copy="0">2026年12月18日：Android版 0.8.0 を公開</h2>
     <p><span data-android-copy="1">編集画面で更新情報を確認できます。Pro向けにベーカリー・寿司・ジェラートの外国語併記テンプレート、背景3柄、飾り枠2種を追加しました。保存データの一部が壊れていても起動でき、読み込めないJSONを開いても編集中のメニューは残ります。</span> <a data-android-copy="2" href="https://play.google.com/store/apps/details?id=com.kokokikaku.menufits&amp;hl=ja&amp;gl=JP" hreflang="ja">Google Play（日本）</a></p>
@@ -557,5 +564,24 @@
 })();
 </script>
 <script src="release-history.js"></script>
+<script>
+/* Localized, Web-only save protection history entry. */
+(function () {
+  const copy = {"ja":["Web版：読み込み時の編集内容を保護","保存スロットを読み込む際にブラウザへの保存を確認できない場合は、編集中のメニューと操作履歴を残します。未保存の案内が出たら、必要に応じてJSONで控えを保存してください。","修正"],"en":["Web: Protect edits when opening a saved slot","When opening a saved slot, if browser storage cannot be confirmed, your current menu and editing history stay in place. If you see a not-saved warning, export a JSON copy if needed.","FIXED"],"fr":["Web : protection lors du chargement","Lors du chargement d’un emplacement enregistré, si l’enregistrement dans le navigateur ne peut pas être confirmé, le menu en cours et l’historique des modifications restent en place. Si un avertissement de non-enregistrement apparaît, exportez une copie JSON si nécessaire.","CORRIGÉ"],"it":["Web: protezione durante il caricamento","Quando apri uno spazio di salvataggio, se il salvataggio nel browser non può essere confermato, il menu corrente e la cronologia delle modifiche rimangono intatti. Se appare un avviso di mancato salvataggio, esporta una copia JSON se necessario.","CORRETTO"],"es":["Web: protección al cargar","Al abrir una ranura de guardado, si no se puede confirmar el guardado en el navegador, el menú actual y el historial de edición se mantienen. Si aparece un aviso de que no se guardó, exporta una copia JSON si es necesario.","CORREGIDO"],"de":["Web: Bearbeitungen beim Laden schützen","Beim Öffnen eines Speicherplatzes gilt: Kann das Speichern im Browser nicht bestätigt werden, bleiben das aktuelle Menü und der Bearbeitungsverlauf erhalten. Erscheint eine Warnung zum fehlgeschlagenen Speichern, exportieren Sie bei Bedarf eine JSON-Kopie.","KORRIGIERT"],"pt-BR":["Web: proteção ao carregar","Ao abrir um espaço de salvamento, se não for possível confirmar o salvamento no navegador, o cardápio atual e o histórico de edição são mantidos. Se aparecer um aviso de que não foi salvo, exporte uma cópia JSON se necessário.","CORRIGIDO"],"ko":["웹: 불러오기 중 편집 내용 보호","저장 슬롯을 불러올 때 브라우저 저장 여부를 확인할 수 없으면 현재 메뉴와 편집 기록을 유지합니다. 저장되지 않았다는 안내가 나오면 필요에 따라 JSON 사본을 내보내세요.","수정"],"zh-Hans":["网页版：载入时保护编辑内容","打开保存槽时，如果无法确认浏览器保存，当前菜单和编辑历史将保留。若出现未保存提示，请按需导出 JSON 副本。","修正"],"zh-Hant":["網頁版：載入時保護編輯內容","開啟儲存欄位時，若無法確認瀏覽器儲存，目前的菜單與編輯歷程將保留。若出現尚未儲存提示，請視需要匯出 JSON 副本。","修正"]};
+  const anchor = document.getElementById('2026-12-23-slot-save-readback');
+  const entry = anchor.closest('aside');
+  function localize() {
+    const lang = Object.hasOwn(copy, document.documentElement.lang) ? document.documentElement.lang : 'ja';
+    const t = copy[lang];
+    entry.lang = lang;
+    entry.querySelector('[data-save-note-title]').textContent = t[0];
+    entry.querySelector('[data-save-note-body]').textContent = t[1];
+    entry.querySelector('[data-save-note-tag]').textContent = lang === 'ja' ? 'FIXED' : t[2];
+    entry.querySelector('time').textContent = new Intl.DateTimeFormat(lang,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date('2026-12-23'));
+  }
+  localize();
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
