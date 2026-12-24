@@ -6213,6 +6213,7 @@ if(Object.hasOwn(SAMPLES,H)){
     confirm(H==='blank' && window.MENUFITS_LANG==='en' ? 'Start a blank menu instead of your current menu? (Cancel keeps your menu)' : T('前回の編集内容ではなく、サンプルを開きますか？（キャンセルで編集中の内容のまま）','Open the sample instead of your current menu? (Cancel keeps your menu)'));
   if(ok){ state=editableSample(H); save(); syncUI(); render(); resetHistory(); }
   else if(H==='blank' && window.MENUFITS_LANG==='en') history.replaceState(null,'','#app');
+  if(H==='cafe') history.replaceState(null,'','#app');
   showApp('sample_link');
 }
 else if(HD && DESIGNS.some(d=>d.id===HD)){
