@@ -39,7 +39,7 @@
   "author":{"@type":"Organization","name":"ここ企画","url":"https://kokokikaku.com/"},
   "publisher":{"@type":"Organization","name":"ここ企画","url":"https://kokokikaku.com/"},
   "image":"https://menufits.kokokikaku.com/ogp.png",
-  "datePublished":"2026-09-04","dateModified":"2026-12-24"},
+  "datePublished":"2026-09-04","dateModified":"2026-12-26"},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"カフェのメニューは何品くらいが適正ですか？","acceptedAnswer":{"@type":"Answer","text":"A4一枚に収めるなら、ドリンク15〜20品、フードとデザートで10品前後が目安です。これを超えると文字を小さくせざるを得なくなり、かえって注文が減ります。迷ったら、直近3か月で1日1杯も出ていない品を落とすところから始めてください。"}},
   {"@type":"Question","name":"ホットとアイスはどう並べるのが読みやすいですか？","acceptedAnswer":{"@type":"Answer","text":"同じ品名を2行に分けず、1行にまとめて価格を2つ並べる形が読みやすく、行数も半分になります。価格差がない場合は「HOT / ICE 同価格」と一度だけ書けば足ります。"}},
@@ -62,6 +62,13 @@
   #example dt{font-weight:700}
   #example dd{margin:0 0 14px;overflow-wrap:anywhere}
   @media(max-width:600px){#example .sample-layout{grid-template-columns:minmax(0,1fr)}#example figure{max-width:280px;margin-inline:auto}}
+</style>
+<style>
+.head h1 {text-wrap:balance}
+.head h1 span {display:inline-block;max-width:100%}
+.head .quick-start {display:flex;flex-wrap:wrap;align-items:center;gap:0 1.3em;margin:14px 0 0}
+.head .quick-start a {display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.22em}
+.head .quick-start strong {flex-basis:100%}
 </style>
 </head>
 <body>
@@ -88,10 +95,9 @@
   <p class="ad-note" data-ad-note hidden>このページには広告（アフィリエイトリンク）が含まれます。<a href="privacy.html">広告について</a></p>
 
   <div class="head">
-    <h1>カフェのメニュー表の作り方</h1>
-    <p>カフェのメニューづくりで時間を食うのは、デザインではありません。<b>「何を載せて、何を載せないか」と「どの順に並べるか」</b>です。
-      ここが決まってしまえば、紙面に流し込むのは15分ほどで終わります。<br>
-      このページは、そこを決めるための順番と、実際に A4 の PDF にするまでの手順をまとめたものです。</p>
+    <h1><span>カフェの</span><span>メニュー表の</span><span>作り方</span></h1>
+    <p>まず「コーヒー」「フード」「スイーツ」のように見出しを分けます。同じカフェラテでも温かいものと冷たいもので価格が違うなら、<b>カフェラテ　ホット 480円 ／ アイス 500円</b>のように一行で比べられます。価格は税込の記入例です。</p>
+    <p class="quick-start"><a href="./#cafe" data-revenue="editor" data-revenue-placement="article">カフェの見本を無料で編集する</a><a href="samples/menu-cafe-sample.pdf" type="application/pdf">完成見本を見る（A4・1ページ PDF）</a></p>
     <div class="toc">
       <a href="#example">完成見本・記入例</a>
       <a href="#order">1 決める順番</a>
